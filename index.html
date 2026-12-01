@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rotina Infantil</title>
+<meta name="description" content="Rotina visual para crianças de 6 a 12 anos. A criança vê o dia em blocos, inicia e conclui cada atividade e ganha estrelas que viram prêmios e dinheiro nos potes. 7 dias livres, sem cadastro.">
+<link rel="canonical" href="https://rotinainfantil.strategilecompany.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Rotina Infantil">
+<meta property="og:url" content="https://rotinainfantil.strategilecompany.com.br/">
+<meta property="og:title" content="Rotina Infantil">
+<meta property="og:description" content="Rotina visual para crianças de 6 a 12 anos. A criança vê o dia em blocos, inicia e conclui cada atividade e ganha estrelas que viram prêmios e dinheiro nos potes. 7 dias livres, sem cadastro.">
+<meta property="og:image" content="https://rotinainfantil.strategilecompany.com.br/img/icone-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Ícone do app Rotina Infantil">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<!-- fontes:inicio -->
+<!-- Fontes servidas pela propria pagina (landing/gerar-fontes.py): nenhum pedido a terceiros.
+     Licencas SIL OFL 1.1 em fontes/OFL-*.txt. "Caderno Rotina" e um subconjunto renomeado da Andika. -->
+<link rel="preload" href="fontes/fredoka-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Figtree"; font-weight: 400; font-style: normal; font-display: swap; src: url("fontes/figtree-400.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 500; font-style: normal; font-display: swap; src: url("fontes/figtree-500.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; font-style: normal; font-display: swap; src: url("fontes/figtree-600.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 700; font-style: normal; font-display: swap; src: url("fontes/figtree-700.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 500; font-style: normal; font-display: swap; src: url("fontes/fredoka-500.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 600; font-style: normal; font-display: swap; src: url("fontes/fredoka-600.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 700; font-style: normal; font-display: swap; src: url("fontes/fredoka-700.woff2") format("woff2"); }
+@font-face { font-family: "Caderno Rotina"; font-weight: 700; font-style: normal; font-display: swap; src: url("fontes/caderno-rotina-700.woff2") format("woff2"); }
+@font-face { font-family: "Lilita One"; font-weight: 400; font-style: normal; font-display: swap; src: url("fontes/lilita-one-400.ttf") format("truetype"); }
+</style>
+<!-- fontes:fim -->
+<style>
+/* O dia da criança como fio condutor: a faixa de 24 h abre a página e cada
+   seção é um bloco do mesmo caderno. Cores, fontes e potes são os do tema
+   Turma do app (src/theme/temas.ts); as cores dos blocos do dia são as dos
+   tipos de atividade (src/data/activityTypes.ts). */
+:root {
+  --creme: #FFFCF2;
+  --papel: #FFFFFF;
+  --manteiga: #FBF3D2;
+  --borda: #EDE2B4;
+  --tinta: #2A2440;
+  --tinta-suave: #5B5670;
+  --azul: #2F6FC4;
+  --azul-fundo: #F0F5FD;
+  --verde: #23804F;
+  --verde-fundo: #E1F4EA;
+  --verde-texto: #1F5E3D;
+  --ambar-fundo: #FFF1C7;
+  --ambar-texto: #7A4A00;
+  --menta: #B9E7CF;
+  --menta-texto: #1E3A2F;
+  --pote-gastar: #FFC12E;
+  --pote-reserva: #4F8FE0;
+  --pote-semente: #7FD1A6;
+  --pote-dizimo: #F28BA8;
+
+  --f-titulo: "Fredoka", "Figtree", ui-rounded, system-ui, sans-serif;
+  --f-texto: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-caderno: "Caderno Rotina", "Figtree", system-ui, sans-serif;
+  --f-cofrinho: "Lilita One", "Fredoka", system-ui, sans-serif;
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --largura: 1120px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--tinta);
+  font-family: var(--f-texto);
+  font-size: 17px;
+  line-height: 1.55;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--azul); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+h1, h2, h3 {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); font-weight: 700; }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0; }
+
+.faixa { padding-block: clamp(56px, 8vw, 96px); }
+.conteudo {
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.rotulo {
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+.cabeca-secao { display: grid; gap: 12px; max-width: 46rem; margin-bottom: clamp(28px, 4vw, 44px); }
+.cabeca-secao p { color: var(--tinta-suave); font-size: 1.08rem; }
+
+/* Botão do app: canto redondo e sombra embaixo (tema Turma, sombraBotao 4). */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 0;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--azul);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 #1F4E8C;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.botao:active { transform: translateY(3px); box-shadow: 0 1px 0 #1F4E8C; }
+.botao.claro { background: var(--papel); color: var(--tinta); box-shadow: 0 4px 0 var(--borda); border: 2px solid var(--borda); }
+.botao.claro:active { box-shadow: 0 1px 0 var(--borda); }
+
+/* ---------- Cabeçalho ---------- */
+.topo { padding-block: 14px; }
+.topo .conteudo { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tinta); }
+.marca img { width: 40px; height: 40px; border-radius: 10px; }
+.marca span { font-family: var(--f-titulo); font-weight: 700; font-size: 1.25rem; }
+.topo nav { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+.topo nav a { color: var(--tinta); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 10px 2px; }
+.topo nav a:hover { color: var(--azul); }
+@media (max-width: 760px) { .topo nav { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(24px, 5vw, 56px) clamp(40px, 6vw, 72px); }
+.hero .conteudo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.hero-texto { display: grid; gap: 22px; min-width: 0; }
+.hero-texto .lead { font-size: clamp(1.08rem, 1.6vw, 1.25rem); color: var(--tinta-suave); max-width: 36rem; }
+.hero-texto .lead strong { color: var(--tinta); font-weight: 600; }
+.selos { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.selos a { display: block; border-radius: 9px; }
+.selos img { height: 50px; width: auto; }
+.nota-teste { font-size: 0.95rem; color: var(--tinta-suave); }
+.nota-teste b { color: var(--verde-texto); }
+.hero-tela { display: flex; justify-content: center; min-width: 0; }
+@media (max-width: 860px) {
+  .hero .conteudo { grid-template-columns: minmax(0, 1fr); }
+  .hero-tela { order: 2; }
+}
+
+/* Moldura de celular para as capturas reais (390x844). */
+.celular {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 390 / 844;
+  border-radius: 38px;
+  padding: 9px;
+  background: var(--tinta);
+  box-shadow: 0 24px 48px -24px rgba(42, 36, 64, 0.45);
+  flex: none;
+}
+.celular img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 30px; background: var(--creme); }
+.celular.curto { aspect-ratio: 390 / 544; }
+
+/* ---------- O dia em 24 h ---------- */
+.dia { background: var(--papel); border-block: 2px solid var(--borda); }
+.dia .conteudo { display: grid; gap: 18px; }
+.dia-topo { display: flex; justify-content: space-between; align-items: end; gap: 12px 24px; flex-wrap: wrap; }
+.dia-topo h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.dia-topo p { color: var(--tinta-suave); max-width: 32rem; font-size: 0.98rem; }
+.barra {
+  display: flex;
+  height: 64px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 2px solid var(--tinta);
+  background: var(--tinta);
+  gap: 2px;
+}
+.barra > span {
+  flex-basis: 0;
+  min-width: 0;
+  cursor: pointer;
+  background: var(--c);
+  position: relative;
+  transition: filter 0.15s ease;
+}
+.barra > span span {
+  position: absolute;
+  inset: auto 8px 8px 8px;
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--tinta);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.barra > span.ativo { filter: brightness(0.86) saturate(1.25); }
+.barra > span:hover { filter: brightness(0.94); }
+.dia-controle { display: flex; gap: 10px; align-items: stretch; }
+.dia-controle .legenda-dia { flex: 1 1 auto; min-width: 0; }
+.seta {
+  flex: none; width: 52px; min-height: 52px; border-radius: var(--r-md);
+  border: 2px solid var(--borda); background: var(--papel); color: var(--tinta);
+  font-family: var(--f-titulo); font-weight: 700; font-size: 1.4rem; cursor: pointer;
+}
+.seta:hover { border-color: var(--azul); color: var(--azul); }
+.eixo { position: relative; height: 20px; font-size: 0.8rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.eixo span { position: absolute; top: 0; transform: translateX(-50%); }
+.eixo span:first-child { transform: none; }
+.eixo span:last-child { transform: translateX(-100%); }
+.legenda-dia {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 10px;
+  min-height: 52px; padding: 10px 16px; border-radius: var(--r-md);
+  background: var(--manteiga); font-size: 1rem;
+}
+.legenda-dia .hora { grid-column: 2; }
+.legenda-dia .ponto { width: 14px; height: 14px; border-radius: 50%; background: var(--c, var(--tinta)); flex: none; box-shadow: inset 0 0 0 2px rgba(42, 36, 64, 0.25); }
+.legenda-dia strong { font-family: var(--f-titulo); font-weight: 600; font-size: 1.1rem; }
+.legenda-dia .hora { font-variant-numeric: tabular-nums; color: var(--tinta-suave); }
+.dia-rodape { font-size: 0.88rem; color: var(--tinta-suave); }
+
+/* ---------- Dados com fonte ---------- */
+.dados { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 980px) { .dados { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .dados { grid-template-columns: minmax(0, 1fr); } }
+.dado {
+  display: grid; grid-template-rows: auto 1fr auto; gap: 10px;
+  padding: 22px; border-radius: var(--r-lg);
+  background: var(--papel); border: 2px solid var(--borda);
+}
+.dado .numero { font-family: var(--f-titulo); font-weight: 700; font-size: 2.4rem; line-height: 1; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.dado p { color: var(--tinta); }
+.dado cite { font-style: normal; font-size: 0.85rem; color: var(--tinta-suave); line-height: 1.4; }
+.dado cite a { color: var(--tinta-suave); display: inline-block; padding-block: 4px; }
+.ponte {
+  margin-top: 24px; padding: 18px 22px; border-radius: var(--r-lg);
+  background: var(--verde-fundo); color: var(--verde-texto); font-weight: 500;
+  display: grid; gap: 6px;
+}
+.ponte strong { font-family: var(--f-titulo); font-weight: 600; font-size: 1.1rem; }
+
+/* ---------- Como funciona ---------- */
+.passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); counter-reset: passo; }
+@media (max-width: 900px) { .passos { grid-template-columns: minmax(0, 1fr); } }
+.passo { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.passo-cabeca { display: flex; gap: 12px; align-items: flex-start; }
+.passo-cabeca::before {
+  counter-increment: passo; content: counter(passo);
+  flex: none; display: grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--azul); color: #FFFFFF;
+  font-family: var(--f-titulo); font-weight: 700; font-size: 1.1rem;
+}
+.passo-cabeca div { display: grid; gap: 4px; }
+.passo-cabeca p { color: var(--tinta-suave); }
+.passo .celular { width: min(100%, 280px); justify-self: center; }
+@media (max-width: 900px) {
+  .passo { grid-template-columns: minmax(0, 1fr) minmax(0, 200px); align-items: start; }
+  .passo .celular { width: 100%; }
+}
+@media (max-width: 560px) {
+  .passo { grid-template-columns: minmax(0, 1fr); }
+  .passo .celular { width: min(100%, 260px); }
+}
+
+/* ---------- Prioridades ---------- */
+.prioridades { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.prioridade {
+  display: grid; gap: 8px; padding: 20px 22px; border-radius: var(--r-lg);
+  background: var(--papel); border: 2px solid var(--borda);
+}
+.prioridade h3 { display: flex; align-items: center; gap: 10px; }
+.prioridade h3 svg { flex: none; }
+.prioridade p { color: var(--tinta-suave); font-size: 0.98rem; }
+.prioridade .quem { font-size: 0.88rem; color: var(--azul); font-weight: 600; }
+.faixas-idade { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.faixas-idade span { padding: 6px 14px; border-radius: 999px; background: var(--azul-fundo); color: var(--azul); font-weight: 600; font-size: 0.92rem; }
+
+/* ---------- Potes ---------- */
+.potes-faixa { background: var(--manteiga); }
+.potes-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: clamp(28px, 5vw, 64px); align-items: center; }
+@media (max-width: 860px) { .potes-grade { grid-template-columns: minmax(0, 1fr); } .potes-grade .celular { justify-self: center; } }
+.potes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 620px) { .potes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pote { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 16px 10px; border-radius: var(--r-lg); background: var(--papel); border: 2px solid var(--borda); min-width: 0; }
+.pote svg { width: 64px; height: auto; }
+.pote strong { font-family: var(--f-titulo); font-weight: 600; font-size: 1.15rem; }
+.pote .fatia { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--tinta-suave); font-size: 0.9rem; }
+.pote p { font-size: 0.9rem; color: var(--tinta-suave); line-height: 1.4; }
+.potes-nota { margin-top: 18px; color: var(--tinta-suave); }
+
+/* ---------- Criança e pais ---------- */
+.dois-lados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .dois-lados { grid-template-columns: minmax(0, 1fr); } }
+.lado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 190px); gap: 20px; padding: 26px; border-radius: var(--r-xl); background: var(--papel); border: 2px solid var(--borda); align-items: start; }
+@media (max-width: 520px) { .lado { grid-template-columns: minmax(0, 1fr); } .lado .celular { justify-self: center; width: min(100%, 240px); } }
+.lado h3 { font-size: 1.5rem; margin-bottom: 12px; }
+.lado .celular { width: 100%; }
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lista li { position: relative; padding-left: 26px; }
+.lista li::before {
+  content: "★"; position: absolute; left: 0; top: 0;
+  color: var(--ambar-texto); font-size: 0.95rem;
+}
+
+/* ---------- Temas ---------- */
+.temas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 980px) { .temas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tema { display: grid; gap: 12px; justify-items: center; text-align: center; min-width: 0; }
+.tema .celular { width: min(100%, 240px); }
+.tema h3 { font-size: 1.45rem; }
+.tema p { font-size: 0.92rem; color: var(--tinta-suave); max-width: 15rem; }
+.tema.caderno h3 { font-family: var(--f-caderno); font-weight: 700; color: #24408E; }
+.tema.cofrinho h3 { font-family: var(--f-cofrinho); font-weight: 400; color: #0F6E5F; }
+.tema.classico h3 { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 800; color: #000000; }
+.aviso-versao { display: inline-flex; align-self: start; justify-self: start; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--ambar-fundo); color: var(--ambar-texto); font-weight: 600; font-size: 0.9rem; }
+
+/* ---------- Privacidade ---------- */
+.privacidade { background: var(--menta); color: var(--menta-texto); }
+.privacidade .cabeca-secao p { color: var(--menta-texto); }
+.privacidade .rotulo { color: var(--menta-texto); }
+.confianca { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .confianca { grid-template-columns: minmax(0, 1fr); } }
+.confianca div { padding: 20px 22px; border-radius: var(--r-lg); background: rgba(255, 255, 255, 0.72); display: grid; gap: 6px; }
+.confianca h3 { font-size: 1.15rem; color: var(--menta-texto); }
+.confianca p { font-size: 0.98rem; }
+.privacidade .link-politica { margin-top: 20px; }
+.privacidade a { color: var(--menta-texto); font-weight: 600; display: inline-block; padding-block: 6px; }
+
+/* ---------- Preço ---------- */
+.preco-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .preco-grade { grid-template-columns: minmax(0, 1fr); } }
+.plano { display: grid; gap: 8px; align-content: start; padding: 26px; border-radius: var(--r-xl); background: var(--papel); border: 2px solid var(--borda); }
+.plano.destaque { border-color: var(--azul); box-shadow: 0 6px 0 var(--azul-fundo); }
+.plano .nome { font-family: var(--f-titulo); font-weight: 600; font-size: 1.2rem; }
+.plano .valor { font-family: var(--f-titulo); font-weight: 700; font-size: 2.4rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.plano .valor small { font-size: 1rem; font-weight: 500; color: var(--tinta-suave); }
+.plano p { color: var(--tinta-suave); font-size: 0.98rem; }
+.selo-plano { justify-self: start; padding: 4px 12px; border-radius: 999px; background: var(--azul-fundo); color: var(--azul); font-weight: 700; font-size: 0.82rem; }
+.preco-letras { margin-top: 18px; font-size: 0.92rem; color: var(--tinta-suave); max-width: 52rem; }
+
+/* ---------- Parceiros ---------- */
+.parceiros { background: var(--tinta); color: #F5F2FF; }
+.parceiros .rotulo { color: #C9C3E0; }
+.parceiros .cabeca-secao p { color: #DAD5EE; }
+.parceiros h2, .parceiros h3 { color: #FFFFFF; }
+.parceiros-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .parceiros-grade { grid-template-columns: minmax(0, 1fr); } }
+.parceiros-grade > div { padding: 22px; border-radius: var(--r-lg); background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); display: grid; gap: 8px; align-content: start; }
+.parceiros-grade p { color: #DAD5EE; font-size: 0.98rem; }
+.mapa-prof { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.95rem; color: #DAD5EE; }
+.mapa-prof b { color: #FFFFFF; font-weight: 600; }
+.contato {
+  margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center;
+  padding: 22px; border-radius: var(--r-lg); background: #FFFCF2; color: var(--tinta);
+}
+.contato p { flex: 1 1 18rem; min-width: 0; }
+.contato .email { font-family: var(--f-titulo); font-weight: 600; font-size: 1.15rem; word-break: break-all; user-select: all; }
+.contato .acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+.copiado { font-size: 0.9rem; color: var(--verde-texto); font-weight: 600; min-height: 1.4em; }
+
+/* ---------- Perguntas ---------- */
+.perguntas { display: grid; gap: 10px; max-width: 52rem; }
+.perguntas details { border-radius: var(--r-md); background: var(--papel); border: 2px solid var(--borda); }
+.perguntas summary {
+  cursor: pointer; list-style: none; padding: 16px 20px; min-height: 48px;
+  font-family: var(--f-titulo); font-weight: 600; font-size: 1.1rem;
+  display: flex; justify-content: space-between; gap: 16px; align-items: center;
+}
+.perguntas summary::-webkit-details-marker { display: none; }
+.perguntas summary::after { content: "+"; font-size: 1.4rem; color: var(--azul); flex: none; }
+.perguntas details[open] summary::after { content: "–"; }
+.perguntas details > div { padding: 0 20px 18px; color: var(--tinta-suave); display: grid; gap: 8px; }
+
+/* ---------- Final e rodapé ---------- */
+.final { text-align: center; }
+.final .conteudo { display: grid; gap: 18px; justify-items: center; }
+.final p { color: var(--tinta-suave); max-width: 36rem; }
+.rodape { border-top: 2px solid var(--borda); padding-block: 32px 40px; font-size: 0.92rem; color: var(--tinta-suave); }
+.rodape .conteudo { display: grid; gap: 14px; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.rodape nav a { color: var(--tinta); font-weight: 600; text-decoration: none; padding-block: 8px; }
+.rodape nav a:hover { color: var(--azul); }
+.rodape small { font-size: 0.8rem; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="conteudo">
+    <a class="marca" href="#topo" aria-label="Rotina Infantil, início">
+      <img src="img/icone-96.webp" alt="" width="40" height="40">
+      <span>Rotina Infantil</span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#potes">Potes</a>
+      <a href="#temas">Temas</a>
+      <a href="#preco">Preço</a>
+      <a href="#parceiros">Para profissionais</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+<section class="hero" aria-labelledby="titulo-hero">
+  <div class="conteudo">
+    <div class="hero-texto">
+      <span class="rotulo">Rotina visual · crianças de 6 a 12 anos</span>
+      <h1 id="titulo-hero">A criança não erra a rotina por teimosia. Ela erra porque não enxerga o tempo.</h1>
+      <p class="lead">No Rotina Infantil o dia aparece em blocos do tamanho real de cada atividade. A criança <strong>vê</strong> o que vem a seguir, inicia e conclui sozinha, e ganha estrelas que viram prêmios e dinheiro nos potes.</p>
+      <div class="selos">
+        <a href="https://apps.apple.com/br/app/rotina-infantil/id6807030141" aria-label="Baixar na App Store">
+          <img src="img/selo-app-store.svg" alt="Baixar na App Store" width="150" height="50">
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.strategile.rotina_infantil&amp;hl=pt_BR" aria-label="Disponível no Google Play">
+          <img src="img/selo-google-play.png" alt="Disponível no Google Play" width="168" height="50">
+        </a>
+      </div>
+      <p class="nota-teste"><b>7 dias livres</b>, sem cadastro e sem cartão. Depois, R$ 9,90 por mês ou R$ 99,90 por ano.</p>
+    </div>
+    <div class="hero-tela">
+      <div class="celular">
+        <img src="img/turma-agora.webp" alt="Tela da criança no app: saudação, sequência de 10 dias, estrelas conquistadas, quatro potes e a próxima atividade, Brincar, com o botão Iniciar." width="390" height="844" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dia faixa" aria-labelledby="titulo-dia">
+  <div class="conteudo">
+    <div class="dia-topo">
+      <h2 id="titulo-dia">Um dia de 24 horas, desenhado na proporção certa</h2>
+      <p>Esta é a rotina pronta “Disciplina e Responsabilidade” para 8 e 9 anos, do jeito que vem no app. Toque num bloco ou use as setas.</p>
+    </div>
+    <div class="barra" id="barra" role="img" aria-label="Faixa de 24 horas, das 06:30 às 06:30, com 15 atividades. Use as setas abaixo para percorrer."></div>
+    <div class="eixo" id="eixo" aria-hidden="true"></div>
+    <div class="dia-controle">
+      <button type="button" class="seta" id="dia-anterior" aria-label="Atividade anterior">‹</button>
+      <p class="legenda-dia" id="legenda-dia" aria-live="polite"></p>
+      <button type="button" class="seta" id="dia-proxima" aria-label="Próxima atividade">›</button>
+    </div>
+    <p class="dia-rodape">Dormir ocupa quase metade da faixa; a TV, um bloco pequeno. É essa diferença de tamanho que a criança passa a enxergar.</p>
+  </div>
+</section>
+
+<section class="faixa" id="por-que" aria-labelledby="titulo-por-que">
+  <div class="conteudo">
+    <div class="cabeca-secao">
+      <span class="rotulo">O que dizem as referências</span>
+      <h2 id="titulo-por-que">Sono, tela e movimento têm medida</h2>
+      <p>Sobre a hora de dormir, a Sociedade Brasileira de Pediatria lembra que uma rotina regular ajuda a criança a ganhar segurança, confiança e, aos poucos, independência. Estes são os números que orientam o dia dela.</p>
+    </div>
+    <div class="dados">
+      <article class="dado">
+        <span class="numero">1 a 2 h</span>
+        <p>de tela por dia, no máximo, dos 6 aos 10 anos, sempre com supervisão.</p>
+        <cite>Sociedade Brasileira de Pediatria, atualização 2024. <a href="https://www.sbp.com.br/?p=22482">Ver fonte</a></cite>
+      </article>
+      <article class="dado">
+        <span class="numero">9 a 12 h</span>
+        <p>de sono por dia dos 6 aos 12 anos.</p>
+        <cite>SBP, Higiene do Sono, 2021, com base na American Academy of Sleep Medicine. <a href="https://www.sbp.com.br/fileadmin/user_upload/23196c-DC_Higiene_do_Sono_-_Atualizacao_2021.pdf">Ver fonte</a></cite>
+      </article>
+      <article class="dado">
+        <span class="numero">60 min</span>
+        <p>ou mais de atividade física por dia, dos 6 aos 17 anos.</p>
+        <cite>Ministério da Saúde, Guia de Atividade Física para a População Brasileira, 2021. <a href="https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_populacao_brasileira.pdf">Ver fonte</a></cite>
+      </article>
+      <article class="dado">
+        <span class="numero">55%</span>
+        <p>das crianças de 9 e 10 anos que usam a internet já têm celular próprio. O guia do Governo Federal orienta esperar até os 12 anos.</p>
+        <cite>TIC Kids Online Brasil 2025, Cetic.br/NIC.br. <a href="https://www.cetic.br/media/docs/publicacoes/2/pt-br/20260317181001/tic_kids_online_2025_resumo_executivo.pdf.pdf">Ver fonte</a> · Secom, guia Crianças, Adolescentes e Telas. <a href="https://www.gov.br/secom/pt-br/assuntos/uso-de-telas-por-criancas-e-adolescentes/guia/destaques-do-guia/resumo-das-recomendacoes/">Ver fonte</a></cite>
+      </article>
+    </div>
+    <div class="ponte">
+      <strong>As 15 rotinas prontas do app já seguem essas medidas.</strong>
+      <span>O bloco Dormir fica entre 10h05 e 11h40, a TV nunca passa de 1h15 e a prioridade Exercício e Movimento garante 60 minutos ou mais de movimento.</span>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" id="como-funciona" aria-labelledby="titulo-como" style="padding-top: 0">
+  <div class="conteudo">
+    <div class="cabeca-secao">
+      <span class="rotulo">Como funciona</span>
+      <h2 id="titulo-como">Do primeiro toque ao primeiro prêmio</h2>
+      <p>Você monta em poucos minutos. Depois, quem usa é a criança.</p>
+    </div>
+    <ol class="passos" style="list-style: none; margin: 0; padding: 0">
+      <li class="passo">
+        <div class="passo-cabeca"><div>
+          <h3>Escolha do que a criança mais precisa agora</h3>
+          <p>São cinco prioridades, cada uma em três faixas de idade. O dia inteiro já vem montado, e tudo pode ser renomeado, removido ou mudado de horário.</p>
+        </div></div>
+        <div class="celular"><img src="img/inicio-prioridades.webp" alt="Primeiro acesso do app: Do que Helena mais precisa agora? Cartões das prioridades Disciplina e Responsabilidade, Foco e Estudos e Exercício e Movimento, com hora de acordar e horas de sono." width="390" height="844" loading="lazy"></div>
+      </li>
+      <li class="passo">
+        <div class="passo-cabeca"><div>
+          <h3>A criança segue o dia sozinha</h3>
+          <p>Cada atividade tem seu bloco, sua hora e o botão Iniciar. Concluiu, ganhou estrelas. Ninguém precisa repetir “falta pouco”.</p>
+        </div></div>
+        <div class="celular"><img src="img/turma-linha-do-tempo.webp" alt="Linha do tempo do dia: Despertar, Arrumar a cama e o quarto, Café da manhã e Escola, cada bloco com horário, duração e botão Iniciar." width="390" height="844" loading="lazy"></div>
+      </li>
+      <li class="passo">
+        <div class="passo-cabeca"><div>
+          <h3>Estrelas viram prêmios e dinheiro</h3>
+          <p>Você define os prêmios e quanto cada um custa. A criança resgata quando junta o bastante e divide o que ganhou nos quatro potes.</p>
+        </div></div>
+        <div class="celular"><img src="img/turma-potes.webp" alt="Tela Meus Prêmios: 12 estrelas conquistadas, botão Dividir nos meus potes, os potes Gastar, Reserva, Sementinha e Dízimo, e o prêmio Escolher o filme da noite pronto para resgatar." width="390" height="844" loading="lazy"></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="faixa" id="prioridades" aria-labelledby="titulo-prioridades" style="padding-top: 0">
+  <div class="conteudo">
+    <div class="cabeca-secao">
+      <span class="rotulo">Cinco prioridades</span>
+      <h2 id="titulo-prioridades">Comece pela maior dificuldade de hoje</h2>
+      <p>Uma rotina resolve um problema de cada vez, e dá para trocar de prioridade quando quiser.</p>
+    </div>
+    <div class="prioridades">
+      <article class="prioridade">
+        <h3>Disciplina e Responsabilidade</h3>
+        <p>Quarto bagunçado, mochila esquecida, resistência a combinados. O dia tem âncoras de organização e termina com uma checagem com os pais.</p>
+      </article>
+      <article class="prioridade">
+        <h3>Foco e Estudos</h3>
+        <p>Dificuldade de concentração, reforço escolar ou a guerra da lição de casa. Estudo em blocos do tamanho da atenção da idade, e tela só depois do estudo.</p>
+      </article>
+      <article class="prioridade">
+        <h3>Exercício e Movimento</h3>
+        <p>Energia sobrando ou tela demais. Garante os 60 minutos diários de movimento e termina o dia com relaxamento.</p>
+      </article>
+      <article class="prioridade">
+        <h3>Alimentação Saudável</h3>
+        <p>Seletividade, ultraprocessados ou refeição apressada com tela à mesa. Refeições em família e a criança na cozinha todos os dias.</p>
+      </article>
+      <article class="prioridade">
+        <h3>Equilíbrio Emocional</h3>
+        <p>Escola nova, irmão novo, separação ou luto. Ritmo mais suave, tempo livre e a conversa sobre o dia antes de dormir.</p>
+      </article>
+    </div>
+    <div class="faixas-idade" aria-label="Faixas de idade">
+      <span>6 a 7 anos · tarefas curtas e com ajuda</span>
+      <span>8 a 9 anos · já faz sozinha</span>
+      <span>10 a 12 anos · planeja o próprio dia</span>
+    </div>
+  </div>
+</section>
+
+<section class="faixa potes-faixa" id="potes" aria-labelledby="titulo-potes">
+  <div class="conteudo potes-grade">
+    <div>
+      <div class="cabeca-secao">
+        <span class="rotulo">Os quatro potes</span>
+        <h2 id="titulo-potes">Gastar, guardar, fazer render e doar</h2>
+        <p>A criança divide o que conquistou e vê o corte antes de confirmar. Aprende a palavra junto com o hábito.</p>
+      </div>
+      <div class="potes">
+        <div class="pote">
+          <svg viewBox="0 0 70 86" aria-hidden="true"><rect x="8" y="16" width="54" height="66" rx="16" fill="#FFFFFF"/><clipPath id="p1"><rect x="8" y="16" width="54" height="66" rx="16"/></clipPath><rect x="8" y="26" width="54" height="56" fill="var(--pote-gastar)" clip-path="url(#p1)"/><rect x="8" y="16" width="54" height="66" rx="16" fill="none" stroke="#2A2440" stroke-width="2.5"/><rect x="16" y="6" width="38" height="12" rx="5" fill="var(--pote-gastar)" fill-opacity="0.45" stroke="#2A2440" stroke-width="2.5"/></svg>
+          <strong>Gastar</strong>
+          <span class="fatia">70%</span>
+          <p>É daqui que sai o prêmio. Ninguém tira o que está lá.</p>
+        </div>
+        <div class="pote">
+          <svg viewBox="0 0 70 86" aria-hidden="true"><rect x="8" y="16" width="54" height="66" rx="16" fill="#FFFFFF"/><clipPath id="p2"><rect x="8" y="16" width="54" height="66" rx="16"/></clipPath><rect x="8" y="58" width="54" height="24" fill="var(--pote-reserva)" clip-path="url(#p2)"/><rect x="8" y="16" width="54" height="66" rx="16" fill="none" stroke="#2A2440" stroke-width="2.5"/><rect x="16" y="6" width="38" height="12" rx="5" fill="var(--pote-reserva)" fill-opacity="0.45" stroke="#2A2440" stroke-width="2.5"/></svg>
+          <strong>Reserva</strong>
+          <span class="fatia">10%</span>
+          <p>Para o que ninguém planeja. Junta-se antes de precisar.</p>
+        </div>
+        <div class="pote">
+          <svg viewBox="0 0 70 86" aria-hidden="true"><rect x="8" y="16" width="54" height="66" rx="16" fill="#FFFFFF"/><clipPath id="p3"><rect x="8" y="16" width="54" height="66" rx="16"/></clipPath><rect x="8" y="44" width="54" height="38" fill="var(--pote-semente)" clip-path="url(#p3)"/><rect x="8" y="16" width="54" height="66" rx="16" fill="none" stroke="#2A2440" stroke-width="2.5"/><rect x="16" y="6" width="38" height="12" rx="5" fill="var(--pote-semente)" fill-opacity="0.45" stroke="#2A2440" stroke-width="2.5"/></svg>
+          <strong>Sementinha</strong>
+          <span class="fatia">10%</span>
+          <p>Rende sozinho com o tempo, e uma planta cresce junto.</p>
+        </div>
+        <div class="pote">
+          <svg viewBox="0 0 70 86" aria-hidden="true"><rect x="8" y="16" width="54" height="66" rx="16" fill="#FFFFFF"/><clipPath id="p4"><rect x="8" y="16" width="54" height="66" rx="16"/></clipPath><rect x="8" y="68" width="54" height="14" fill="var(--pote-dizimo)" clip-path="url(#p4)"/><rect x="8" y="16" width="54" height="66" rx="16" fill="none" stroke="#2A2440" stroke-width="2.5"/><rect x="16" y="6" width="38" height="12" rx="5" fill="var(--pote-dizimo)" fill-opacity="0.45" stroke="#2A2440" stroke-width="2.5"/></svg>
+          <strong>Dízimo</strong>
+          <span class="fatia">10%</span>
+          <p>Dízimos, ofertas e ajudar quem precisa, com diário do que foi entregue.</p>
+        </div>
+      </div>
+      <p class="potes-nota">Nomes, fatias e ícones são da família: dá para renomear, mudar a divisão ou desligar Reserva, Sementinha e Dízimo. Nos Ajustes, você define quanto vale cada estrela em dinheiro.</p>
+    </div>
+    <div class="celular"><img src="img/cofrinho-potes.webp" alt="Os mesmos quatro potes no tema Cofrinho, desenhados como porquinhos que enchem." width="390" height="844" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="faixa" id="criancas-e-pais" aria-labelledby="titulo-lados">
+  <div class="conteudo">
+    <div class="cabeca-secao">
+      <span class="rotulo">Dois lados do mesmo app</span>
+      <h2 id="titulo-lados">A criança usa. Você acompanha.</h2>
+    </div>
+    <div class="dois-lados">
+      <article class="lado">
+        <div>
+          <h3>Para a criança</h3>
+          <ul class="lista">
+            <li>A rotina de hoje em blocos, na ordem do dia</li>
+            <li>“A seguir”, para saber o que vem sem perguntar</li>
+            <li>Estrelas ao concluir, de acordo com o comportamento</li>
+            <li>Prêmios que ela mesma resgata</li>
+            <li>Dias cumpridos viram sequência, e cada marco solta um amiguinho novo na coleção</li>
+          </ul>
+        </div>
+        <div class="celular"><img src="img/turma-amiguinhos.webp" alt="Coleção de amiguinhos liberados pela sequência de dias cumpridos." width="390" height="844" loading="lazy"></div>
+      </article>
+      <article class="lado">
+        <div>
+          <h3>Para os pais</h3>
+          <ul class="lista">
+            <li>Uma rotina para cada dia da semana, com cópia de um dia para outro</li>
+            <li>Mais de um filho, cada um com rotina, prêmios e potes próprios</li>
+            <li>O resumo da semana: dias fechados e o que mudou desde a semana passada</li>
+            <li>Calendário para ver a rotina de qualquer data</li>
+            <li>Área dos responsáveis separada, aberta com uma conta de soma</li>
+          </ul>
+        </div>
+        <div class="celular curto"><img src="img/turma-semana.webp" alt="Resumo da semana: Helena fechou 6 dias, 2 a mais que na semana passada; 90 de 90 atividades concluídas e sequência de 10 dias." width="390" height="544" loading="lazy"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" id="temas" aria-labelledby="titulo-temas" style="padding-top: 0">
+  <div class="conteudo">
+    <div class="cabeca-secao">
+      <span class="rotulo">Temas</span>
+      <h2 id="titulo-temas">O mesmo app, com a cara da sua casa</h2>
+      <p>O tema muda só a aparência: cores, letras e o desenho dos potes. As regras e as telas são as mesmas.</p>
+      <span class="aviso-versao">Os temas chegam com a versão 1.3</span>
+    </div>
+    <div class="temas">
+      <figure class="tema classico" style="margin: 0">
+        <div class="celular"><img src="img/classico-agora.webp" alt="Tela da criança no tema Clássico." width="390" height="844" loading="lazy"></div>
+        <h3>Clássico</h3>
+        <p>O visual de sempre do app.</p>
+      </figure>
+      <figure class="tema turma" style="margin: 0">
+        <div class="celular"><img src="img/turma-agora.webp" alt="Tela da criança no tema Turma, com potes de vidro." width="390" height="844" loading="lazy"></div>
+        <h3>Turma</h3>
+        <p>Creme e azul, letras redondas e potes de vidro que enchem.</p>
+      </figure>
+      <figure class="tema caderno" style="margin: 0">
+        <div class="celular"><img src="img/caderno-agora.webp" alt="Tela da criança no tema Caderno, com fundo pautado e potes em pasta." width="390" height="844" loading="lazy"></div>
+        <h3>Caderno</h3>
+        <p>Papel pautado, tinta azul e potes em pasta.</p>
+      </figure>
+      <figure class="tema cofrinho" style="margin: 0">
+        <div class="celular"><img src="img/cofrinho-agora.webp" alt="Tela da criança no tema Cofrinho, com potes em forma de porquinho." width="390" height="844" loading="lazy"></div>
+        <h3>Cofrinho</h3>
+        <p>Verde de cédula, dourado de moeda e potes em porquinho.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="faixa privacidade" id="privacidade" aria-labelledby="titulo-privacidade">
+  <div class="conteudo">
+    <div class="cabeca-secao">
+      <span class="rotulo">Privacidade</span>
+      <h2 id="titulo-privacidade">Feito para criança, do jeito que tem de ser</h2>
+      <p>O app abre sem conta e funciona sem internet. Sem conta, nada sai do aparelho.</p>
+    </div>
+    <div class="confianca">
+      <div>
+        <h3>Conta só se você quiser</h3>
+        <p>Ela serve para levar a rotina para outro aparelho. É do adulto, fica atrás do portão dos responsáveis, e a criança nunca cria conta.</p>
+      </div>
+      <div>
+        <h3>Fotos ficam no aparelho</h3>
+        <p>Com a conta, a cópia da rotina vai para a nuvem. As fotos das crianças não vão: ficam no aparelho onde foram escolhidas.</p>
+      </div>
+      <div>
+        <h3>Sem anúncio, sem rastreador</h3>
+        <p>Nenhuma rede de publicidade, nenhuma ferramenta de análise de uso, nenhum identificador de publicidade. Você apaga tudo quando quiser.</p>
+      </div>
+    </div>
+    <p class="link-politica"><a href="https://www.strategilecompany.com.br/rotina-infantil/privacidade.html">Ler a política de privacidade completa</a></p>
+  </div>
+</section>
+
+<section class="faixa" id="preco" aria-labelledby="titulo-preco">
+  <div class="conteudo">
+    <div class="cabeca-secao">
+      <span class="rotulo">Preço</span>
+      <h2 id="titulo-preco">Uma semana inteira antes de decidir</h2>
+      <p>Monte a rotina e viva sete dias com ela. O teste começa na primeira abertura, no próprio aparelho: sem cadastro e sem cartão.</p>
+    </div>
+    <div class="preco-grade">
+      <div class="plano">
+        <span class="nome">Teste</span>
+        <span class="valor">7 dias <small>livres</small></span>
+        <p>Tudo liberado, a partir da primeira vez que o app abre.</p>
+      </div>
+      <div class="plano">
+        <span class="nome">Mensal</span>
+        <span class="valor">R$ 9,90 <small>por mês</small></span>
+        <p>Cobrado pela App Store ou pelo Google Play.</p>
+      </div>
+      <div class="plano destaque">
+        <span class="selo-plano">Sai por dez meses</span>
+        <span class="nome">Anual</span>
+        <span class="valor">R$ 99,90 <small>por ano</small></span>
+        <p>Doze meses pelo preço de dez.</p>
+      </div>
+    </div>
+    <p class="preco-letras">A assinatura renova sozinha até você cancelar, na área de assinaturas da loja. Na App Store, o cancelamento vale se feito até 24 horas antes do fim do período. Fora do Brasil o preço aparece convertido, dentro do app.</p>
+  </div>
+</section>
+
+<section class="faixa parceiros" id="parceiros" aria-labelledby="titulo-parceiros">
+  <div class="conteudo">
+    <div class="cabeca-secao">
+      <span class="rotulo">Para escolas e profissionais</span>
+      <h2 id="titulo-parceiros">Você passa tarefas para crianças? Elas cabem no dia delas.</h2>
+      <p>Escolas, nutricionistas, psicopedagogos e outros profissionais orientam famílias toda semana. O Rotina Infantil põe essa orientação no dia da criança, com horário e estrela no fim.</p>
+    </div>
+    <div class="parceiros-grade">
+      <div>
+        <h3>Uma prioridade para cada conversa</h3>
+        <ul class="mapa-prof">
+          <li><b>Nutrição:</b> Alimentação Saudável</li>
+          <li><b>Escola e reforço:</b> Foco e Estudos</li>
+          <li><b>Educação física:</b> Exercício e Movimento</li>
+          <li><b>Psicologia:</b> Equilíbrio Emocional</li>
+          <li><b>Família e escola:</b> Disciplina e Responsabilidade</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tarefas prontas por tema</h3>
+        <p>Cada tema traz sugestões de atividades com horário: casa no Turma, escola no Caderno, dinheiro no Cofrinho. A família escolhe o que entra.</p>
+      </div>
+      <div>
+        <h3>Sem cadastro da criança</h3>
+        <p>A família instala e usa sem conta. Não há anúncio nem rastreador, o que facilita indicar o app para pais de alunos e pacientes.</p>
+      </div>
+    </div>
+    <div class="contato">
+      <p>Estamos começando as primeiras parcerias e queremos entender como você trabalha. Escreva para <span class="email" id="email-contato">strategilesoftware@gmail.com</span></p>
+      <div class="acoes">
+        <button type="button" class="botao" id="copiar-email">Copiar e-mail</button>
+        <a class="botao claro" href="mailto:strategilesoftware@gmail.com?subject=Parceria%20Rotina%20Infantil">Abrir no e-mail</a>
+      </div>
+      <span class="copiado" id="copiado" role="status"></span>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" id="perguntas" aria-labelledby="titulo-perguntas">
+  <div class="conteudo">
+    <div class="cabeca-secao">
+      <span class="rotulo">Perguntas</span>
+      <h2 id="titulo-perguntas">Antes de baixar</h2>
+    </div>
+    <div class="perguntas">
+      <details>
+        <summary>Para que idade é?</summary>
+        <div><p>De 6 a 12 anos, em três faixas: 6 a 7, 8 a 9 e 10 a 12. A faixa muda o tamanho das tarefas, o tempo de estudo e a hora de dormir.</p></div>
+      </details>
+      <details>
+        <summary>Precisa de internet ou de cadastro?</summary>
+        <div><p>Não. O app abre sem conta e funciona offline. A conta é opcional, do adulto, e serve só para levar a rotina para outro aparelho.</p></div>
+      </details>
+      <details>
+        <summary>Como funciona o teste de 7 dias?</summary>
+        <div><p>Começa na primeira vez que o app abre, no próprio aparelho, sem cadastro e sem cartão. Para continuar depois dos 7 dias, é preciso assinar.</p></div>
+      </details>
+      <details>
+        <summary>Como cancelo a assinatura?</summary>
+        <div><p>Pela área de assinaturas da App Store ou do Google Play, onde a cobrança é feita. Na App Store, até 24 horas antes do fim do período em vigor.</p></div>
+      </details>
+      <details>
+        <summary>Serve para mais de um filho?</summary>
+        <div><p>Sim. Cada criança tem rotina, prêmios, estrelas e potes próprios no mesmo app.</p></div>
+      </details>
+      <details>
+        <summary>A criança consegue mudar a rotina?</summary>
+        <div><p>A rotina, os prêmios e os potes ficam na área dos responsáveis, que abre com uma conta de soma com “vai um”, como 47 + 38. É uma barreira para a criança não mexer sem querer. Com os maiores, vale combinar que essa área é dos adultos.</p></div>
+      </details>
+      <details>
+        <summary>As estrelas são dinheiro de verdade?</summary>
+        <div><p>As estrelas são a moeda do app. Os prêmios e o custo de cada um são vocês que definem, e nos Ajustes você escolhe quanto vale cada estrela em dinheiro.</p></div>
+      </details>
+      <details>
+        <summary>Tem anúncio?</summary>
+        <div><p>Não. Nenhum anúncio, nenhum rastreador e nenhum identificador de publicidade.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="faixa final" aria-labelledby="titulo-final" style="padding-top: 0">
+  <div class="conteudo">
+    <h2 id="titulo-final">Monte a rotina hoje</h2>
+    <p>Escolha a prioridade, a idade e pronto: amanhã cedo o dia já está na tela.</p>
+    <div class="selos">
+      <a href="https://apps.apple.com/br/app/rotina-infantil/id6807030141" aria-label="Baixar na App Store">
+        <img src="img/selo-app-store.svg" alt="Baixar na App Store" width="150" height="50" loading="lazy">
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.strategile.rotina_infantil&amp;hl=pt_BR" aria-label="Disponível no Google Play">
+        <img src="img/selo-google-play.png" alt="Disponível no Google Play" width="168" height="50" loading="lazy">
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape" id="suporte">
+  <div class="conteudo">
+    <nav aria-label="Documentos e suporte">
+      <a href="https://www.strategilecompany.com.br/rotina-infantil/">Suporte</a>
+      <a href="https://www.strategilecompany.com.br/rotina-infantil/privacidade.html">Privacidade</a>
+      <a href="https://www.strategilecompany.com.br/rotina-infantil/termos.html">Termos de uso</a>
+      <a href="https://www.strategilecompany.com.br/rotina-infantil/exclusao-conta.html">Excluir conta</a>
+    </nav>
+    <p>Rotina Infantil é um app da Strategile Company. Dúvidas: strategilesoftware@gmail.com</p>
+    <small>App Store é uma marca de serviço da Apple Inc., registrada nos EUA e em outros países. Google Play e o logotipo do Google Play são marcas da Google LLC.</small>
+  </div>
+</footer>
+
+<script>
+/* A rotina pronta "Disciplina e Responsabilidade", 8 a 9 anos, de
+   src/data/routineModels.ts, com as cores dos tipos de src/data/activityTypes.ts.
+   Soma 1440 minutos: o dia fecha às 06:30 do dia seguinte. */
+(function () {
+  var INICIO = 6 * 60 + 30;
+  var COR = {
+    despertar: "#FFD60A", tarefas: "#A2845E", refeicao: "#FF9500", educacional: "#007AFF",
+    licao: "#AF52DE", leitura: "#30B0C7", brincar: "#FF2D55", tv: "#FFB300",
+    higiene: "#32ADE6", familia: "#64D2FF", sono: "#5856D6"
+  };
+  var PASSOS = [
+    ["Despertar", "despertar", 20], ["Arrumar a cama e o quarto", "tarefas", 20],
+    ["Café da manhã", "refeicao", 30], ["Escola", "educacional", 270],
+    ["Almoço", "refeicao", 40], ["Tarefa do lar (louça)", "tarefas", 30],
+    ["Lição de casa", "licao", 60], ["Leitura", "leitura", 40],
+    ["Brincar", "brincar", 90], ["Organizar mochila e material", "tarefas", 30],
+    ["TV", "tv", 60], ["Jantar", "refeicao", 40], ["Banho", "higiene", 30],
+    ["Conversa em família", "familia", 20], ["Dormir", "sono", 660]
+  ];
+  var z = function (n) { return (n < 10 ? "0" : "") + n; };
+  var hora = function (m) { m = ((m % 1440) + 1440) % 1440; return z(Math.floor(m / 60)) + ":" + z(m % 60); };
+  var duracao = function (m) { var h = Math.floor(m / 60), r = m % 60; return h ? h + "h" + (r ? z(r) : "") : r + " min"; };
+  /* Mistura com branco: o tema Turma pinta os blocos em tom claro, com texto em tinta. */
+  var claro = function (hex, p) {
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    var m = function (c) { return Math.round(c + (255 - c) * p); };
+    return "rgb(" + m(r) + "," + m(g) + "," + m(b) + ")";
+  };
+  var barra = document.getElementById("barra");
+  var legenda = document.getElementById("legenda-dia");
+  var eixo = document.getElementById("eixo");
+  if (!barra || !legenda) return;
+  var t = INICIO, botoes = [], atual = PASSOS.length - 1;
+  var mostrar = function (i) {
+    atual = (i + PASSOS.length) % PASSOS.length;
+    i = atual;
+    var p = PASSOS[i];
+    botoes.forEach(function (b, j) { b.classList.toggle("ativo", j === i); });
+    legenda.style.setProperty("--c", COR[p[1]]);
+    legenda.innerHTML = "";
+    var ponto = document.createElement("span"); ponto.className = "ponto";
+    var nome = document.createElement("strong"); nome.textContent = p[0];
+    var h = document.createElement("span"); h.className = "hora";
+    h.textContent = p.inicio + "–" + p.fim + " · " + duracao(p[2]);
+    legenda.appendChild(ponto); legenda.appendChild(nome); legenda.appendChild(h);
+  };
+  PASSOS.forEach(function (p, i) {
+    p.inicio = hora(t); t += p[2]; p.fim = hora(t);
+    var b = document.createElement("span");
+    b.style.flexGrow = p[2];
+    b.style.setProperty("--c", claro(COR[p[1]], p[1] === "sono" ? 0.35 : 0.45));
+    b.title = p[0] + " · " + p.inicio + "–" + p.fim;
+    if (p[2] >= 60) { var s = document.createElement("span"); s.textContent = p[0]; b.appendChild(s); }
+    b.addEventListener("click", function () { mostrar(i); });
+    b.addEventListener("mouseenter", function () { mostrar(i); });
+    barra.appendChild(b); botoes.push(b);
+  });
+  var ant = document.getElementById("dia-anterior");
+  var prox = document.getElementById("dia-proxima");
+  /* Rótulo só onde cabe: em tela estreita, Brincar e TV ficam finos demais. */
+  var rotulos = function () {
+    botoes.forEach(function (b) {
+      var s = b.firstChild;
+      if (s) s.style.visibility = b.clientWidth < 64 ? "hidden" : "visible";
+    });
+  };
+  rotulos();
+  window.addEventListener("resize", rotulos);
+  if (ant) ant.addEventListener("click", function () { mostrar(atual - 1); });
+  if (prox) prox.addEventListener("click", function () { mostrar(atual + 1); });
+  [["06:30", 0], ["12:00", 330], ["18:00", 690], ["00:00", 1050], ["06:30", 1440]].forEach(function (m) {
+    var s = document.createElement("span"); s.textContent = m[0];
+    s.style.left = (m[1] / 1440 * 100) + "%"; eixo.appendChild(s);
+  });
+  mostrar(PASSOS.length - 1);
+})();
+
+(function () {
+  var botao = document.getElementById("copiar-email");
+  var aviso = document.getElementById("copiado");
+  var email = document.getElementById("email-contato");
+  if (!botao || !email) return;
+  botao.addEventListener("click", function () {
+    var texto = email.textContent.trim();
+    var selecionar = function () {
+      var r = document.createRange(); r.selectNodeContents(email);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      aviso.textContent = "E-mail selecionado. Copie com Ctrl+C ou segurando o dedo.";
+    };
+    try {
+      navigator.clipboard.writeText(texto).then(function () { aviso.textContent = "E-mail copiado."; }, selecionar);
+    } catch (e) { selecionar(); }
+  });
+})();
+</script>
+</body>
+</html>
