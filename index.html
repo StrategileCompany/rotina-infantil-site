@@ -189,6 +189,23 @@ p { margin: 0; }
 }
 .celular img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 30px; background: var(--creme); }
 .celular.curto { aspect-ratio: 390 / 544; }
+/* Gravação real do app por cima da captura: muda, em loop, e só aparece quando começa a tocar.
+   Sem movimento reduzido nem autoplay, fica a captura. */
+.celular video {
+  position: absolute;
+  inset: 9px;
+  width: calc(100% - 18px);
+  height: calc(100% - 18px);
+  object-fit: cover;
+  object-position: top;
+  border-radius: 30px;
+  background: var(--creme);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.celular video.pronto { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .celular video { display: none; } }
 
 /* ---------- O dia em 24 h ---------- */
 .dia { background: var(--papel); border-block: 2px solid var(--borda); }
@@ -454,6 +471,7 @@ p { margin: 0; }
     <div class="hero-tela">
       <div class="celular">
         <img src="img/turma-agora.webp" alt="Tela da criança no app: saudação, sequência de 10 dias, estrelas conquistadas, quatro potes e a próxima atividade, Brincar, com o botão Iniciar." width="390" height="844" fetchpriority="high">
+        <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" data-src="videos/piloto.mp4"></video>
       </div>
     </div>
   </div>
@@ -525,7 +543,7 @@ p { margin: 0; }
           <h3>Escolha do que a criança mais precisa agora</h3>
           <p>São cinco prioridades, cada uma em três faixas de idade. O dia inteiro já vem montado, e tudo pode ser renomeado, removido ou mudado de horário.</p>
         </div></div>
-        <div class="celular"><img src="img/inicio-prioridades.webp" alt="Primeiro acesso do app: Do que Helena mais precisa agora? Cartões das prioridades Disciplina e Responsabilidade, Foco e Estudos e Exercício e Movimento, com hora de acordar e horas de sono." width="390" height="844" loading="lazy"></div>
+        <div class="celular"><img src="img/inicio-prioridades.webp" alt="Primeiro acesso do app: Do que Helena mais precisa agora? Cartões das prioridades Disciplina e Responsabilidade, Foco e Estudos e Exercício e Movimento, com hora de acordar e horas de sono." width="390" height="844" loading="lazy"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" data-src="videos/montar.mp4"></video></div>
       </li>
       <li class="passo">
         <div class="passo-cabeca"><div>
@@ -539,7 +557,7 @@ p { margin: 0; }
           <h3>Estrelas viram prêmios e dinheiro</h3>
           <p>Você define os prêmios e quanto cada um custa. A criança resgata quando junta o bastante e divide o que ganhou nos quatro potes.</p>
         </div></div>
-        <div class="celular"><img src="img/turma-potes.webp" alt="Tela Meus Prêmios: 12 estrelas conquistadas, botão Dividir nos meus potes, os potes Gastar, Reserva, Sementinha e Dízimo, e o prêmio Escolher o filme da noite pronto para resgatar." width="390" height="844" loading="lazy"></div>
+        <div class="celular"><img src="img/turma-potes.webp" alt="Tela Meus Prêmios: 12 estrelas conquistadas, botão Dividir nos meus potes, os potes Gastar, Reserva, Sementinha e Dízimo, e o prêmio Escolher o filme da noite pronto para resgatar." width="390" height="844" loading="lazy"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" data-src="videos/potes.mp4"></video></div>
       </li>
     </ol>
   </div>
@@ -653,7 +671,7 @@ p { margin: 0; }
             <li>Área dos responsáveis separada, aberta com uma conta de soma</li>
           </ul>
         </div>
-        <div class="celular curto"><img src="img/turma-semana.webp" alt="Resumo da semana: Helena fechou 6 dias, 2 a mais que na semana passada; 90 de 90 atividades concluídas e sequência de 10 dias." width="390" height="544" loading="lazy"></div>
+        <div class="celular"><img src="img/turma-pais.webp" alt="Área dos pais: Modelos de rotina, Atividades, Calendário, Prêmios, Crianças (Helena e Theo), A semana e Carteira." width="390" height="844" loading="lazy"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" data-src="videos/irmaos.mp4"></video></div>
       </article>
     </div>
   </div>
@@ -951,6 +969,29 @@ p { margin: 0; }
       navigator.clipboard.writeText(texto).then(function () { aviso.textContent = "E-mail copiado."; }, selecionar);
     } catch (e) { selecionar(); }
   });
+})();
+
+(function () {
+  // Os vídeos das telas só baixam quando chegam perto da tela, e pausam quando saem dela.
+  var videos = document.querySelectorAll("video[data-src]");
+  if (!videos.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (!v.getAttribute("src")) {
+          v.addEventListener("playing", function () { v.classList.add("pronto"); }, { once: true });
+          v.src = v.getAttribute("data-src");
+        }
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { rootMargin: "200px 0px" });
+  videos.forEach(function (v) { io.observe(v); });
 })();
 </script>
 </body>
