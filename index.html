@@ -972,26 +972,72 @@ p { margin: 0; }
 })();
 
 (function () {
-  // Os vídeos das telas só baixam quando chegam perto da tela, e pausam quando saem dela.
-  var videos = document.querySelectorAll("video[data-src]");
-  if (!videos.length || !("IntersectionObserver" in window)) return;
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var io = new IntersectionObserver(function (entradas) {
-    entradas.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) {
-        if (!v.getAttribute("src")) {
-          v.addEventListener("playing", function () { v.classList.add("pronto"); }, { once: true });
-          v.src = v.getAttribute("data-src");
-        }
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-      } else {
-        v.pause();
-      }
+  /* Ordem de carga: primeiro o topo (texto, fontes, captura do celular); depois o vídeo do topo;
+     depois, com a tela parada, as imagens e os vídeos do resto da página, um de cada vez, para que
+     tudo já esteja pronto quando a pessoa rolar. Com economia de dados ou rede 2G, o resto só baixa
+     quando chega perto da tela. Os vídeos tocam só enquanto aparecem. */
+  var videos = [].slice.call(document.querySelectorAll("video[data-src]"));
+  var movimento = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var rede = navigator.connection || {};
+  var poupar = rede.saveData || /(^|-)2g$/.test(rede.effectiveType || "");
+
+  var prepara = function (v) {
+    if (v.getAttribute("src")) return;
+    v.addEventListener("playing", function () { v.classList.add("pronto"); }, { once: true });
+    v.preload = "auto";
+    v.src = v.getAttribute("data-src");
+  };
+  /* Espera o vídeo ter o bastante para tocar inteiro (ou desistir), com teto de tempo. */
+  var pronto = function (v, ms) {
+    return new Promise(function (ok) {
+      if (v.readyState >= 4) return ok();
+      var fim = function () { clearTimeout(t); ok(); };
+      var t = setTimeout(fim, ms);
+      v.addEventListener("canplaythrough", fim, { once: true });
+      v.addEventListener("error", fim, { once: true });
     });
-  }, { rootMargin: "200px 0px" });
-  videos.forEach(function (v) { io.observe(v); });
+  };
+
+  var comecar = function () {
+    var io = null;
+    if (movimento && videos.length && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) {
+            prepara(v);
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            v.pause();
+          }
+        });
+      }, { rootMargin: "200px 0px" });
+      videos.forEach(function (v) { io.observe(v); });
+    }
+    if (poupar) return;
+    var topo = io ? videos[0] : null;
+    (topo ? pronto(topo, 4000) : Promise.resolve()).then(function () {
+      /* Imagens primeiro (é o que aparece ao rolar), depois os vídeos. */
+      return Promise.all([].map.call(document.querySelectorAll('img[loading="lazy"]'), function (img) {
+        img.loading = "eager";
+        if (img.complete) return null;
+        return new Promise(function (ok) {
+          var t = setTimeout(ok, 8000);
+          img.addEventListener("load", function () { clearTimeout(t); ok(); }, { once: true });
+          img.addEventListener("error", function () { clearTimeout(t); ok(); }, { once: true });
+        });
+      }));
+    }).then(function () {
+      if (!io) return;
+      videos.reduce(function (fila, v) {
+        return fila.then(function () { prepara(v); return pronto(v, 8000); });
+      }, Promise.resolve());
+    });
+  };
+
+  if (document.readyState === "complete") comecar();
+  else window.addEventListener("load", comecar, { once: true });
 })();
 </script>
 </body>
