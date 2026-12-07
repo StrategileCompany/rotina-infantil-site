@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quadro de rotina infantil para imprimir (grátis e editável)</title>
+<meta name="description" content="Quadro de rotina infantil semanal para imprimir grátis: edite as tarefas na própria página, imprima em A4 e deixe a criança marcar cada dia. Modelos de 6 a 12 anos.">
+<link rel="canonical" href="https://rotinainfantil.app.br/quadro-de-rotina-para-imprimir/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Rotina Infantil">
+<meta property="og:url" content="https://rotinainfantil.app.br/quadro-de-rotina-para-imprimir/">
+<meta property="og:title" content="Quadro de rotina infantil para imprimir (grátis e editável)">
+<meta property="og:description" content="Edite as tarefas, imprima em A4 e deixe a criança marcar a semana. Modelos prontos de 6 a 12 anos.">
+<meta property="og:image" content="https://rotinainfantil.app.br/img/icone-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/icone-192.png">
+<link rel="preload" href="/fontes/fredoka-700.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "O quadro de rotina é grátis?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Você edita as tarefas nesta página e imprime quantas vezes quiser, sem cadastro."}},
+    {"@type": "Question", "name": "Como editar o quadro antes de imprimir?", "acceptedAnswer": {"@type": "Answer", "text": "Escolha um modelo pela idade, toque no nome de qualquer tarefa para trocar o texto e use o botão Imprimir. No celular, escolha Salvar como PDF na tela de impressão."}},
+    {"@type": "Question", "name": "Quantas tarefas colocar na rotina de uma criança?", "acceptedAnswer": {"@type": "Answer", "text": "Comece com poucas, de 5 a 8 por dia, e só acrescente quando a criança já cumprir as primeiras sem lembrete."}}
+  ]
+}
+</script>
+<style>
+@font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url("/fontes/figtree-400.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 700; font-display: swap; src: url("/fontes/figtree-700.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 700; font-display: swap; src: url("/fontes/fredoka-700.woff2") format("woff2"); }
+:root {
+  --creme: #FFFCF2; --papel: #FFFFFF; --manteiga: #FBF3D2; --borda: #EDE2B4;
+  --tinta: #2A2440; --tinta-suave: #5B5670; --azul: #2F6FC4; --verde: #23804F;
+  --f-titulo: "Fredoka", "Figtree", ui-rounded, system-ui, sans-serif;
+  --f-texto: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--creme); color: var(--tinta); font-family: var(--f-texto); font-size: 17px; line-height: 1.55; }
+a { color: var(--azul); }
+.conteudo { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+header.topo { padding: 16px 0; border-bottom: 1px solid var(--borda); background: var(--papel); }
+header.topo .conteudo { display: flex; align-items: center; gap: 12px; }
+header.topo a.marca { display: flex; align-items: center; gap: 10px; font-family: var(--f-titulo); font-size: 20px; color: var(--tinta); text-decoration: none; }
+header.topo a.cta { margin-left: auto; font-weight: 700; font-size: 15px; }
+h1 { font-family: var(--f-titulo); font-size: clamp(28px, 6vw, 42px); line-height: 1.12; margin: 32px 0 10px; }
+h2 { font-family: var(--f-titulo); font-size: 24px; line-height: 1.2; margin: 40px 0 10px; }
+.abertura { font-size: 19px; color: var(--tinta-suave); max-width: 720px; }
+.controles { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 22px 0 14px; }
+.controles label { font-weight: 700; }
+.controles select, .controles input { font: inherit; padding: 8px 10px; border: 1px solid var(--borda); border-radius: 10px; background: var(--papel); }
+button.imprimir { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 10px 18px; background: var(--verde); color: #fff; cursor: pointer; }
+.dica { font-size: 15px; color: var(--tinta-suave); margin: 0 0 12px; }
+
+/* O quadro */
+.folha { background: var(--papel); border: 2px solid var(--borda); border-radius: 18px; padding: 18px; overflow-x: auto; }
+.folha-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 12px; }
+.folha-cabeca .titulo-quadro { font-family: var(--f-titulo); font-size: 26px; }
+.folha-cabeca .nome { min-width: 160px; border-bottom: 2px dotted var(--borda); font-size: 20px; font-weight: 700; padding: 0 4px; }
+table.quadro { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 640px; font-size: 15px; }
+table.quadro th, table.quadro td { border-bottom: 1px solid var(--borda); padding: 7px 6px; text-align: center; }
+table.quadro th { font-family: var(--f-titulo); font-size: 15px; background: var(--manteiga); }
+table.quadro th:first-child { border-radius: 10px 0 0 0; text-align: left; }
+table.quadro th:last-child { border-radius: 0 10px 0 0; }
+table.quadro td.tarefa { text-align: left; font-weight: 700; width: 36%; }
+table.quadro td.tarefa span[contenteditable] { display: inline-block; min-width: 80%; padding: 2px 4px; border-radius: 6px; outline: none; }
+table.quadro td.tarefa span[contenteditable]:focus { background: #F0F5FD; }
+table.quadro tr.periodo td { text-align: left; font-family: var(--f-titulo); font-size: 14px; color: var(--tinta-suave); background: #FFFDF7; letter-spacing: .02em; }
+.caixa { display: inline-block; width: 22px; height: 22px; border: 2px solid #C9BB86; border-radius: 6px; }
+.rodape-folha { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 14px; color: var(--tinta-suave); }
+
+.app { margin: 44px 0; background: var(--papel); border: 2px solid var(--borda); border-radius: 22px; padding: 22px; display: grid; gap: 14px; }
+.app h2 { margin-top: 0; }
+.selos { display: flex; flex-wrap: wrap; gap: 12px; }
+.selos img { height: 48px; width: auto; display: block; }
+.nota { font-size: 15px; color: var(--tinta-suave); margin: 0; }
+details { background: var(--papel); border: 1px solid var(--borda); border-radius: 14px; padding: 12px 16px; margin: 0 0 10px; }
+summary { font-weight: 700; cursor: pointer; }
+footer { border-top: 1px solid var(--borda); padding: 24px 0 40px; font-size: 14px; color: var(--tinta-suave); margin-top: 40px; }
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  body { background: #fff; font-size: 13px; }
+  header.topo, .nao-imprime, footer, .app, h1, .abertura, .controles, .dica, section.texto { display: none !important; }
+  .folha { border: 0; padding: 0; overflow: visible; }
+  table.quadro { min-width: 0; font-size: 13px; }
+  table.quadro th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table.quadro td.tarefa span[contenteditable]:focus { background: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="conteudo">
+    <a class="marca" href="/"><img src="/img/icone-96.webp" alt="" width="32" height="32"> Rotina Infantil</a>
+    <a class="cta" href="/">Conheça o app</a>
+  </div>
+</header>
+
+<main class="conteudo">
+  <h1>Quadro de rotina infantil para imprimir</h1>
+  <p class="abertura">Escolha a idade, troque as tarefas tocando no texto e imprima. A criança marca cada dia da semana, e você vê de longe o que já foi feito. Grátis, sem cadastro.</p>
+
+  <div class="controles nao-imprime">
+    <label for="modelo">Modelo:</label>
+    <select id="modelo">
+      <option value="6">6 a 7 anos</option>
+      <option value="8" selected>8 a 9 anos</option>
+      <option value="10">10 a 12 anos</option>
+    </select>
+    <label for="nome-crianca">Nome:</label>
+    <input id="nome-crianca" type="text" placeholder="Nome da criança" maxlength="30">
+    <button class="imprimir" type="button" id="imprimir">Imprimir</button>
+  </div>
+  <p class="dica nao-imprime">Toque no nome de uma tarefa para trocar o texto. No celular, escolha “Salvar como PDF” na tela de impressão para guardar o arquivo.</p>
+
+  <div class="folha" id="folha">
+    <div class="folha-cabeca">
+      <span class="titulo-quadro">Minha rotina da semana</span>
+      <span class="nome" id="nome-no-quadro">&nbsp;</span>
+    </div>
+    <table class="quadro">
+      <thead>
+        <tr><th scope="col">Tarefa</th><th scope="col">Seg</th><th scope="col">Ter</th><th scope="col">Qua</th><th scope="col">Qui</th><th scope="col">Sex</th><th scope="col">Sáb</th><th scope="col">Dom</th></tr>
+      </thead>
+      <tbody id="linhas"></tbody>
+    </table>
+    <div class="rodape-folha">
+      <span>Prêmio da semana: ____________________________</span>
+      <span>rotinainfantil.app.br</span>
+    </div>
+  </div>
+
+  <section class="app" aria-labelledby="titulo-app">
+    <h2 id="titulo-app">Quando o papel na geladeira cansar</h2>
+    <p>No app Rotina Infantil, a criança vê o dia em blocos de horário, inicia e conclui cada atividade e ganha estrelas que viram prêmios e dinheiro nos potes. Você monta a rotina uma vez, e o app lembra no horário certo.</p>
+    <div class="selos">
+      <a href="https://apps.apple.com/br/app/rotina-infantil/id6807030141" rel="noopener"><img src="/img/selo-app-store.svg" alt="Baixar na App Store" width="150" height="50" loading="lazy"></a>
+      <a href="https://play.google.com/store/apps/details?id=com.strategile.rotina_infantil&amp;hl=pt_BR&amp;referrer=utm_source%3Dsite%26utm_medium%3Dimprimir%26utm_content%3Dquadro" rel="noopener"><img src="/img/selo-google-play.png" alt="Disponível no Google Play" width="168" height="50" loading="lazy"></a>
+    </div>
+    <p class="nota"><b>7 dias livres</b>, sem cadastro e sem cartão. Depois, R$ 9,90 por mês ou R$ 99,90 por ano.</p>
+  </section>
+
+  <section class="texto">
+    <h2>Como usar o quadro de rotina</h2>
+    <p>Combine com a criança, antes de colar na parede, o que entra no quadro e o que ela ganha no fim da semana. Rotina combinada é cumprida com menos briga do que rotina imposta.</p>
+    <ul>
+      <li><b>Comece pequeno:</b> de 5 a 8 tarefas por dia. Acrescente só quando as primeiras já saírem sem lembrete.</li>
+      <li><b>Deixe à vista:</b> na altura dos olhos da criança, perto de onde a tarefa acontece.</li>
+      <li><b>Quem marca é ela:</b> a caneta fica com a criança. Você só confere.</li>
+      <li><b>Fim de semana leve:</b> sábado e domingo podem ter menos tarefas. Deixe em branco o que não vale.</li>
+      <li><b>Prêmio pequeno e certo:</b> um passeio, escolher o filme, uma hora a mais de brincadeira. Funciona mais do que um prêmio grande e distante.</li>
+    </ul>
+
+    <h2>Perguntas frequentes</h2>
+    <details><summary>O quadro de rotina é grátis?</summary><p>Sim. Você edita as tarefas nesta página e imprime quantas vezes quiser, sem cadastro.</p></details>
+    <details><summary>Como editar antes de imprimir?</summary><p>Escolha um modelo pela idade, toque no nome de qualquer tarefa para trocar o texto e use o botão Imprimir. No celular, escolha Salvar como PDF na tela de impressão.</p></details>
+    <details><summary>Quantas tarefas colocar na rotina de uma criança?</summary><p>Comece com poucas, de 5 a 8 por dia, e só acrescente quando a criança já cumprir as primeiras sem lembrete.</p></details>
+    <details><summary>Serve para criança com TEA ou TDAH?</summary><p>Muitas famílias usam rotina visual com crianças com TEA ou TDAH, porque ver o dia ajuda a antecipar o que vem depois. Ajuste o quadro com a orientação de quem acompanha a criança.</p></details>
+    <details><summary>Qual a diferença para o app?</summary><p>No papel, a criança marca o que fez. No app, ela vê cada bloco do dia no horário, recebe o lembrete na hora, ganha estrelas e junta para os prêmios que vocês combinaram. O teste é de 7 dias livres, sem cartão.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="conteudo">
+    <a href="/">Rotina Infantil</a> · um app da Strategile Company
+  </div>
+</footer>
+
+<script>
+(function () {
+  var MODELOS = {
+    "6": [
+      ["Manhã", ["Acordar e ir ao banheiro", "Escovar os dentes", "Vestir a roupa sozinho", "Tomar café da manhã"]],
+      ["Tarde", ["Guardar os brinquedos", "Ler ou ouvir uma história", "Ajudar a pôr a mesa"]],
+      ["Noite", ["Tomar banho", "Escovar os dentes", "Dormir no horário"]]
+    ],
+    "8": [
+      ["Manhã", ["Arrumar a cama e o quarto", "Escovar os dentes", "Tomar café da manhã", "Organizar a mochila"]],
+      ["Tarde", ["Lição de casa", "Leitura (20 min)", "Ajudar com a louça"]],
+      ["Noite", ["Tomar banho", "Separar a roupa de amanhã", "Escovar os dentes", "Dormir no horário"]]
+    ],
+    "10": [
+      ["Manhã", ["Arrumar a cama e o quarto", "Higiene e café da manhã", "Conferir a agenda da escola"]],
+      ["Tarde", ["Lição de casa e estudo", "Leitura (30 min)", "Tarefa da casa combinada", "Tempo de tela combinado"]],
+      ["Noite", ["Banho", "Organizar a mochila", "Celular fora do quarto", "Dormir no horário"]]
+    ]
+  };
+  var linhas = document.getElementById("linhas");
+  var modelo = document.getElementById("modelo");
+  var caixa = function () { var td = document.createElement("td"); var s = document.createElement("span"); s.className = "caixa"; td.appendChild(s); return td; };
+  function montar(id) {
+    linhas.textContent = "";
+    MODELOS[id].forEach(function (periodo) {
+      var tr = document.createElement("tr"); tr.className = "periodo";
+      var td = document.createElement("td"); td.colSpan = 8; td.textContent = periodo[0]; tr.appendChild(td); linhas.appendChild(tr);
+      periodo[1].forEach(function (t) {
+        var linha = document.createElement("tr");
+        var nome = document.createElement("td"); nome.className = "tarefa";
+        var s = document.createElement("span"); s.contentEditable = "true"; s.spellcheck = false; s.textContent = t;
+        nome.appendChild(s); linha.appendChild(nome);
+        for (var i = 0; i < 7; i++) linha.appendChild(caixa());
+        linhas.appendChild(linha);
+      });
+    });
+  }
+  modelo.addEventListener("change", function () { montar(modelo.value); });
+  document.getElementById("nome-crianca").addEventListener("input", function (e) {
+    document.getElementById("nome-no-quadro").textContent = e.target.value || " ";
+  });
+  document.getElementById("imprimir").addEventListener("click", function () { window.print(); });
+  montar(modelo.value);
+})();
+</script>
+</body>
+</html>
