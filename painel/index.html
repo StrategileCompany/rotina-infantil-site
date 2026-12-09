@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Painel do profissional parceiro · Rotina Infantil</title>
+<style>
+/* Painel do profissional parceiro (versão de teste interno). Visual do protótipo aprovado de 02/12/2026. */
+:root {
+  --bg: #F3F6F2; --surface: #FFFFFF; --surface-2: #E7ECE4; --ink: #16201A; --muted: #536056; --line: #D3DBD0;
+  --primary: #1C6A44; --primary-soft: #DDEFE3; --on-primary: #FFFFFF; --accent: #A84C06; --accent-soft: #FBE7D3;
+  --good: #1D7A45; --good-soft: #DCF1E3; --warn: #8A5700; --warn-soft: #FAEBCB; --risk: #B02E28; --risk-soft: #FBE3E1;
+  --display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1511; --surface: #172019; --surface-2: #1F2A22; --ink: #E5EDE7; --muted: #9DAB9F; --line: #2C3A30;
+    --primary: #6CCB96; --primary-soft: #183326; --on-primary: #0F1511; --accent: #FFAA5C; --accent-soft: #3A2512;
+    --good: #5ACB8A; --good-soft: #143222; --warn: #E7B04E; --warn-soft: #3A2C10; --risk: #FF8A80; --risk-soft: #3D1A18;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)); overflow-wrap: anywhere; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; margin: 0; line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 1.5rem; } h3 { font-size: 1.15rem; } h4 { font-size: 1rem; }
+h2:focus, h3:focus { outline: none; }
+p { margin: 0; max-width: 72ch; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: 960px; margin: 0 auto; display: grid; gap: 16px; min-width: 0; }
+.wrap > * { min-width: 0; }
+
+/* Cabeçalho */
+.topo { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 16px 0 8px; max-width: 960px; margin: 0 auto; }
+.marca { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--primary); line-height: 1.25; }
+.marca small { display: block; font-family: var(--body); font-weight: 500; font-size: .8rem; color: var(--muted); }
+.quem { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--muted); font-weight: 600; min-width: 0; }
+.quem span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46vw; }
+.abas { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 12px; max-width: 960px; margin: 0 auto 16px; }
+.abas button { flex: 1; border: 0; background: transparent; padding: 10px; border-radius: 9px; font-weight: 700; color: var(--muted); min-height: 44px; cursor: pointer; }
+.abas button[aria-current="page"] { background: var(--surface); color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+
+/* Botões e campos */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: .92rem; font-weight: 700; padding: 8px 16px; min-height: 44px; border-radius: 10px; border: 1px solid var(--primary); color: var(--primary); background: var(--surface); cursor: pointer; text-align: center; }
+.btn:hover { background: var(--primary-soft); }
+.btn.cheio { background: var(--primary); color: var(--on-primary); }
+.btn.cheio:hover { filter: brightness(1.08); }
+.btn.perigo { border-color: var(--risk); color: var(--risk); }
+.btn.perigo:hover { background: var(--risk-soft); }
+.btn.perigo.cheio { background: var(--risk); color: #FFFFFF; }
+.btn.grande { font-size: 1rem; padding: 12px 22px; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.lnk { border: 0; background: none; color: var(--primary); font-weight: 700; padding: 8px 0; cursor: pointer; min-height: 44px; font-size: .92rem; }
+.ic-btn { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; font-size: .85rem; font-weight: 700; padding: 0 10px; }
+.ic-btn:hover { border-color: var(--primary); color: var(--primary); }
+.ic-btn.risco:hover { border-color: var(--risk); color: var(--risk); }
+.campo { display: grid; gap: 4px; min-width: 0; }
+.rot { font-size: .8rem; font-weight: 700; letter-spacing: .03em; color: var(--muted); }
+.inp { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--surface); min-height: 44px; width: 100%; min-width: 0; }
+textarea.inp { resize: vertical; min-height: 88px; }
+.grade2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.chk { display: flex; gap: 10px; align-items: center; font-size: .92rem; min-height: 44px; cursor: pointer; }
+.chk input { width: 20px; height: 20px; margin: 0; accent-color: var(--primary); flex: none; }
+.erro { color: var(--risk); font-weight: 600; font-size: .9rem; max-width: none; }
+.dica { font-size: .84rem; color: var(--muted); }
+
+/* Cartões */
+.cartao { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.cartao.form { background: var(--surface-2); }
+.titulo { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.meta { font-size: .86rem; color: var(--muted); }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.codigo-box { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; background: var(--primary-soft); border-radius: 14px; padding: 16px; }
+.codigo-box p { font-size: .9rem; flex: 1 1 240px; }
+.cod { display: block; white-space: nowrap; font-family: var(--mono); font-size: clamp(1.25rem, 6vw, 1.6rem); font-weight: 700; letter-spacing: .08em; color: var(--primary); }
+.pedido-card { border: 2px solid var(--accent); background: var(--accent-soft); border-radius: 14px; padding: 16px; display: grid; gap: 12px; }
+.lista { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.cri { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; text-align: left; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface); cursor: pointer; min-height: 64px; width: 100%; }
+.cri:hover { border-color: var(--primary); }
+.av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+.cri-n { display: grid; min-width: 0; font-weight: 700; }
+.cri-n small { color: var(--muted); font-size: .84rem; font-weight: 500; }
+.chip { display: inline-block; font-size: .74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.chip.ok { background: var(--good-soft); color: var(--good); }
+.chip.esp { background: var(--warn-soft); color: var(--warn); }
+.linha-t { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.linha-t .ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-size: 18px; }
+.linha-t .nome { font-weight: 700; font-size: .95rem; }
+.linha-t .det { display: block; font-size: .82rem; color: var(--muted); }
+.linha-t .ori { display: block; font-size: .82rem; margin-top: 2px; }
+.linha-t .botoes { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.grupo { display: grid; gap: 8px; }
+.grupo h4 { color: var(--primary); font-size: .95rem; text-transform: uppercase; letter-spacing: .05em; }
+.vazio { display: grid; gap: 8px; justify-items: start; font-size: .92rem; color: var(--muted); padding: 16px; border: 1px dashed var(--line); border-radius: 12px; }
+.vazio .grande-emoji { font-size: 1.8rem; line-height: 1; }
+.confirma { border: 2px solid var(--risk); background: var(--risk-soft); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; }
+.voltar { justify-self: start; }
+.aviso { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(92vw, 460px); z-index: 10; display: grid; gap: 8px; pointer-events: none; }
+.aviso div { background: var(--ink); color: var(--bg); border-radius: 12px; padding: 12px 16px; font-weight: 600; font-size: .92rem; box-shadow: 0 6px 24px rgba(0,0,0,.25); pointer-events: auto; }
+.aviso div.erro-t { background: var(--risk); color: #FFFFFF; }
+.entrada { display: grid; gap: 16px; justify-items: start; padding: 32px 0; }
+.entrada h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
+.entrada p { color: var(--muted); font-size: 1.05rem; }
+.passos { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--muted); }
+.sel-faixa { font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+
+/* Carregamento */
+.esq { height: 64px; border-radius: 12px; background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%); background-size: 200% 100%; }
+@media (prefers-reduced-motion: no-preference) { .esq { animation: brilho 1.4s linear infinite; } @keyframes brilho { to { background-position: -200% 0; } } }
+@media (max-width: 520px) {
+  .linha-t { grid-template-columns: 36px minmax(0, 1fr); }
+  .linha-t .botoes { grid-column: 1 / -1; justify-content: stretch; }
+  .linha-t .botoes .ic-btn { flex: 1; }
+  .cri { grid-template-columns: 40px minmax(0, 1fr); }
+  .cri .chip-col { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<div id="raiz"></div>
+<div class="aviso" id="aviso" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.1/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var SUPABASE_URL = 'https://nbzqpawwnhwrdkyfhbpn.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_cZUyd3cnXO940tJdrFSn_Q_WPifTT8Z';
+  var DEMO = /[?&]demo=1(&|$)/.test(location.search);
+
+  var JANELAS = [['cafe', 'Café da manhã'], ['lanche_manha', 'Lanche da manhã'], ['almoco', 'Almoço'],
+                 ['lanche_tarde', 'Lanche da tarde'], ['jantar', 'Jantar'], ['ceia', 'Ceia']];
+  var JANELA_NOME = {}; JANELAS.forEach(function (j) { JANELA_NOME[j[0]] = j[1]; });
+  /* Rótulos e emojis de src/data/activityTypes.ts */
+  var TIPOS = [['refeicao', '🍽️', 'Refeição'], ['culinaria', '🍳', 'Cozinhar junto'], ['tarefas', '🧹', 'Tarefas de casa'],
+               ['familia', '👨‍👩‍👧', 'Família'], ['higiene', '🛁', 'Higiene'], ['exercicio', '🤸', 'Exercício'],
+               ['brincar', '🧸', 'Brincar'], ['leitura', '📖', 'Leitura'], ['outro', '⭐', 'Outro']];
+  var TIPO = {}; TIPOS.forEach(function (t) { TIPO[t[0]] = { emoji: t[1], nome: t[2] }; });
+
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var $ = function (id) { return document.getElementById(id); };
+  var data = function (iso) { try { return new Date(iso).toLocaleDateString('pt-BR'); } catch (e) { return ''; } };
+
+  /* ---------- Tradução de erros do banco ---------- */
+  function traduz(e) {
+    var m = String((e && e.message) || e || ''), c = String((e && (e.code || e.status)) || '');
+    if (/failed to fetch|networkerror|load failed|network request/i.test(m)) return 'Sem conexão com a internet. Confira a rede e tente de novo.';
+    if (/sem_login/.test(m) || c === '28000' || /jwt/i.test(m)) return 'Sua sessão expirou. Saia e entre de novo com o Google.';
+    if (c === '42501' || /row-level security|permission denied/i.test(m)) return 'O banco recusou esta ação por falta de permissão.';
+    if (c === '23514' || /check constraint/i.test(m)) return 'Algum valor está fora do permitido. Confira nome, minutos e tamanho do texto.';
+    if (c === '23505' || /duplicate key/i.test(m)) return 'Já existe um registro igual a este.';
+    if (/pedido_nao_encontrado/.test(m)) return 'Este pedido não está mais pendente. Atualize a página.';
+    if (/crianca_nao_encontrada/.test(m)) return 'Essa criança não foi encontrada. Atualize a página.';
+    if (/vinculo_nao_encontrado/.test(m)) return 'Este vínculo não está mais ativo. Atualize a página.';
+    if (c === '42P01' || /does not exist|schema cache/i.test(m)) return 'As tabelas da parceria ainda não existem neste banco. Rode o SQL da parceria (pasta supabase/).';
+    return 'Não foi possível concluir. ' + (m ? '(' + m + ')' : 'Tente de novo.');
+  }
+  function ok(r) { if (r.error) throw r.error; return r.data; }
+
+  /* ---------- Acesso a dados: tudo passa por `api` ---------- */
+  var api;
+
+  function apiDemo() {
+    var n = 100, ag = function (i) { return new Date(Date.now() - i * 86400000).toISOString(); };
+    var db = {
+      perfil: { user_id: 'demo', nome: 'Ana Paula Souza', registro: 'Reg. 12345', codigo: 'PRO-ANAP42', criado_em: ag(10) },
+      criancas: [{ id: 'p1', nome: 'Ana Beatriz', idade: 8, criado_em: ag(9) }, { id: 'p2', nome: 'Pedro Henrique', idade: 10, criado_em: ag(8) }],
+      tarefas: [
+        { id: 'k1', crianca_id: 'p1', nome: 'Conhecer um alimento novo', tipo: 'refeicao', minutos: 10, janela: 'almoco', orientacao: 'Só olhar, cheirar ou tocar. Ninguém precisa provar.' },
+        { id: 'k2', crianca_id: 'p1', nome: 'Escolher a fruta do lanche', tipo: 'refeicao', minutos: 5, janela: 'lanche_tarde', orientacao: '' },
+        { id: 'k3', crianca_id: 'p2', nome: 'Pôr a mesa para a refeição', tipo: 'tarefas', minutos: 10, janela: 'jantar', orientacao: '' }
+      ],
+      banco: [{ id: 'b1', nome: 'Lavar frutas e verduras', tipo: 'culinaria', minutos: 10, janela: 'cafe', orientacao: 'Deixe a criança ajudar na pia.', criado_em: ag(5) }],
+      vinculos: [
+        { id: 'v1', crianca_nome: 'Helena', crianca_idade: '6 a 8 anos', crianca_id: null, status: 'pendente', criado_em: ag(1) },
+        { id: 'v2', crianca_nome: 'Davi', crianca_idade: '3 a 5 anos', crianca_id: null, status: 'pendente', criado_em: ag(0) },
+        { id: 'v3', crianca_nome: 'Ana', crianca_idade: '6 a 8 anos', crianca_id: 'p1', status: 'aceito', criado_em: ag(3) }
+      ]
+    };
+    var clone = function (x) { return JSON.parse(JSON.stringify(x)); };
+    var campos = function (t) { return { nome: t.nome.trim(), tipo: t.tipo, minutos: t.minutos, janela: t.janela, orientacao: t.orientacao || '' }; };
+    return {
+      demo: true,
+      sessao: async function () { return { id: 'demo', nome: 'Ana Paula (demonstração)' }; },
+      entrar: async function () {}, sair: async function () {},
+      perfil: async function () { return clone(db.perfil); },
+      criarPerfil: async function (nome, registro) { db.perfil = { user_id: 'demo', nome: nome, registro: registro, codigo: 'PRO-DEMO22', criado_em: new Date().toISOString() }; return clone(db.perfil); },
+      carregar: async function () { return clone({ criancas: db.criancas, tarefas: db.tarefas, banco: db.banco, vinculos: db.vinculos.filter(function (v) { return v.status === 'pendente' || v.status === 'aceito'; }) }); },
+      criarCrianca: async function (nome, idade) { var p = { id: 'p' + (++n), nome: nome.trim(), idade: idade, criado_em: new Date().toISOString() }; db.criancas.push(p); return clone(p); },
+      apagarCrianca: async function (id) {
+        db.criancas = db.criancas.filter(function (p) { return p.id !== id; });
+        db.tarefas = db.tarefas.filter(function (t) { return t.crianca_id !== id; });
+        db.vinculos.forEach(function (v) { if (v.crianca_id === id) v.crianca_id = null; });
+      },
+      criarTarefa: async function (pid, t) { var x = campos(t); x.id = 'k' + (++n); x.crianca_id = pid; db.tarefas.push(x); return clone(x); },
+      editarTarefa: async function (id, t) { var x = db.tarefas.filter(function (k) { return k.id === id; })[0]; Object.assign(x, campos(t)); },
+      removerTarefa: async function (id) { db.tarefas = db.tarefas.filter(function (t) { return t.id !== id; }); },
+      criarBanco: async function (t) { var x = campos(t); x.id = 'b' + (++n); x.criado_em = new Date().toISOString(); db.banco.push(x); return clone(x); },
+      removerBanco: async function (id) { db.banco = db.banco.filter(function (b) { return b.id !== id; }); },
+      decidir: async function (vid, aceitar, pid) {
+        var v = db.vinculos.filter(function (x) { return x.id === vid && x.status === 'pendente'; })[0];
+        if (!v) throw new Error('pedido_nao_encontrado');
+        if (aceitar) { v.status = 'aceito'; v.crianca_id = pid; } else v.status = 'recusado';
+      },
+      desfazer: async function (vid) {
+        var v = db.vinculos.filter(function (x) { return x.id === vid && (x.status === 'pendente' || x.status === 'aceito'); })[0];
+        if (!v) throw new Error('vinculo_nao_encontrado');
+        v.status = 'desfeito';
+      }
+    };
+  }
+
+  function apiSupabase() {
+    var sb = null, uid = null;
+    var cliente = function () {
+      if (!sb) {
+        if (!window.supabase) throw new Error('Failed to fetch');
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+      }
+      return sb;
+    };
+    var campos = function (t) { return { nome: t.nome.trim(), tipo: t.tipo, minutos: t.minutos, janela: t.janela, orientacao: t.orientacao || '' }; };
+    return {
+      demo: false,
+      sessao: async function () {
+        var r = await cliente().auth.getSession();
+        var s = r.data && r.data.session;
+        if (!s) { uid = null; return null; }
+        uid = s.user.id;
+        var md = s.user.user_metadata || {};
+        return { id: uid, nome: md.full_name || md.name || s.user.email || 'Você' };
+      },
+      entrar: async function () {
+        ok(await cliente().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }));
+      },
+      sair: async function () { await cliente().auth.signOut(); uid = null; },
+      perfil: async function () { return ok(await cliente().from('profissional').select('*').eq('user_id', uid).maybeSingle()); },
+      criarPerfil: async function (nome, registro) {
+        return ok(await cliente().from('profissional').insert({ user_id: uid, nome: nome.trim(), registro: registro.trim() }).select().single());
+      },
+      carregar: async function () {
+        var c = cliente();
+        var r = await Promise.all([
+          c.from('profissional_crianca').select('*').eq('profissional_id', uid).order('criado_em'),
+          c.from('profissional_tarefa').select('*').eq('profissional_id', uid).order('criado_em'),
+          c.from('profissional_banco').select('*').eq('profissional_id', uid).order('criado_em'),
+          c.from('profissional_vinculo').select('*').eq('profissional_id', uid).in('status', ['pendente', 'aceito']).order('criado_em')
+        ]);
+        return { criancas: ok(r[0]) || [], tarefas: ok(r[1]) || [], banco: ok(r[2]) || [], vinculos: ok(r[3]) || [] };
+      },
+      criarCrianca: async function (nome, idade) {
+        return ok(await cliente().from('profissional_crianca').insert({ profissional_id: uid, nome: nome.trim(), idade: idade }).select().single());
+      },
+      apagarCrianca: async function (id) { ok(await cliente().from('profissional_crianca').delete().eq('id', id)); },
+      criarTarefa: async function (pid, t) {
+        var x = campos(t); x.crianca_id = pid; x.profissional_id = uid;
+        return ok(await cliente().from('profissional_tarefa').insert(x).select().single());
+      },
+      editarTarefa: async function (id, t) { ok(await cliente().from('profissional_tarefa').update(campos(t)).eq('id', id)); },
+      removerTarefa: async function (id) { ok(await cliente().from('profissional_tarefa').delete().eq('id', id)); },
+      criarBanco: async function (t) {
+        var x = campos(t); x.profissional_id = uid;
+        return ok(await cliente().from('profissional_banco').insert(x).select().single());
+      },
+      removerBanco: async function (id) { ok(await cliente().from('profissional_banco').delete().eq('id', id)); },
+      decidir: async function (vid, aceitar, pid) {
+        ok(await cliente().rpc('profissional_decidir_vinculo', { p_vinculo: vid, p_aceitar: aceitar, p_crianca: aceitar ? pid : null }));
+      },
+      desfazer: async function (vid) { ok(await cliente().rpc('profissional_desfazer_vinculo', { p_vinculo: vid })); }
+    };
+  }
+
+  /* ---------- Estado e desenho ---------- */
+  var S = {
+    tela: 'carregando', usuario: null, perfil: null, d: { criancas: [], tarefas: [], banco: [], vinculos: [] },
+    vista: { t: 'inicio' }, form: null, novaCrianca: false, confirmaApagar: false, ocupado: false, erroTela: ''
+  };
+  var raiz = $('raiz');
+
+  function aviso(txt, erro) {
+    var box = $('aviso'), el = document.createElement('div');
+    el.textContent = txt; if (erro) { el.className = 'erro-t'; el.setAttribute('role', 'alert'); }
+    box.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, erro ? 7000 : 3500);
+  }
+  function nuvem(txt) { return '<div class="vazio"><span>' + esc(txt) + '</span></div>'; }
+
+  var optJanelas = function (sel) { return JANELAS.map(function (j) { return '<option value="' + j[0] + '"' + (j[0] === sel ? ' selected' : '') + '>' + j[1] + '</option>'; }).join(''); };
+  var optTipos = function (sel) { return TIPOS.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === sel ? ' selected' : '') + '>' + t[1] + ' ' + t[2] + '</option>'; }).join(''); };
+
+  function formTarefa(v, comBanco, titulo) {
+    v = v || { nome: '', janela: 'almoco', tipo: 'refeicao', minutos: 10, orientacao: '' };
+    return '<div class="cartao form" role="group" aria-label="' + esc(titulo) + '">' +
+      '<h3>' + esc(titulo) + '</h3>' +
+      '<div class="campo"><label class="rot" for="f-nome">Nome da tarefa</label><input class="inp" id="f-nome" maxlength="60" autocomplete="off" value="' + esc(v.nome) + '" placeholder="Ex.: Provar uma fruta nova"></div>' +
+      '<div class="grade2">' +
+        '<div class="campo"><label class="rot" for="f-janela">Janela do dia</label><select class="inp" id="f-janela">' + optJanelas(v.janela) + '</select></div>' +
+        '<div class="campo"><label class="rot" for="f-tipo">Tipo</label><select class="inp" id="f-tipo">' + optTipos(v.tipo) + '</select></div>' +
+        '<div class="campo"><label class="rot" for="f-min">Minutos (5 a 120)</label><input class="inp" id="f-min" type="number" inputmode="numeric" min="5" max="120" step="1" value="' + esc(v.minutos) + '"></div>' +
+      '</div>' +
+      '<div class="campo"><label class="rot" for="f-ori">Orientação para a família (opcional, até 300 caracteres)</label><textarea class="inp" id="f-ori" maxlength="300" rows="3">' + esc(v.orientacao) + '</textarea></div>' +
+      (comBanco ? '<label class="chk"><input type="checkbox" id="f-banco"> Guardar também no banco</label>' : '') +
+      '<p class="erro" id="f-erro" role="alert" hidden></p>' +
+      '<div class="acoes"><button type="button" class="btn cheio" data-acao="salvar-form">Salvar tarefa</button><button type="button" class="btn" data-acao="cancelar-form">Cancelar</button></div>' +
+    '</div>';
+  }
+
+  function linhaTarefa(t, botoes) {
+    var tp = TIPO[t.tipo] || TIPO.outro;
+    return '<li class="linha-t"><span class="ic" aria-hidden="true">' + tp.emoji + '</span>' +
+      '<div style="min-width:0"><span class="nome">' + esc(t.nome) + '</span><span class="det">' + t.minutos + ' min · ' + esc(tp.nome) + (botoes.mostraJanela ? ' · ' + esc(JANELA_NOME[t.janela]) : '') + '</span>' +
+      (t.orientacao ? '<span class="ori">' + esc(t.orientacao) + '</span>' : '') + '</div>' +
+      '<div class="botoes">' + botoes.html + '</div></li>';
+  }
+
+  function vInicio() {
+    var d = S.d, pend = d.vinculos.filter(function (v) { return v.status === 'pendente'; });
+    var h = '<h2 tabindex="-1" id="foco">Início</h2>';
+    h += '<div class="codigo-box"><div><span class="rot">Seu código para as famílias</span><span class="cod" id="codigo">' + esc(S.perfil.codigo) + '</span></div>' +
+      '<p>Passe este código para as famílias. Elas digitam no app e você recebe um pedido aqui.</p>' +
+      '<button type="button" class="btn cheio" data-acao="copiar">Copiar código</button></div>';
+    h += '<section class="cartao" aria-labelledby="t-ped"><div class="titulo"><h3 id="t-ped">Pedidos de vínculo</h3><span class="meta">' + pend.length + ' pendente' + (pend.length === 1 ? '' : 's') + '</span></div>';
+    if (!pend.length) h += '<div class="vazio"><span class="grande-emoji" aria-hidden="true">📭</span><span>Nenhum pedido por enquanto. Quando uma família digitar o seu código, o pedido aparece aqui.</span></div>';
+    pend.forEach(function (v) {
+      var igual = d.criancas.filter(function (p) { return p.nome.trim().toLowerCase() === v.crianca_nome.trim().toLowerCase(); })[0];
+      var opts = '<option value="__novo"' + (igual ? '' : ' selected') + '>Criar ficha nova (' + esc(v.crianca_nome) + ')</option>' +
+        d.criancas.map(function (p) { return '<option value="' + esc(p.id) + '"' + (igual && igual.id === p.id ? ' selected' : '') + '>' + esc(p.nome) + '</option>'; }).join('');
+      h += '<div class="pedido-card" data-pedido="' + esc(v.id) + '"><div><span class="sel-faixa">Novo pedido</span><br><b>' + esc(v.crianca_nome) + '</b> · ' + esc(v.crianca_idade || 'idade não informada') + '<br><span class="meta">Pedido de ' + data(v.criado_em) + '</span></div>' +
+        '<div class="campo"><label class="rot" for="sel-' + esc(v.id) + '">De qual criança se trata?</label><select class="inp" id="sel-' + esc(v.id) + '">' + opts + '</select></div>' +
+        '<div class="acoes"><button type="button" class="btn cheio" data-acao="aceitar" data-id="' + esc(v.id) + '">Aceitar</button><button type="button" class="btn perigo" data-acao="recusar" data-id="' + esc(v.id) + '">Recusar</button></div></div>';
+    });
+    h += '</section>';
+    h += '<section class="cartao" aria-labelledby="t-cri"><div class="titulo"><h3 id="t-cri">Crianças</h3><button type="button" class="btn" data-acao="nova-crianca">Nova criança</button></div>';
+    if (S.novaCrianca) {
+      h += '<div class="cartao form" role="group" aria-label="Nova criança"><div class="grade2">' +
+        '<div class="campo"><label class="rot" for="np-nome">Nome da criança</label><input class="inp" id="np-nome" maxlength="60" autocomplete="off"></div>' +
+        '<div class="campo"><label class="rot" for="np-idade">Idade (opcional, 0 a 18)</label><input class="inp" id="np-idade" type="number" inputmode="numeric" min="0" max="18" step="1"></div></div>' +
+        '<p class="erro" id="np-erro" role="alert" hidden></p>' +
+        '<div class="acoes"><button type="button" class="btn cheio" data-acao="salvar-crianca">Criar criança</button><button type="button" class="btn" data-acao="cancelar-crianca">Cancelar</button></div></div>';
+    }
+    if (!d.criancas.length) h += '<div class="vazio"><span class="grande-emoji" aria-hidden="true">🧒</span><span>Você ainda não tem crianças cadastradas. Crie uma ficha ou aceite um pedido de vínculo.</span></div>';
+    else {
+      h += '<ul class="lista">' + d.criancas.map(function (p) {
+        var nt = d.tarefas.filter(function (t) { return t.crianca_id === p.id; }).length;
+        var lig = d.vinculos.some(function (v) { return v.status === 'aceito' && v.crianca_id === p.id; });
+        return '<li><button type="button" class="cri" data-acao="abrir" data-id="' + esc(p.id) + '"><span class="av" aria-hidden="true">' + esc(p.nome.trim().charAt(0).toUpperCase()) + '</span>' +
+          '<span class="cri-n">' + esc(p.nome) + '<small>' + (p.idade == null ? 'Idade não informada' : p.idade + (p.idade === 1 ? ' ano' : ' anos')) + ' · ' + nt + (nt === 1 ? ' tarefa' : ' tarefas') + '</small></span>' +
+          '<span class="chip-col"><span class="chip ' + (lig ? 'ok' : 'esp') + '">' + (lig ? 'Família ligada' : 'Sem família ligada') + '</span></span></button></li>';
+      }).join('') + '</ul>';
+    }
+    return h + '</section>';
+  }
+
+  function vCrianca() {
+    var d = S.d, p = d.criancas.filter(function (x) { return x.id === S.vista.id; })[0];
+    if (!p) return '<button type="button" class="lnk voltar" data-acao="inicio">← Voltar ao início</button>' + nuvem('Esta criança não existe mais.');
+    var ts = d.tarefas.filter(function (t) { return t.crianca_id === p.id; });
+    var vins = d.vinculos.filter(function (v) { return v.status === 'aceito' && v.crianca_id === p.id; });
+    var h = '<button type="button" class="lnk voltar" data-acao="inicio">← Voltar ao início</button>';
+    h += '<div class="titulo"><div><h2 tabindex="-1" id="foco">' + esc(p.nome) + '</h2><span class="meta">' + (p.idade == null ? 'Idade não informada' : p.idade + (p.idade === 1 ? ' ano' : ' anos')) + ' · ' + ts.length + (ts.length === 1 ? ' tarefa' : ' tarefas') + '</span></div>' +
+      '<button type="button" class="btn cheio" data-acao="nova-tarefa">Nova tarefa</button></div>';
+    if (S.form && S.form.tipo === 'nova') h += formTarefa(null, true, 'Nova tarefa para ' + p.nome);
+    h += '<section class="cartao" aria-labelledby="t-tar"><h3 id="t-tar">Tarefas de ' + esc(p.nome) + '</h3>';
+    if (!ts.length) h += '<div class="vazio"><span class="grande-emoji" aria-hidden="true">🥣</span><span>Nenhuma tarefa ainda. Crie uma nova ou adicione uma do seu banco.</span></div>';
+    JANELAS.forEach(function (j) {
+      var g = ts.filter(function (t) { return t.janela === j[0]; });
+      if (!g.length) return;
+      h += '<div class="grupo"><h4>' + j[1] + '</h4><ul class="lista">' + g.map(function (t) {
+        if (S.form && S.form.tipo === 'editar' && S.form.id === t.id) return '<li>' + formTarefa(t, false, 'Editar tarefa') + '</li>';
+        return linhaTarefa(t, { html: '<button type="button" class="ic-btn" data-acao="editar" data-id="' + esc(t.id) + '" aria-label="Editar ' + esc(t.nome) + '">Editar</button>' +
+          '<button type="button" class="ic-btn risco" data-acao="remover" data-id="' + esc(t.id) + '" aria-label="Remover ' + esc(t.nome) + '">Remover</button>' });
+      }).join('') + '</ul></div>';
+    });
+    h += '</section>';
+    h += '<section class="cartao" aria-labelledby="t-ban"><h3 id="t-ban">Do seu banco</h3>';
+    if (!d.banco.length) h += '<div class="vazio"><span>Seu banco está vazio. Marque “Guardar também no banco” ao criar uma tarefa, ou crie itens na aba Banco de tarefas.</span></div>';
+    else h += '<ul class="lista">' + d.banco.map(function (b) {
+      return linhaTarefa(b, { mostraJanela: true, html: '<button type="button" class="btn" data-acao="add-banco" data-id="' + esc(b.id) + '" aria-label="Adicionar ' + esc(b.nome) + ' a ' + esc(p.nome) + '">Adicionar</button>' });
+    }).join('') + '</ul>';
+    h += '</section>';
+    h += '<section class="cartao" aria-labelledby="t-fam"><h3 id="t-fam">Famílias ligadas</h3>';
+    if (!vins.length) h += '<div class="vazio"><span>Nenhuma família ligada a esta criança. Aceite um pedido de vínculo no início e escolha esta ficha.</span></div>';
+    else h += '<ul class="lista">' + vins.map(function (v) {
+      return '<li class="linha-t" style="grid-template-columns:minmax(0,1fr) auto"><div><span class="nome">' + esc(v.crianca_nome) + '</span><span class="det">Ligada em ' + data(v.decidido_em || v.criado_em) + '</span></div>' +
+        '<button type="button" class="btn perigo" data-acao="desfazer" data-id="' + esc(v.id) + '">Desfazer vínculo</button></li>';
+    }).join('') + '</ul>';
+    h += '</section>';
+    h += '<section class="cartao" aria-labelledby="t-ap"><h3 id="t-ap">Apagar criança</h3>';
+    if (!S.confirmaApagar) h += '<p class="meta">Apaga a ficha e todas as tarefas dela. A família deixa de ver essas tarefas.</p><div class="acoes"><button type="button" class="btn perigo" data-acao="apagar-crianca">Apagar criança</button></div>';
+    else h += '<div class="confirma" role="alertdialog" aria-label="Confirmar exclusão"><b>Apagar ' + esc(p.nome) + ' e as ' + ts.length + (ts.length === 1 ? ' tarefa' : ' tarefas') + ' dela?</b><span class="meta">Isso não pode ser desfeito.</span>' +
+      '<div class="acoes"><button type="button" class="btn perigo cheio" data-acao="confirmar-apagar">Sim, apagar</button><button type="button" class="btn" data-acao="cancelar-apagar">Cancelar</button></div></div>';
+    return h + '</section>';
+  }
+
+  function vBanco() {
+    var d = S.d;
+    var h = '<div class="titulo"><div><h2 tabindex="-1" id="foco">Banco de tarefas</h2><span class="meta">Tarefas que você reaproveita entre crianças.</span></div>' +
+      '<button type="button" class="btn cheio" data-acao="novo-banco">Novo item</button></div>';
+    if (S.form && S.form.tipo === 'banco') h += formTarefa(null, false, 'Novo item do banco');
+    if (!d.banco.length) h += '<div class="vazio"><span class="grande-emoji" aria-hidden="true">🧺</span><span>Seu banco está vazio. Crie itens aqui e adicione a qualquer criança com um toque.</span></div>';
+    else h += '<ul class="lista">' + d.banco.map(function (b) {
+      return linhaTarefa(b, { mostraJanela: true, html: '<button type="button" class="ic-btn risco" data-acao="remover-banco" data-id="' + esc(b.id) + '" aria-label="Remover ' + esc(b.nome) + ' do banco">Remover</button>' });
+    }).join('') + '</ul>';
+    return h;
+  }
+
+  function render() {
+    var h = '';
+    if (S.tela === 'carregando') h = '<div class="wrap" style="padding-top:32px"><div class="esq"></div><div class="esq"></div><div class="esq"></div></div>';
+    else if (S.tela === 'erro') h = '<div class="wrap entrada"><h1>Algo deu errado</h1><p class="erro" role="alert">' + esc(S.erroTela) + '</p><button type="button" class="btn cheio grande" data-acao="recarregar">Tentar de novo</button></div>';
+    else if (S.tela === 'login') {
+      h = '<div class="wrap entrada"><div class="marca">Rotina Infantil<small>Painel do profissional parceiro · versão de teste</small></div>' +
+        '<h1>Monte a rotina de cada criança</h1>' +
+        '<p>Cadastre as crianças que você acompanha, defina as tarefas de cada momento do dia e compartilhe com a família por um código seu. A família só vê as tarefas do próprio filho.</p>' +
+        '<ol class="passos"><li>Entre com a sua conta Google.</li><li>Crie o perfil e receba o seu código.</li><li>Aceite os pedidos das famílias.</li></ol>' +
+        '<button type="button" class="btn cheio grande" data-acao="entrar" id="btn-entrar">Entrar com Google</button></div>';
+    } else if (S.tela === 'perfil') {
+      h = '<div class="wrap entrada"><div class="marca">Rotina Infantil<small>Painel do profissional parceiro · versão de teste</small></div>' +
+        '<h1>Crie o seu perfil</h1><p>Falta pouco. Seu nome e seu registro aparecem para as famílias que se vincularem a você.</p>' +
+        '<div class="cartao" style="width:100%;max-width:480px"><div class="campo"><label class="rot" for="pf-nome">Nome completo</label><input class="inp" id="pf-nome" maxlength="80" autocomplete="name" value="' + esc(S.usuario && !S.usuario.nome.includes('@') ? S.usuario.nome : '') + '"></div>' +
+        '<div class="campo"><label class="rot" for="pf-reg">Registro profissional (ex.: CRN, CRM, CRO)</label><input class="inp" id="pf-reg" maxlength="30" autocomplete="off" placeholder="Número do seu registro"></div>' +
+        '<p class="erro" id="pf-erro" role="alert" hidden></p>' +
+        '<div class="acoes"><button type="button" class="btn cheio" data-acao="criar-perfil" id="btn-perfil">Criar perfil</button></div></div></div>';
+    } else {
+      var v = S.vista.t, conteudo = v === 'crianca' ? vCrianca() : v === 'banco' ? vBanco() : vInicio();
+      h = '<header class="topo"><div class="marca">Rotina Infantil<small>Painel do profissional parceiro · versão de teste' + (api.demo ? ' · demonstração' : '') + '</small></div>' +
+        '<div class="quem"><span>' + esc(S.perfil.nome) + '</span><button type="button" class="btn" data-acao="sair">Sair</button></div></header>' +
+        '<nav class="abas" aria-label="Seções"><button type="button" data-acao="inicio"' + (v !== 'banco' ? ' aria-current="page"' : '') + '>Início</button>' +
+        '<button type="button" data-acao="banco"' + (v === 'banco' ? ' aria-current="page"' : '') + '>Banco de tarefas</button></nav>' +
+        '<main class="wrap" id="principal">' + conteudo + '</main>';
+    }
+    raiz.innerHTML = h;
+  }
+  function foco() { var f = $('foco'); if (f) f.focus({ preventScroll: false }); }
+
+  /* ---------- Fluxos ---------- */
+  async function recarregar() { S.d = await api.carregar(); }
+  function ir(vista) { S.vista = vista; S.form = null; S.novaCrianca = false; S.confirmaApagar = false; render(); foco(); window.scrollTo(0, 0); }
+
+  async function agir(fn, okMsg, botao) {
+    if (S.ocupado) return;
+    S.ocupado = true; if (botao) botao.disabled = true;
+    try {
+      var r = await fn();
+      if (r !== false) { await recarregar(); }
+      S.ocupado = false; render();
+      if (okMsg && r !== false) aviso(okMsg);
+    } catch (e) {
+      S.ocupado = false; if (botao) botao.disabled = false;
+      var msg = traduz(e), fe = $('f-erro') || $('np-erro') || $('pf-erro');
+      if (fe && fe.offsetParent !== null) { fe.textContent = msg; fe.hidden = false; }
+      aviso(msg, true);
+    }
+  }
+
+  function lerForm() {
+    var nome = $('f-nome').value.trim(), min = Number($('f-min').value), ori = $('f-ori').value;
+    var e = '';
+    if (nome.length < 2 || nome.length > 60) e = 'O nome da tarefa precisa ter de 2 a 60 caracteres.';
+    else if (!isFinite(min) || Math.floor(min) !== min || min < 5 || min > 120 || $('f-min').value === '') e = 'Os minutos precisam ser um número inteiro de 5 a 120.';
+    else if (ori.length > 300) e = 'A orientação pode ter no máximo 300 caracteres.';
+    if (e) { var fe = $('f-erro'); fe.textContent = e; fe.hidden = false; return null; }
+    return { nome: nome, janela: $('f-janela').value, tipo: $('f-tipo').value, minutos: min, orientacao: ori.trim(), guardar: !!($('f-banco') && $('f-banco').checked) };
+  }
+
+  var acoes = {
+    entrar: function (b) { b.disabled = true; api.entrar().catch(function (e) { b.disabled = false; aviso(traduz(e), true); }); },
+    recarregar: function () { location.reload(); },
+    sair: async function () { try { await api.sair(); } catch (e) { /* segue */ } S.usuario = null; S.perfil = null; S.tela = 'login'; if (api.demo) { S.tela = 'login'; } render(); },
+    'criar-perfil': function (b) {
+      var nome = $('pf-nome').value.trim(), reg = $('pf-reg').value.trim(), fe = $('pf-erro');
+      var e = nome.length < 2 || nome.length > 80 ? 'O nome precisa ter de 2 a 80 caracteres.' : !reg ? 'Informe o seu registro profissional.' : reg.length > 30 ? 'O registro pode ter no máximo 30 caracteres.' : '';
+      if (e) { fe.textContent = e; fe.hidden = false; return; }
+      fe.hidden = true;
+      if (S.ocupado) return; S.ocupado = true; b.disabled = true;
+      api.criarPerfil(nome, reg).then(async function (p) { S.perfil = p; await recarregar(); S.ocupado = false; S.tela = 'app'; S.vista = { t: 'inicio' }; render(); foco(); aviso('Perfil criado. Este é o seu código.'); })
+        .catch(function (er) { S.ocupado = false; b.disabled = false; fe.textContent = traduz(er); fe.hidden = false; });
+    },
+    inicio: function () { ir({ t: 'inicio' }); },
+    banco: function () { ir({ t: 'banco' }); },
+    abrir: function (b) { ir({ t: 'crianca', id: b.dataset.id }); },
+    copiar: async function () {
+      var cod = S.perfil.codigo, feito = false;
+      try { await navigator.clipboard.writeText(cod); feito = true; } catch (e) { /* tenta o plano B */ }
+      if (!feito) {
+        try { var ta = document.createElement('textarea'); ta.value = cod; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); feito = document.execCommand('copy'); document.body.removeChild(ta); } catch (e) { /* ignora */ }
+      }
+      aviso(feito ? 'Código ' + cod + ' copiado.' : 'Não consegui copiar. Selecione o código e copie à mão.', !feito);
+    },
+    'nova-crianca': function () { S.novaCrianca = true; render(); var i = $('np-nome'); if (i) i.focus(); },
+    'cancelar-crianca': function () { S.novaCrianca = false; render(); },
+    'salvar-crianca': function (b) {
+      var nome = $('np-nome').value.trim(), ib = $('np-idade').value.trim(), fe = $('np-erro');
+      var idade = ib === '' ? null : Number(ib);
+      var e = nome.length < 1 || nome.length > 60 ? 'O nome precisa ter de 1 a 60 caracteres.' : (idade !== null && (!isFinite(idade) || Math.floor(idade) !== idade || idade < 0 || idade > 18)) ? 'A idade precisa ser um número inteiro de 0 a 18.' : '';
+      if (e) { fe.textContent = e; fe.hidden = false; return; }
+      S.novaCrianca = false;
+      agir(function () { return api.criarCrianca(nome, idade); }, 'Criança criada.', b);
+    },
+    aceitar: function (b) {
+      var vid = b.dataset.id, escolha = $('sel-' + vid).value, ped = S.d.vinculos.filter(function (v) { return v.id === vid; })[0];
+      agir(async function () {
+        var pid = escolha, criado = null;
+        if (escolha === '__novo') { criado = await api.criarCrianca(ped.crianca_nome, null); pid = criado.id; }
+        try { await api.decidir(vid, true, pid); }
+        catch (e) { if (criado) { try { await api.apagarCrianca(criado.id); } catch (e2) { /* melhor esforço */ } } throw e; }
+      }, escolha === '__novo' ? 'Pedido aceito. Ficha nova criada.' : 'Pedido aceito.', b);
+    },
+    recusar: function (b) { agir(function () { return api.decidir(b.dataset.id, false, null); }, 'Pedido recusado.', b); },
+    'nova-tarefa': function () { S.form = { tipo: 'nova' }; render(); var i = $('f-nome'); if (i) i.focus(); },
+    'novo-banco': function () { S.form = { tipo: 'banco' }; render(); var i = $('f-nome'); if (i) i.focus(); },
+    editar: function (b) { S.form = { tipo: 'editar', id: b.dataset.id }; render(); var i = $('f-nome'); if (i) i.focus(); },
+    'cancelar-form': function () { S.form = null; render(); },
+    'salvar-form': function (b) {
+      var v = lerForm(); if (!v) return; var f = S.form;
+      if (f.tipo === 'nova') {
+        agir(async function () {
+          await api.criarTarefa(S.vista.id, v);
+          S.form = null;
+          if (v.guardar) {
+            try { await api.criarBanco(v); } catch (e) { aviso('A tarefa foi salva, mas não deu para guardá-la no banco. ' + traduz(e), true); }
+          }
+        }, v.guardar ? 'Tarefa criada e guardada no banco.' : 'Tarefa criada.', b);
+      } else if (f.tipo === 'editar') {
+        agir(async function () { await api.editarTarefa(f.id, v); S.form = null; }, 'Tarefa atualizada.', b);
+      } else {
+        agir(async function () { await api.criarBanco(v); S.form = null; }, 'Item guardado no banco.', b);
+      }
+    },
+    remover: function (b) { agir(function () { return api.removerTarefa(b.dataset.id); }, 'Tarefa removida.', b); },
+    'remover-banco': function (b) { agir(function () { return api.removerBanco(b.dataset.id); }, 'Item removido do banco.', b); },
+    'add-banco': function (b) {
+      var it = S.d.banco.filter(function (x) { return x.id === b.dataset.id; })[0];
+      agir(function () { return api.criarTarefa(S.vista.id, it); }, 'Tarefa adicionada à criança.', b);
+    },
+    desfazer: function (b) { agir(function () { return api.desfazer(b.dataset.id); }, 'Vínculo desfeito.', b); },
+    'apagar-crianca': function () { S.confirmaApagar = true; render(); },
+    'cancelar-apagar': function () { S.confirmaApagar = false; render(); },
+    'confirmar-apagar': function (b) {
+      var id = S.vista.id;
+      agir(async function () { await api.apagarCrianca(id); S.vista = { t: 'inicio' }; S.confirmaApagar = false; }, 'Criança apagada.', b);
+    }
+  };
+
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-acao]');
+    if (!b || !acoes[b.dataset.acao]) return;
+    ev.preventDefault();
+    acoes[b.dataset.acao](b);
+  });
+
+  /* ---------- Início ---------- */
+  async function iniciar() {
+    render();
+    try {
+      api = DEMO ? apiDemo() : apiSupabase();
+      S.usuario = await api.sessao();
+      if (!S.usuario) { S.tela = 'login'; render(); return; }
+      S.perfil = await api.perfil();
+      if (!S.perfil) { S.tela = 'perfil'; render(); return; }
+      await recarregar();
+      S.tela = 'app'; render();
+    } catch (e) {
+      if (!api) api = { demo: false };
+      if (/failed to fetch/i.test(String(e && e.message)) && !window.supabase) { S.tela = 'login'; render(); aviso('Não consegui carregar o componente de login. Confira a internet e recarregue.', true); return; }
+      S.tela = 'erro'; S.erroTela = traduz(e); render();
+    }
+  }
+  iniciar();
+})();
+</script>
+</body>
+</html>
