@@ -4,130 +4,315 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFCF2">
 <title>Painel do profissional parceiro · Rotina Infantil</title>
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32">
 <style>
-/* Painel do profissional parceiro (versão de teste interno). Visual do protótipo aprovado de 02/12/2026. */
+/*
+  Painel do profissional parceiro (versão de teste).
+  Mundo visual: o tema Turma do app (src/theme/temas.ts), na versão sóbria da área "Pais":
+  creme, cartões brancos com borda manteiga, tinta roxa, azul de ação, títulos em Fredoka,
+  texto em Figtree, cantos redondos e botão principal com a "tecla" embaixo.
+  Só modo claro, como o app. Fontes servidas pelo próprio site (../fontes).
+*/
+@font-face { font-family: "Figtree"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fontes/figtree-400.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fontes/figtree-500.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fontes/figtree-600.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fontes/figtree-700.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fontes/fredoka-600.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fontes/fredoka-700.woff2") format("woff2"); }
+
 :root {
-  --bg: #F3F6F2; --surface: #FFFFFF; --surface-2: #E7ECE4; --ink: #16201A; --muted: #536056; --line: #D3DBD0;
-  --primary: #1C6A44; --primary-soft: #DDEFE3; --on-primary: #FFFFFF; --accent: #A84C06; --accent-soft: #FBE7D3;
-  --good: #1D7A45; --good-soft: #DCF1E3; --warn: #8A5700; --warn-soft: #FAEBCB; --risk: #B02E28; --risk-soft: #FBE3E1;
-  --display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
-  --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0F1511; --surface: #172019; --surface-2: #1F2A22; --ink: #E5EDE7; --muted: #9DAB9F; --line: #2C3A30;
-    --primary: #6CCB96; --primary-soft: #183326; --on-primary: #0F1511; --accent: #FFAA5C; --accent-soft: #3A2512;
-    --good: #5ACB8A; --good-soft: #143222; --warn: #E7B04E; --warn-soft: #3A2C10; --risk: #FF8A80; --risk-soft: #3D1A18;
-    color-scheme: dark;
-  }
+  --creme: #FFFCF2; --papel: #FFFFFF; --manteiga: #FBF3D2; --borda: #EDE2B4; --borda-chip: #CDBF8A; --borda-campo: #9A8F6C;
+  --tinta: #2A2440; --tinta-2: #5B5670;
+  --azul: #2F6FC4; --azul-forte: #2964B3; --azul-fundo: #F0F5FD;
+  --verde: #23804F; --verde-fundo: #E1F4EA; --verde-texto: #1F5E3D;
+  --ambar-fundo: #FFF1C7; --ambar-borda: #EFD48A; --ambar-texto: #7A4A00;
+  --erro: #C23B3B; --erro-fundo: #FDECEC; --erro-texto: #A12F2F;
+  --f-titulo: "Fredoka", ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+  --f-texto: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tecla: inset 0 -4px 0 rgba(0, 0, 0, .22);
+  --tecla-baixa: inset 0 -2px 0 rgba(0, 0, 0, .22);
+  --largura: 1120px;
+  --sai: cubic-bezier(.16, 1, .3, 1);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
-  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)); overflow-wrap: anywhere; }
-h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; margin: 0; line-height: 1.2; text-wrap: balance; }
-h2 { font-size: 1.5rem; } h3 { font-size: 1.15rem; } h4 { font-size: 1rem; }
-h2:focus, h3:focus { outline: none; }
-p { margin: 0; max-width: 72ch; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+body { margin: 0; background: var(--creme); color: var(--tinta); font-family: var(--f-texto); font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--f-titulo); margin: 0; line-height: 1.2; text-wrap: balance; color: var(--tinta); }
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: 1.3rem; font-weight: 600; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+h1:focus, h2:focus, h3:focus { outline: none; }
+p { margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.wrap { max-width: 960px; margin: 0 auto; display: grid; gap: 16px; min-width: 0; }
-.wrap > * { min-width: 0; }
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic-p { width: 18px; height: 18px; }
+.meta { font-size: .9rem; color: var(--tinta-2); }
+.dica { font-size: .92rem; color: var(--tinta-2); max-width: 62ch; }
+.dica b { color: var(--tinta); }
 
-/* Cabeçalho */
-.topo { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 16px 0 8px; max-width: 960px; margin: 0 auto; }
-.marca { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--primary); line-height: 1.25; }
-.marca small { display: block; font-family: var(--body); font-weight: 500; font-size: .8rem; color: var(--muted); }
-.quem { display: flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--muted); font-weight: 600; min-width: 0; }
-.quem span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46vw; }
-.abas { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 12px; max-width: 960px; margin: 0 auto 16px; }
-.abas button { flex: 1; border: 0; background: transparent; padding: 10px; border-radius: 9px; font-weight: 700; color: var(--muted); min-height: 44px; cursor: pointer; }
-.abas button[aria-current="page"] { background: var(--surface); color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-
-/* Botões e campos */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: .92rem; font-weight: 700; padding: 8px 16px; min-height: 44px; border-radius: 10px; border: 1px solid var(--primary); color: var(--primary); background: var(--surface); cursor: pointer; text-align: center; }
-.btn:hover { background: var(--primary-soft); }
-.btn.cheio { background: var(--primary); color: var(--on-primary); }
-.btn.cheio:hover { filter: brightness(1.08); }
-.btn.perigo { border-color: var(--risk); color: var(--risk); }
-.btn.perigo:hover { background: var(--risk-soft); }
-.btn.perigo.cheio { background: var(--risk); color: #FFFFFF; }
-.btn.grande { font-size: 1rem; padding: 12px 22px; }
-.btn[disabled] { opacity: .6; cursor: progress; }
-.lnk { border: 0; background: none; color: var(--primary); font-weight: 700; padding: 8px 0; cursor: pointer; min-height: 44px; font-size: .92rem; }
-.ic-btn { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; font-size: .85rem; font-weight: 700; padding: 0 10px; }
-.ic-btn:hover { border-color: var(--primary); color: var(--primary); }
-.ic-btn.risco:hover { border-color: var(--risk); color: var(--risk); }
-.campo { display: grid; gap: 4px; min-width: 0; }
-.rot { font-size: .8rem; font-weight: 700; letter-spacing: .03em; color: var(--muted); }
-.inp { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--surface); min-height: 44px; width: 100%; min-width: 0; }
-textarea.inp { resize: vertical; min-height: 88px; }
-.grade2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-.chk { display: flex; gap: 10px; align-items: center; font-size: .92rem; min-height: 44px; cursor: pointer; }
-.chk input { width: 20px; height: 20px; margin: 0; accent-color: var(--primary); flex: none; }
-.erro { color: var(--risk); font-weight: 600; font-size: .9rem; max-width: none; }
-.dica { font-size: .84rem; color: var(--muted); }
-
-/* Cartões */
-.cartao { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
-.cartao.form { background: var(--surface-2); }
-.titulo { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
-.meta { font-size: .86rem; color: var(--muted); }
-.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
-.codigo-box { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; background: var(--primary-soft); border-radius: 14px; padding: 16px; }
-.codigo-box p { font-size: .9rem; flex: 1 1 240px; }
-.cod { display: block; white-space: nowrap; font-family: var(--mono); font-size: clamp(1.25rem, 6vw, 1.6rem); font-weight: 700; letter-spacing: .08em; color: var(--primary); }
-.pedido-card { border: 2px solid var(--accent); background: var(--accent-soft); border-radius: 14px; padding: 16px; display: grid; gap: 12px; }
-.lista { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.cri { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; text-align: left; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface); cursor: pointer; min-height: 64px; width: 100%; }
-.cri:hover { border-color: var(--primary); }
-.av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
-.cri-n { display: grid; min-width: 0; font-weight: 700; }
-.cri-n small { color: var(--muted); font-size: .84rem; font-weight: 500; }
-.chip { display: inline-block; font-size: .74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
-.chip.ok { background: var(--good-soft); color: var(--good); }
-.chip.esp { background: var(--warn-soft); color: var(--warn); }
-.linha-t { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.linha-t .ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-size: 18px; }
-.linha-t .nome { font-weight: 700; font-size: .95rem; }
-.linha-t .det { display: block; font-size: .82rem; color: var(--muted); }
-.linha-t .ori { display: block; font-size: .82rem; margin-top: 2px; }
-.linha-t .botoes { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.grupo { display: grid; gap: 8px; }
-.grupo h4 { color: var(--primary); font-size: .95rem; text-transform: uppercase; letter-spacing: .05em; }
-.vazio { display: grid; gap: 8px; justify-items: start; font-size: .92rem; color: var(--muted); padding: 16px; border: 1px dashed var(--line); border-radius: 12px; }
-.vazio .grande-emoji { font-size: 1.8rem; line-height: 1; }
-.confirma { border: 2px solid var(--risk); background: var(--risk-soft); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; }
-.voltar { justify-self: start; }
-.aviso { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(92vw, 460px); z-index: 10; display: grid; gap: 8px; pointer-events: none; }
-.aviso div { background: var(--ink); color: var(--bg); border-radius: 12px; padding: 12px 16px; font-weight: 600; font-size: .92rem; box-shadow: 0 6px 24px rgba(0,0,0,.25); pointer-events: auto; }
-.aviso div.erro-t { background: var(--risk); color: #FFFFFF; }
-.entrada { display: grid; gap: 16px; justify-items: start; padding: 32px 0; }
-.entrada h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
-.entrada p { color: var(--muted); font-size: 1.05rem; }
-.passos { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--muted); }
-.sel-faixa { font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-
-/* Carregamento */
-.esq { height: 64px; border-radius: 12px; background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%); background-size: 200% 100%; }
-@media (prefers-reduced-motion: no-preference) { .esq { animation: brilho 1.4s linear infinite; } @keyframes brilho { to { background-position: -200% 0; } } }
-@media (max-width: 520px) {
-  .linha-t { grid-template-columns: 36px minmax(0, 1fr); }
-  .linha-t .botoes { grid-column: 1 / -1; justify-content: stretch; }
-  .linha-t .botoes .ic-btn { flex: 1; }
-  .cri { grid-template-columns: 40px minmax(0, 1fr); }
-  .cri .chip-col { grid-column: 2; }
+/* ---------- Topo e navegação ---------- */
+.topo { position: sticky; top: 0; z-index: 5; background: var(--creme); border-bottom: 1px solid var(--borda); }
+.topo-in { max-width: var(--largura); margin: 0 auto; padding: 8px max(20px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 12px 20px; }
+.marca { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; cursor: pointer; min-height: 48px; text-align: left; color: inherit; min-width: 0; }
+.marca img { width: 38px; height: 38px; border-radius: 11px; flex: none; }
+.marca b { display: block; font-family: var(--f-titulo); font-weight: 700; font-size: 1.15rem; line-height: 1.1; }
+.marca small { display: block; font-size: .8rem; font-weight: 600; color: var(--tinta-2); white-space: nowrap; }
+.nav-topo { display: flex; gap: 4px; }
+.nav-topo button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: none; font-weight: 700; color: var(--tinta-2); cursor: pointer; }
+.nav-topo button:hover { color: var(--azul); background: var(--azul-fundo); }
+.nav-topo button[aria-current="page"] { color: var(--azul); background: var(--azul-fundo); }
+.quem { margin-left: auto; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.quem-nome { font-weight: 700; font-size: .92rem; color: var(--tinta-2); max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.faixa-demo { background: var(--ambar-fundo); color: var(--ambar-texto); border-top: 1px solid var(--ambar-borda); font-size: .88rem; font-weight: 600; }
+.faixa-demo p { max-width: var(--largura); margin: 0 auto; padding: 6px max(20px, env(safe-area-inset-right)) 6px max(20px, env(safe-area-inset-left)); }
+@media (max-width: 599px) { .btn-sair { width: 44px; padding: 0; } .btn-sair .txt { display: none; } }
+.abas-baixo { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--papel); border-top: 1px solid var(--borda); display: grid; grid-template-columns: 1fr 1fr; padding: 4px 12px calc(4px + env(safe-area-inset-bottom)); }
+.abas-baixo button { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 56px; border: 0; background: none; font-size: .8rem; font-weight: 700; color: var(--tinta-2); cursor: pointer; }
+.abas-baixo button[aria-current="page"] { color: var(--azul); }
+.so-largo { display: none !important; }
+@media (min-width: 900px) {
+  .so-largo { display: flex !important; }
+  .so-estreito { display: none !important; }
 }
+
+/* ---------- Página ---------- */
+.pagina { max-width: var(--largura); margin: 0 auto; padding: 24px max(20px, env(safe-area-inset-right)) calc(104px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); display: grid; gap: 24px; min-width: 0; }
+.pagina > * { min-width: 0; }
+@media (min-width: 900px) { .pagina { padding-top: 32px; padding-bottom: 64px; } }
+.cabeca { display: grid; gap: 6px; }
+.cabeca .sub { color: var(--tinta-2); font-size: 1.02rem; max-width: 64ch; }
+.cabeca-acao { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.cabeca-acao > div { display: grid; gap: 6px; min-width: 0; }
+.grade { display: grid; gap: 24px; align-items: start; }
+.grade > * { min-width: 0; }
+@media (min-width: 900px) { .grade { grid-template-columns: minmax(0, 1fr) 352px; gap: 32px; } }
+.col { display: grid; gap: 24px; min-width: 0; }
+.bloco { display: grid; gap: 12px; min-width: 0; }
+.bloco-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.contagem { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 999px; background: var(--ambar-fundo); color: var(--ambar-texto); font-weight: 700; font-size: .9rem; }
+.cartao { background: var(--papel); border: 1.5px solid var(--borda); border-radius: 16px; padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.pilha { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+
+/* ---------- Botões ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 16px; border: 0; font-weight: 700; font-size: 1rem; line-height: 1.2; cursor: pointer; text-decoration: none; text-align: center; transition: background-color .15s ease, border-color .15s ease, transform .1s ease, box-shadow .1s ease; }
+.btn-pri { background: var(--azul); color: #FFFFFF; box-shadow: var(--tecla); padding-bottom: 3px; }
+.btn-pri:hover { background: var(--azul-forte); }
+.btn-pri:active, .btn-perigo:active { box-shadow: var(--tecla-baixa); transform: translateY(2px); }
+.btn-sec { background: var(--papel); color: var(--azul); border: 2px solid var(--azul); }
+.btn-sec:hover { background: var(--azul-fundo); }
+.btn-sec.perigo { color: var(--erro-texto); border-color: var(--erro); }
+.btn-sec.perigo:hover { background: var(--erro-fundo); }
+.btn-perigo { background: var(--erro); color: #FFFFFF; box-shadow: var(--tecla); padding-bottom: 3px; }
+.btn-perigo:hover { background: #AD3232; }
+.btn-texto { background: none; color: var(--azul); min-height: 44px; padding: 0 10px; border-radius: 12px; }
+.btn-texto:hover { background: var(--azul-fundo); }
+.btn-texto.perigo { color: var(--erro-texto); }
+.btn-texto.perigo:hover { background: var(--erro-fundo); }
+.btn-peq { min-height: 44px; padding: 0 14px; font-size: .94rem; border-radius: 12px; }
+.btn-icone { width: 44px; min-height: 44px; padding: 0; border-radius: 12px; }
+.btn-largo { width: 100%; }
+.btn-google { background: var(--papel); color: var(--tinta); border: 1.5px solid var(--borda-campo); box-shadow: inset 0 -3px 0 rgba(42, 36, 64, .1); }
+.btn-google:hover { background: var(--creme); }
+.btn-google svg { width: 20px; height: 20px; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.voltar { justify-self: start; margin-left: -10px; }
+
+/* ---------- Campos ---------- */
+.campo { display: grid; gap: 8px; min-width: 0; border: 0; margin: 0; padding: 0; }
+fieldset.campo { min-inline-size: 0; }
+.rot { font-weight: 700; font-size: .95rem; color: var(--tinta); padding: 0; }
+.rot .opc { font-weight: 500; color: var(--tinta-2); }
+.rot-linha { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.contador { font-size: .82rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.inp { width: 100%; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--borda-campo); border-radius: 12px; background: var(--papel); font-size: 1rem; }
+.inp:hover { border-color: var(--tinta-2); }
+.inp:focus-visible { outline: 3px solid var(--azul); outline-offset: 1px; border-color: var(--azul); }
+.inp[aria-invalid="true"] { border-color: var(--erro); }
+.inp-g { font-size: 1.08rem; font-weight: 600; }
+textarea.inp { resize: vertical; min-height: 96px; line-height: 1.45; }
+select.inp { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A2440' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 20px; cursor: pointer; }
+.inp::placeholder { color: #6E6789; }
+.erro-campo, .erro { color: var(--erro-texto); font-weight: 600; font-size: .92rem; }
+.lado { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.op { position: relative; display: block; }
+.op input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.op > span { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1.5px solid var(--borda-chip); border-radius: 12px; background: var(--papel); font-weight: 600; font-size: .95rem; transition: border-color .15s ease, background-color .15s ease; }
+.op:hover > span { border-color: var(--azul); }
+.op input:checked + span { border: 2px solid var(--azul); padding: 7.5px 13.5px; background: var(--azul-fundo); font-weight: 700; }
+.op input:focus-visible + span { outline: 3px solid var(--azul); outline-offset: 2px; }
+.op-emo { font-size: 1.15rem; line-height: 1; }
+.opcoes-janela { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.opcoes-janela .op > span { flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 14px; }
+.opcoes-janela .op input:checked + span { padding: 7.5px 13.5px; }
+.opcoes-janela small { font-weight: 500; color: var(--tinta-2); font-size: .82rem; }
+.opcoes-tipo { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.troca { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border-radius: 12px; background: var(--creme); border: 1.5px solid var(--borda); cursor: pointer; font-weight: 600; }
+.troca input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--azul); }
+
+/* ---------- Início ---------- */
+.pedido { background: var(--ambar-fundo); border: 1.5px solid var(--ambar-borda); border-radius: 16px; padding: 18px; display: grid; gap: 14px; }
+.pedido-topo { display: flex; gap: 12px; align-items: flex-start; }
+.pedido-topo .ic { color: var(--ambar-texto); margin-top: 2px; }
+.pedido-nome { font-size: 1.05rem; }
+.pedido-nome b { font-family: var(--f-titulo); font-weight: 600; font-size: 1.2rem; }
+.pedido .meta { color: var(--ambar-texto); }
+.linha { width: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr) 22px; gap: 14px; align-items: center; text-align: left; background: var(--papel); border: 1.5px solid var(--borda); border-radius: 16px; padding: 14px 16px; min-height: 76px; cursor: pointer; color: inherit; transition: border-color .15s ease; }
+.linha:hover { border-color: var(--azul); }
+.linha:hover .seta { color: var(--azul); transform: translateX(2px); }
+.linha-txt { display: grid; gap: 4px; min-width: 0; }
+.linha-nome { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 700; font-size: 1.05rem; }
+.seta { color: var(--tinta-2); transition: transform .15s ease, color .15s ease; }
+.av { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 700; font-size: 1.25rem; flex: none; }
+.av-g { width: 64px; height: 64px; font-size: 1.6rem; }
+.av-0 { background: var(--ambar-fundo); color: var(--ambar-texto); }
+.av-1 { background: #E4EEFB; color: #1F4F94; }
+.av-2 { background: var(--verde-fundo); color: var(--verde-texto); }
+.av-3 { background: #FDE4EC; color: #8E2A4B; }
+.selo { display: inline-flex; align-items: center; gap: 4px; font-family: var(--f-texto); font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.selo.ok { background: var(--verde-fundo); color: var(--verde-texto); }
+.selo.esp { background: var(--ambar-fundo); color: var(--ambar-texto); }
+.codigo { background: var(--papel); border: 1.5px solid var(--borda); border-radius: 16px; padding: 20px; display: grid; gap: 14px; }
+.codigo h2 { font-size: 1.1rem; }
+.cod { font-family: var(--f-titulo); font-weight: 700; font-size: 2.1rem; letter-spacing: .06em; color: var(--azul); line-height: 1.1; background: var(--azul-fundo); border-radius: 14px; padding: 14px 16px; text-align: center; white-space: nowrap; }
+.passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: passo; }
+.passos li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; font-size: .94rem; color: var(--tinta-2); counter-increment: passo; }
+.passos li::before { content: counter(passo); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--manteiga); color: var(--ambar-texto); font-family: var(--f-titulo); font-weight: 700; font-size: .95rem; }
+.passos b { color: var(--tinta); }
+.vazio { display: grid; gap: 12px; justify-items: start; padding: 20px; border: 1.5px dashed var(--borda-chip); border-radius: 16px; background: var(--papel); }
+.vazio p { color: var(--tinta-2); max-width: 56ch; }
+.vazio b { color: var(--tinta); }
+.form-inline { background: var(--papel); border: 1.5px solid var(--azul); border-radius: 16px; padding: 18px; display: grid; gap: 14px; }
+
+/* ---------- Ficha da criança ---------- */
+.ficha { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; }
+.ficha-txt { display: grid; gap: 4px; min-width: 0; flex: 1 1 240px; }
+.ficha-txt .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .98rem; }
+.dia { list-style: none; margin: 0; padding: 0; display: grid; }
+.janela { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 16px; position: relative; padding-bottom: 22px; }
+.janela::before { content: ""; position: absolute; left: 31px; top: 40px; bottom: 4px; width: 2px; border-radius: 2px; background: var(--borda); }
+.janela:last-child { padding-bottom: 0; }
+.janela:last-child::before { display: none; }
+.hora { width: 64px; height: 36px; border-radius: 999px; display: grid; place-items: center; background: var(--manteiga); border: 1.5px solid var(--borda); font-family: var(--f-titulo); font-weight: 600; font-size: .98rem; color: var(--ambar-texto); position: relative; }
+.janela-corpo { display: grid; gap: 10px; min-width: 0; }
+.janela-corpo h3 { min-height: 36px; display: flex; align-items: center; gap: 10px; }
+.janela-corpo h3 .meta { font-family: var(--f-texto); font-weight: 600; font-size: .85rem; }
+.tarefas { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tarefa { width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr) 22px; gap: 12px; align-items: center; text-align: left; color: inherit; background: var(--papel); border: 1.5px solid var(--borda); border-radius: 16px; padding: 12px 14px; min-height: 68px; cursor: pointer; transition: border-color .15s ease; }
+.tarefa:hover { border-color: var(--azul); }
+.tarefa:hover .lapis { color: var(--azul); }
+.tarefa-txt { display: grid; gap: 2px; min-width: 0; }
+.tarefa-txt b { font-size: 1.02rem; }
+.ori { font-size: .88rem; color: var(--tinta-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lapis { color: var(--tinta-2); transition: color .15s ease; }
+.emo { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--manteiga); font-size: 1.35rem; line-height: 1; flex: none; }
+.add { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 8px 14px; border: 1.5px dashed var(--borda-chip); border-radius: 14px; background: transparent; color: var(--azul); font-weight: 700; cursor: pointer; text-align: left; transition: background-color .15s ease, border-color .15s ease; }
+.add:hover { background: var(--azul-fundo); border-color: var(--azul); }
+.fam { display: flex; gap: 12px; align-items: flex-start; }
+.fam .ic { margin-top: 2px; color: var(--verde); }
+.fam.sem .ic { color: var(--ambar-texto); }
+.mini { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.mini-item { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--borda); }
+.mini-item:last-child { border-bottom: 0; }
+.mini-item .emo { width: 40px; height: 40px; font-size: 1.2rem; }
+.mini-txt { display: grid; min-width: 0; }
+.mini-txt b { font-size: .96rem; }
+.mini-txt .meta { font-size: .84rem; }
+.ja { display: inline-flex; align-items: center; gap: 4px; font-size: .82rem; font-weight: 700; color: var(--verde-texto); white-space: nowrap; min-height: 44px; }
+.risco { padding-top: 8px; border-top: 1px solid var(--borda); }
+.h-janela { display: flex; align-items: center; gap: 12px; }
+@media (max-width: 600px) {
+  .janela { grid-template-columns: 52px minmax(0, 1fr); gap: 0 12px; }
+  .janela::before { left: 25px; }
+  .hora { width: 52px; font-size: .88rem; }
+  .tarefa { gap: 10px; padding: 12px; }
+}
+.h-janela .hora { width: 58px; height: 32px; font-size: .92rem; }
+
+/* ---------- Entrada (login e perfil) ---------- */
+.entrada { max-width: var(--largura); margin: 0 auto; min-height: 100dvh; padding: 32px max(20px, env(safe-area-inset-right)) 48px max(20px, env(safe-area-inset-left)); display: grid; gap: 40px; align-content: center; }
+@media (min-width: 900px) { .entrada { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 64px; } }
+.entrada-txt { display: grid; gap: 20px; justify-items: start; min-width: 0; }
+.entrada h1 { font-size: 2.5rem; line-height: 1.1; }
+@media (max-width: 600px) { .entrada h1 { font-size: 2rem; } h1 { font-size: 1.7rem; } }
+.lead { font-size: 1.1rem; color: var(--tinta-2); max-width: 52ch; }
+.marca-g { display: flex; align-items: center; gap: 12px; }
+.marca-g img { width: 48px; height: 48px; border-radius: 14px; }
+.marca-g b { display: block; font-family: var(--f-titulo); font-weight: 700; font-size: 1.3rem; line-height: 1.1; }
+.marca-g small { display: block; font-size: .86rem; font-weight: 600; color: var(--tinta-2); }
+.exemplo { position: relative; display: grid; gap: 16px; background: var(--papel); border: 1.5px solid var(--borda); border-radius: 22px; padding: 24px; box-shadow: 0 18px 40px -24px rgba(42, 36, 64, .35); }
+.exemplo-cab { display: flex; align-items: center; gap: 12px; }
+.exemplo .selo { margin-left: auto; }
+.exemplo .tarefa { cursor: default; }
+.exemplo .tarefa:hover { border-color: var(--borda); }
+.form-perfil { width: 100%; max-width: 480px; }
+
+/* ---------- Gaveta (editor) e pergunta ---------- */
+dialog { padding: 0; border: 0; color: var(--tinta); background: var(--papel); }
+dialog::backdrop { background: rgba(42, 36, 64, .45); }
+.gaveta { margin: 0 0 0 auto; width: min(560px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 22px 0 0 22px; box-shadow: -12px 0 40px -12px rgba(42, 36, 64, .3); }
+.gaveta form { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+.ed-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 16px 24px; border-bottom: 1px solid var(--borda); }
+.ed-cab h2 { font-size: 1.35rem; }
+.ed-corpo { overflow-y: auto; overscroll-behavior: contain; padding: 24px; display: grid; gap: 24px; align-content: start; }
+.ed-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 24px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--borda); background: var(--papel); }
+.ed-pe .acoes { margin-left: auto; }
+.ed-pe .erro { flex-basis: 100%; }
+.chips-banco { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-b { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--borda-chip); background: var(--creme); font-weight: 600; font-size: .92rem; cursor: pointer; text-align: left; }
+.chip-b:hover { border-color: var(--azul); background: var(--azul-fundo); }
+.previa { display: grid; gap: 8px; }
+.previa-card { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--creme); border: 1.5px solid var(--borda); border-radius: 16px; padding: 12px 14px; }
+.previa-card b { font-family: var(--f-titulo); font-weight: 600; font-size: 1.1rem; display: block; }
+.min-outro { display: grid; gap: 6px; max-width: 220px; }
+@media (max-width: 600px) {
+  .gaveta { width: 100vw; border-radius: 0; }
+  .ed-corpo { padding: 20px; }
+  .ed-pe { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .ed-pe .acoes { width: 100%; }
+  .ed-pe .acoes .btn { flex: 1; }
+}
+.pergunta { width: min(460px, calc(100vw - 32px)); border-radius: 22px; box-shadow: 0 24px 60px -20px rgba(42, 36, 64, .45); }
+.perg { padding: 24px; display: grid; gap: 12px; }
+.perg p { color: var(--tinta-2); }
+.perg .acoes { justify-content: flex-end; margin-top: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gaveta[open] { animation: gaveta-entra .26s var(--sai); }
+  .pergunta[open] { animation: pergunta-entra .2s var(--sai); }
+  dialog[open]::backdrop { animation: fundo-entra .2s ease-out; }
+  @keyframes gaveta-entra { from { transform: translateX(32px); opacity: .4; } }
+  @keyframes pergunta-entra { from { transform: translateY(8px) scale(.98); opacity: .4; } }
+  @keyframes fundo-entra { from { opacity: 0; } }
+}
+
+/* ---------- Avisos ---------- */
+.avisos { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(calc(100vw - 32px), 480px); z-index: 20; display: grid; gap: 8px; pointer-events: none; }
+@media (min-width: 900px) { .avisos { bottom: 24px; } }
+.aviso { display: flex; align-items: center; gap: 12px; background: var(--tinta); color: #FFFFFF; border-radius: 16px; padding: 10px 10px 10px 18px; min-height: 52px; font-weight: 600; font-size: .95rem; box-shadow: 0 12px 30px -10px rgba(42, 36, 64, .55); pointer-events: auto; }
+.aviso span { flex: 1; }
+.aviso.erro-t { background: var(--erro); }
+.aviso-acao { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 0; background: rgba(255, 255, 255, .16); color: #FFFFFF; font-weight: 700; cursor: pointer; }
+.aviso-acao:hover { background: rgba(255, 255, 255, .26); }
+@media (prefers-reduced-motion: no-preference) { .aviso { animation: aviso-entra .22s var(--sai); } @keyframes aviso-entra { from { transform: translateY(8px); opacity: .3; } } }
+
+/* ---------- Carregando ---------- */
+.esq { border-radius: 16px; background: linear-gradient(90deg, var(--manteiga) 25%, var(--creme) 50%, var(--manteiga) 75%); background-size: 200% 100%; }
+@media (prefers-reduced-motion: no-preference) { .esq { animation: brilho 1.4s linear infinite; } @keyframes brilho { to { background-position: -200% 0; } } }
 </style>
 </head>
 <body>
 <div id="raiz"></div>
-<div class="aviso" id="aviso" aria-live="polite"></div>
+<dialog class="gaveta" id="gaveta" aria-labelledby="ed-titulo"></dialog>
+<dialog class="pergunta" id="pergunta" aria-labelledby="perg-t"></dialog>
+<div class="avisos" id="avisos" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.1/dist/umd/supabase.min.js"></script>
 <script>
@@ -137,18 +322,54 @@ textarea.inp { resize: vertical; min-height: 88px; }
   var SUPABASE_KEY = 'sb_publishable_cZUyd3cnXO940tJdrFSn_Q_WPifTT8Z';
   var DEMO = /[?&]demo=1(&|$)/.test(location.search);
 
-  var JANELAS = [['cafe', 'Café da manhã'], ['lanche_manha', 'Lanche da manhã'], ['almoco', 'Almoço'],
-                 ['lanche_tarde', 'Lanche da tarde'], ['jantar', 'Jantar'], ['ceia', 'Ceia']];
-  var JANELA_NOME = {}; JANELAS.forEach(function (j) { JANELA_NOME[j[0]] = j[1]; });
-  /* Rótulos e emojis de src/data/activityTypes.ts */
+  /* Janelas e horários-alvo de src/data/janelas.ts. art = artigo ("no almoço", "na ceia"). */
+  var JANELAS = [
+    { id: 'cafe', nome: 'Café da manhã', hora: '7h', art: 'o', min: 'café da manhã' },
+    { id: 'lanche_manha', nome: 'Lanche da manhã', hora: '10h', art: 'o', min: 'lanche da manhã' },
+    { id: 'almoco', nome: 'Almoço', hora: '12h', art: 'o', min: 'almoço' },
+    { id: 'lanche_tarde', nome: 'Lanche da tarde', hora: '15h30', art: 'o', min: 'lanche da tarde' },
+    { id: 'jantar', nome: 'Jantar', hora: '19h', art: 'o', min: 'jantar' },
+    { id: 'ceia', nome: 'Ceia', hora: '21h', art: 'a', min: 'ceia' }
+  ];
+  var JAN = {}; JANELAS.forEach(function (j) { JAN[j.id] = j; });
+  var no = function (j) { return 'n' + j.art + ' ' + j.min; };
+  var depoisDe = function (j) { return 'Depois d' + j.art + ' ' + j.min; };
+  /* Rótulos e emojis de src/data/activityTypes.ts (os tipos que o banco aceita). */
   var TIPOS = [['refeicao', '🍽️', 'Refeição'], ['culinaria', '🍳', 'Cozinhar junto'], ['tarefas', '🧹', 'Tarefas de casa'],
                ['familia', '👨‍👩‍👧', 'Família'], ['higiene', '🛁', 'Higiene'], ['exercicio', '🤸', 'Exercício'],
                ['brincar', '🧸', 'Brincar'], ['leitura', '📖', 'Leitura'], ['outro', '⭐', 'Outro']];
   var TIPO = {}; TIPOS.forEach(function (t) { TIPO[t[0]] = { emoji: t[1], nome: t[2] }; });
+  var MINUTOS = [5, 10, 15, 20, 30, 45, 60];
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var $ = function (id) { return document.getElementById(id); };
   var data = function (iso) { try { return new Date(iso).toLocaleDateString('pt-BR'); } catch (e) { return ''; } };
+  var plural = function (n, um, varios) { return n + ' ' + (n === 1 ? um : varios); };
+  var igual = function (a, b) { return String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase(); };
+  var primeiroNome = function (n) { return String(n || '').trim().split(/\s+/)[0] || ''; };
+  var idadeTxt = function (p) { return p.idade == null ? 'Idade não informada' : p.idade === 0 ? 'Menos de 1 ano' : plural(p.idade, 'ano', 'anos'); };
+  var corDe = function (s) { var h = 0; String(s || '').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) % 997; }); return h % 4; };
+  var inicial = function (n) { return (String(n || '').trim().charAt(0) || '?').toUpperCase(); };
+
+  /* Ícones desenhados (traço 2, cantos redondos), no lugar de emoji na interface. */
+  var IC = {
+    casa: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
+    caixa: '<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/>',
+    mais: '<path d="M12 5v14M5 12h14"/>',
+    lapis: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
+    lixo: '<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>',
+    copiar: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>',
+    sair: '<path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+    dir: '<path d="M9 6l6 6-6 6"/>',
+    esq: '<path d="M15 6l-6 6 6 6"/>',
+    fechar: '<path d="M6 6l12 12M18 6 6 18"/>',
+    elo: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    certo: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    carta: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',
+    relogio: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'
+  };
+  var ic = function (n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + IC[n] + '</svg>'; };
+  var LOGO_G = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
   /* ---------- Tradução de erros do banco ---------- */
   function traduz(e) {
@@ -165,6 +386,7 @@ textarea.inp { resize: vertical; min-height: 88px; }
     return 'Não foi possível concluir. ' + (m ? '(' + m + ')' : 'Tente de novo.');
   }
   function ok(r) { if (r.error) throw r.error; return r.data; }
+  var campos = function (t) { return { nome: t.nome.trim(), tipo: t.tipo, minutos: t.minutos, janela: t.janela, orientacao: (t.orientacao || '').trim() }; };
 
   /* ---------- Acesso a dados: tudo passa por `api` ---------- */
   var api;
@@ -175,19 +397,23 @@ textarea.inp { resize: vertical; min-height: 88px; }
       perfil: { user_id: 'demo', nome: 'Ana Paula Souza', registro: 'Reg. 12345', codigo: 'PRO-ANAP42', criado_em: ag(10) },
       criancas: [{ id: 'p1', nome: 'Ana Beatriz', idade: 8, criado_em: ag(9) }, { id: 'p2', nome: 'Pedro Henrique', idade: 10, criado_em: ag(8) }],
       tarefas: [
-        { id: 'k1', crianca_id: 'p1', nome: 'Conhecer um alimento novo', tipo: 'refeicao', minutos: 10, janela: 'almoco', orientacao: 'Só olhar, cheirar ou tocar. Ninguém precisa provar.' },
-        { id: 'k2', crianca_id: 'p1', nome: 'Escolher a fruta do lanche', tipo: 'refeicao', minutos: 5, janela: 'lanche_tarde', orientacao: '' },
+        { id: 'k1', crianca_id: 'p1', nome: 'Lavar as mãos antes de comer', tipo: 'higiene', minutos: 5, janela: 'cafe', orientacao: '' },
+        { id: 'k2', crianca_id: 'p1', nome: 'Conhecer um alimento novo', tipo: 'refeicao', minutos: 10, janela: 'almoco', orientacao: 'Só olhar, cheirar ou tocar. Ninguém precisa provar.' },
+        { id: 'k4', crianca_id: 'p1', nome: 'Ler uma história juntos', tipo: 'leitura', minutos: 15, janela: 'ceia', orientacao: 'A criança escolhe o livro.' },
         { id: 'k3', crianca_id: 'p2', nome: 'Pôr a mesa para a refeição', tipo: 'tarefas', minutos: 10, janela: 'jantar', orientacao: '' }
       ],
-      banco: [{ id: 'b1', nome: 'Lavar frutas e verduras', tipo: 'culinaria', minutos: 10, janela: 'cafe', orientacao: 'Deixe a criança ajudar na pia.', criado_em: ag(5) }],
+      banco: [
+        { id: 'b1', nome: 'Lavar frutas e verduras', tipo: 'culinaria', minutos: 10, janela: 'lanche_tarde', orientacao: 'Deixe a criança ajudar na pia.', criado_em: ag(5) },
+        { id: 'b2', nome: 'Alongar o corpo', tipo: 'exercicio', minutos: 10, janela: 'lanche_manha', orientacao: '', criado_em: ag(4) }
+      ],
       vinculos: [
         { id: 'v1', crianca_nome: 'Helena', crianca_idade: '6 a 8 anos', crianca_id: null, status: 'pendente', criado_em: ag(1) },
         { id: 'v2', crianca_nome: 'Davi', crianca_idade: '3 a 5 anos', crianca_id: null, status: 'pendente', criado_em: ag(0) },
-        { id: 'v3', crianca_nome: 'Ana', crianca_idade: '6 a 8 anos', crianca_id: 'p1', status: 'aceito', criado_em: ag(3) }
+        { id: 'v3', crianca_nome: 'Ana', crianca_idade: '6 a 8 anos', crianca_id: 'p1', status: 'aceito', criado_em: ag(3), decidido_em: ag(3) }
       ]
     };
     var clone = function (x) { return JSON.parse(JSON.stringify(x)); };
-    var campos = function (t) { return { nome: t.nome.trim(), tipo: t.tipo, minutos: t.minutos, janela: t.janela, orientacao: t.orientacao || '' }; };
+    var achar = function (lista, id) { return lista.filter(function (x) { return x.id === id; })[0]; };
     return {
       demo: true,
       sessao: async function () { return { id: 'demo', nome: 'Ana Paula (demonstração)' }; },
@@ -196,20 +422,22 @@ textarea.inp { resize: vertical; min-height: 88px; }
       criarPerfil: async function (nome, registro) { db.perfil = { user_id: 'demo', nome: nome, registro: registro, codigo: 'PRO-DEMO22', criado_em: new Date().toISOString() }; return clone(db.perfil); },
       carregar: async function () { return clone({ criancas: db.criancas, tarefas: db.tarefas, banco: db.banco, vinculos: db.vinculos.filter(function (v) { return v.status === 'pendente' || v.status === 'aceito'; }) }); },
       criarCrianca: async function (nome, idade) { var p = { id: 'p' + (++n), nome: nome.trim(), idade: idade, criado_em: new Date().toISOString() }; db.criancas.push(p); return clone(p); },
+      editarCrianca: async function (id, nome, idade) { var p = achar(db.criancas, id); if (!p) throw new Error('crianca_nao_encontrada'); p.nome = nome.trim(); p.idade = idade; },
       apagarCrianca: async function (id) {
         db.criancas = db.criancas.filter(function (p) { return p.id !== id; });
         db.tarefas = db.tarefas.filter(function (t) { return t.crianca_id !== id; });
-        db.vinculos.forEach(function (v) { if (v.crianca_id === id) v.crianca_id = null; });
+        db.vinculos.forEach(function (v) { if (v.crianca_id === id && v.status === 'aceito') { v.status = 'desfeito'; } });
       },
       criarTarefa: async function (pid, t) { var x = campos(t); x.id = 'k' + (++n); x.crianca_id = pid; db.tarefas.push(x); return clone(x); },
-      editarTarefa: async function (id, t) { var x = db.tarefas.filter(function (k) { return k.id === id; })[0]; Object.assign(x, campos(t)); },
+      editarTarefa: async function (id, t) { Object.assign(achar(db.tarefas, id), campos(t)); },
       removerTarefa: async function (id) { db.tarefas = db.tarefas.filter(function (t) { return t.id !== id; }); },
       criarBanco: async function (t) { var x = campos(t); x.id = 'b' + (++n); x.criado_em = new Date().toISOString(); db.banco.push(x); return clone(x); },
+      editarBanco: async function (id, t) { Object.assign(achar(db.banco, id), campos(t)); },
       removerBanco: async function (id) { db.banco = db.banco.filter(function (b) { return b.id !== id; }); },
       decidir: async function (vid, aceitar, pid) {
         var v = db.vinculos.filter(function (x) { return x.id === vid && x.status === 'pendente'; })[0];
         if (!v) throw new Error('pedido_nao_encontrado');
-        if (aceitar) { v.status = 'aceito'; v.crianca_id = pid; } else v.status = 'recusado';
+        if (aceitar) { v.status = 'aceito'; v.crianca_id = pid; v.decidido_em = new Date().toISOString(); } else v.status = 'recusado';
       },
       desfazer: async function (vid) {
         var v = db.vinculos.filter(function (x) { return x.id === vid && (x.status === 'pendente' || x.status === 'aceito'); })[0];
@@ -228,7 +456,6 @@ textarea.inp { resize: vertical; min-height: 88px; }
       }
       return sb;
     };
-    var campos = function (t) { return { nome: t.nome.trim(), tipo: t.tipo, minutos: t.minutos, janela: t.janela, orientacao: t.orientacao || '' }; };
     return {
       demo: false,
       sessao: async function () {
@@ -260,6 +487,7 @@ textarea.inp { resize: vertical; min-height: 88px; }
       criarCrianca: async function (nome, idade) {
         return ok(await cliente().from('profissional_crianca').insert({ profissional_id: uid, nome: nome.trim(), idade: idade }).select().single());
       },
+      editarCrianca: async function (id, nome, idade) { ok(await cliente().from('profissional_crianca').update({ nome: nome.trim(), idade: idade }).eq('id', id)); },
       apagarCrianca: async function (id) { ok(await cliente().from('profissional_crianca').delete().eq('id', id)); },
       criarTarefa: async function (pid, t) {
         var x = campos(t); x.crianca_id = pid; x.profissional_id = uid;
@@ -271,6 +499,7 @@ textarea.inp { resize: vertical; min-height: 88px; }
         var x = campos(t); x.profissional_id = uid;
         return ok(await cliente().from('profissional_banco').insert(x).select().single());
       },
+      editarBanco: async function (id, t) { ok(await cliente().from('profissional_banco').update(campos(t)).eq('id', id)); },
       removerBanco: async function (id) { ok(await cliente().from('profissional_banco').delete().eq('id', id)); },
       decidir: async function (vid, aceitar, pid) {
         ok(await cliente().rpc('profissional_decidir_vinculo', { p_vinculo: vid, p_aceitar: aceitar, p_crianca: aceitar ? pid : null }));
@@ -279,211 +508,480 @@ textarea.inp { resize: vertical; min-height: 88px; }
     };
   }
 
-  /* ---------- Estado e desenho ---------- */
+  /* ---------- Estado ---------- */
   var S = {
     tela: 'carregando', usuario: null, perfil: null, d: { criancas: [], tarefas: [], banco: [], vinculos: [] },
-    vista: { t: 'inicio' }, form: null, novaCrianca: false, confirmaApagar: false, ocupado: false, erroTela: ''
+    vista: { t: 'inicio' }, novaCrianca: false, editaFicha: false, ocupado: false, erroTela: ''
   };
+  var ED = null; /* editor aberto: { modo, id, criancaId, janela } */
   var raiz = $('raiz');
+  var crianca = function (id) { return S.d.criancas.filter(function (p) { return p.id === id; })[0]; };
+  var tarefa = function (id) { return S.d.tarefas.filter(function (t) { return t.id === id; })[0]; };
+  var itemBanco = function (id) { return S.d.banco.filter(function (b) { return b.id === id; })[0]; };
+  var tarefasDe = function (pid) { return S.d.tarefas.filter(function (t) { return t.crianca_id === pid; }); };
+  var ligadas = function (pid) { return S.d.vinculos.filter(function (v) { return v.status === 'aceito' && v.crianca_id === pid; }); };
 
-  function aviso(txt, erro) {
-    var box = $('aviso'), el = document.createElement('div');
-    el.textContent = txt; if (erro) { el.className = 'erro-t'; el.setAttribute('role', 'alert'); }
+  function aviso(txt, acao, erro) {
+    var box = $('avisos'), el = document.createElement('div'), sp = document.createElement('span');
+    el.className = 'aviso' + (erro ? ' erro-t' : '');
+    if (erro) el.setAttribute('role', 'alert');
+    sp.textContent = txt; el.appendChild(sp);
+    var tira = function () { if (el.parentNode) el.parentNode.removeChild(el); };
+    if (acao) {
+      var bt = document.createElement('button');
+      bt.type = 'button'; bt.className = 'aviso-acao'; bt.textContent = acao.rotulo;
+      bt.addEventListener('click', function () { tira(); acao.fn(); });
+      el.appendChild(bt);
+    }
     box.appendChild(el);
-    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, erro ? 7000 : 3500);
-  }
-  function nuvem(txt) { return '<div class="vazio"><span>' + esc(txt) + '</span></div>'; }
-
-  var optJanelas = function (sel) { return JANELAS.map(function (j) { return '<option value="' + j[0] + '"' + (j[0] === sel ? ' selected' : '') + '>' + j[1] + '</option>'; }).join(''); };
-  var optTipos = function (sel) { return TIPOS.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === sel ? ' selected' : '') + '>' + t[1] + ' ' + t[2] + '</option>'; }).join(''); };
-
-  function formTarefa(v, comBanco, titulo) {
-    v = v || { nome: '', janela: 'almoco', tipo: 'refeicao', minutos: 10, orientacao: '' };
-    return '<div class="cartao form" role="group" aria-label="' + esc(titulo) + '">' +
-      '<h3>' + esc(titulo) + '</h3>' +
-      '<div class="campo"><label class="rot" for="f-nome">Nome da tarefa</label><input class="inp" id="f-nome" maxlength="60" autocomplete="off" value="' + esc(v.nome) + '" placeholder="Ex.: Provar uma fruta nova"></div>' +
-      '<div class="grade2">' +
-        '<div class="campo"><label class="rot" for="f-janela">Janela do dia</label><select class="inp" id="f-janela">' + optJanelas(v.janela) + '</select></div>' +
-        '<div class="campo"><label class="rot" for="f-tipo">Tipo</label><select class="inp" id="f-tipo">' + optTipos(v.tipo) + '</select></div>' +
-        '<div class="campo"><label class="rot" for="f-min">Minutos (5 a 120)</label><input class="inp" id="f-min" type="number" inputmode="numeric" min="5" max="120" step="1" value="' + esc(v.minutos) + '"></div>' +
-      '</div>' +
-      '<div class="campo"><label class="rot" for="f-ori">Orientação para a família (opcional, até 300 caracteres)</label><textarea class="inp" id="f-ori" maxlength="300" rows="3">' + esc(v.orientacao) + '</textarea></div>' +
-      (comBanco ? '<label class="chk"><input type="checkbox" id="f-banco"> Guardar também no banco</label>' : '') +
-      '<p class="erro" id="f-erro" role="alert" hidden></p>' +
-      '<div class="acoes"><button type="button" class="btn cheio" data-acao="salvar-form">Salvar tarefa</button><button type="button" class="btn" data-acao="cancelar-form">Cancelar</button></div>' +
-    '</div>';
+    while (box.children.length > 2) box.removeChild(box.firstChild);
+    setTimeout(tira, acao ? 9000 : erro ? 7000 : 3500);
   }
 
-  function linhaTarefa(t, botoes) {
+  function perguntar(o) {
+    return new Promise(function (resolve) {
+      var d = $('pergunta'), feito = false;
+      var fim = function (v) { if (feito) return; feito = true; if (d.open) d.close(); resolve(v); };
+      d.innerHTML = '<div class="perg"><h2 id="perg-t">' + esc(o.titulo) + '</h2><p>' + esc(o.texto) + '</p>' +
+        '<div class="acoes"><button type="button" class="btn btn-sec" data-resp="nao">' + esc(o.nao || 'Cancelar') + '</button>' +
+        '<button type="button" class="btn ' + (o.perigo ? 'btn-perigo' : 'btn-pri') + '" data-resp="sim">' + esc(o.sim) + '</button></div></div>';
+      d.querySelectorAll('[data-resp]').forEach(function (b) { b.addEventListener('click', function () { fim(b.dataset.resp === 'sim'); }); });
+      d.addEventListener('close', function () { fim(false); }, { once: true });
+      d.showModal();
+      d.querySelector('[data-resp=nao]').focus();
+    });
+  }
+
+  /* ---------- Pedaços de desenho ---------- */
+  function linhaTarefa(t, interativo) {
     var tp = TIPO[t.tipo] || TIPO.outro;
-    return '<li class="linha-t"><span class="ic" aria-hidden="true">' + tp.emoji + '</span>' +
-      '<div style="min-width:0"><span class="nome">' + esc(t.nome) + '</span><span class="det">' + t.minutos + ' min · ' + esc(tp.nome) + (botoes.mostraJanela ? ' · ' + esc(JANELA_NOME[t.janela]) : '') + '</span>' +
-      (t.orientacao ? '<span class="ori">' + esc(t.orientacao) + '</span>' : '') + '</div>' +
-      '<div class="botoes">' + botoes.html + '</div></li>';
+    var dentro = '<span class="emo" aria-hidden="true">' + tp.emoji + '</span>' +
+      '<span class="tarefa-txt"><b>' + esc(t.nome) + '</b><span class="meta">' + t.minutos + ' min · ' + esc(tp.nome) + '</span>' +
+      (t.orientacao ? '<span class="ori">' + esc(t.orientacao) + '</span>' : '') + '</span>';
+    if (!interativo) return '<li><div class="tarefa">' + dentro + '<span></span></div></li>';
+    return '<li><button type="button" class="tarefa" data-acao="' + interativo.acao + '" data-id="' + esc(t.id) + '"><span class="sr">Editar: </span>' + dentro + ic('lapis', 'lapis') + '</button></li>';
   }
 
+  function diaHtml(ts, pid, interativo) {
+    return '<ol class="dia">' + JANELAS.map(function (j) {
+      var g = ts.filter(function (t) { return t.janela === j.id; });
+      return '<li class="janela" data-janela="' + j.id + '"><span class="hora" aria-hidden="true">' + j.hora + '</span><div class="janela-corpo">' +
+        '<h3 id="jh-' + j.id + '" tabindex="-1">' + j.nome + '<span class="sr">, perto das ' + j.hora + '</span>' + (g.length ? '<span class="meta">' + plural(g.length, 'tarefa', 'tarefas') + '</span>' : '') + '</h3>' +
+        (g.length ? '<ul class="tarefas">' + g.map(function (t) { return linhaTarefa(t, interativo ? { acao: 'editar' } : null); }).join('') + '</ul>' : '') +
+        (interativo ? '<button type="button" class="add" data-acao="nova-tarefa" data-janela="' + j.id + '">' + ic('mais', 'ic-p') + 'Adicionar ' + no(j) + '</button>' : '') +
+        '</div></li>';
+    }).join('') + '</ol>';
+  }
+
+  function cabecalho(v) {
+    var naInicio = v !== 'banco';
+    return '<header class="topo"><div class="topo-in">' +
+      '<button type="button" class="marca" data-acao="inicio" aria-label="Rotina Infantil, ir para o início"><img src="../img/icone-96.webp" alt="" width="38" height="38"><span><b>Rotina Infantil</b><small>Painel do profissional</small></span></button>' +
+      '<nav class="nav-topo so-largo" aria-label="Seções"><button type="button" data-acao="inicio"' + (naInicio ? ' aria-current="page"' : '') + '>' + ic('casa', 'ic-p') + 'Início</button>' +
+      '<button type="button" data-acao="banco"' + (!naInicio ? ' aria-current="page"' : '') + '>' + ic('caixa', 'ic-p') + 'Banco de tarefas</button></nav>' +
+      '<div class="quem">' +
+      '<span class="quem-nome so-largo">' + esc(S.perfil.nome) + '</span>' +
+      '<button type="button" class="btn btn-sec btn-peq btn-sair" data-acao="sair" aria-label="Sair">' + ic('sair', 'ic-p') + '<span class="txt">Sair</span></button></div>' +
+      '</div>' + (api && api.demo ? '<div class="faixa-demo"><p>Demonstração: os dados são de exemplo e nada fica salvo.</p></div>' : '') + '</header>';
+  }
+
+  function abasBaixo(v) {
+    var naInicio = v !== 'banco';
+    return '<nav class="abas-baixo so-estreito" aria-label="Seções">' +
+      '<button type="button" data-acao="inicio"' + (naInicio ? ' aria-current="page"' : '') + '>' + ic('casa') + 'Início</button>' +
+      '<button type="button" data-acao="banco"' + (!naInicio ? ' aria-current="page"' : '') + '>' + ic('caixa') + 'Banco de tarefas</button></nav>';
+  }
+
+  function formCrianca(p, contexto) {
+    var nome = p ? p.nome : '', idade = p && p.idade != null ? p.idade : '';
+    return '<form class="form-inline" data-form="' + contexto + '" novalidate>' +
+      '<h3>' + (p ? 'Editar a ficha' : 'Nova criança') + '</h3>' +
+      '<div class="lado"><div class="campo"><label class="rot" for="fc-nome">Nome da criança</label><input class="inp" id="fc-nome" maxlength="60" autocomplete="off" value="' + esc(nome) + '"></div>' +
+      '<div class="campo"><label class="rot" for="fc-idade">Idade <span class="opc">(opcional)</span></label><input class="inp" id="fc-idade" type="number" inputmode="numeric" min="0" max="18" step="1" value="' + esc(idade) + '"></div></div>' +
+      '<p class="erro" id="fc-erro" role="alert" hidden></p>' +
+      '<div class="acoes"><button type="submit" class="btn btn-pri">' + (p ? 'Salvar ficha' : 'Criar ficha') + '</button><button type="button" class="btn btn-sec" data-acao="cancelar-crianca">Cancelar</button></div></form>';
+  }
+
+  /* ---------- Telas ---------- */
   function vInicio() {
     var d = S.d, pend = d.vinculos.filter(function (v) { return v.status === 'pendente'; });
-    var h = '<h2 tabindex="-1" id="foco">Início</h2>';
-    h += '<div class="codigo-box"><div><span class="rot">Seu código para as famílias</span><span class="cod" id="codigo">' + esc(S.perfil.codigo) + '</span></div>' +
-      '<p>Passe este código para as famílias. Elas digitam no app e você recebe um pedido aqui.</p>' +
-      '<button type="button" class="btn cheio" data-acao="copiar">Copiar código</button></div>';
-    h += '<section class="cartao" aria-labelledby="t-ped"><div class="titulo"><h3 id="t-ped">Pedidos de vínculo</h3><span class="meta">' + pend.length + ' pendente' + (pend.length === 1 ? '' : 's') + '</span></div>';
-    if (!pend.length) h += '<div class="vazio"><span class="grande-emoji" aria-hidden="true">📭</span><span>Nenhum pedido por enquanto. Quando uma família digitar o seu código, o pedido aparece aqui.</span></div>';
-    pend.forEach(function (v) {
-      var igual = d.criancas.filter(function (p) { return p.nome.trim().toLowerCase() === v.crianca_nome.trim().toLowerCase(); })[0];
-      var opts = '<option value="__novo"' + (igual ? '' : ' selected') + '>Criar ficha nova (' + esc(v.crianca_nome) + ')</option>' +
-        d.criancas.map(function (p) { return '<option value="' + esc(p.id) + '"' + (igual && igual.id === p.id ? ' selected' : '') + '>' + esc(p.nome) + '</option>'; }).join('');
-      h += '<div class="pedido-card" data-pedido="' + esc(v.id) + '"><div><span class="sel-faixa">Novo pedido</span><br><b>' + esc(v.crianca_nome) + '</b> · ' + esc(v.crianca_idade || 'idade não informada') + '<br><span class="meta">Pedido de ' + data(v.criado_em) + '</span></div>' +
-        '<div class="campo"><label class="rot" for="sel-' + esc(v.id) + '">De qual criança se trata?</label><select class="inp" id="sel-' + esc(v.id) + '">' + opts + '</select></div>' +
-        '<div class="acoes"><button type="button" class="btn cheio" data-acao="aceitar" data-id="' + esc(v.id) + '">Aceitar</button><button type="button" class="btn perigo" data-acao="recusar" data-id="' + esc(v.id) + '">Recusar</button></div></div>';
-    });
-    h += '</section>';
-    h += '<section class="cartao" aria-labelledby="t-cri"><div class="titulo"><h3 id="t-cri">Crianças</h3><button type="button" class="btn" data-acao="nova-crianca">Nova criança</button></div>';
-    if (S.novaCrianca) {
-      h += '<div class="cartao form" role="group" aria-label="Nova criança"><div class="grade2">' +
-        '<div class="campo"><label class="rot" for="np-nome">Nome da criança</label><input class="inp" id="np-nome" maxlength="60" autocomplete="off"></div>' +
-        '<div class="campo"><label class="rot" for="np-idade">Idade (opcional, 0 a 18)</label><input class="inp" id="np-idade" type="number" inputmode="numeric" min="0" max="18" step="1"></div></div>' +
-        '<p class="erro" id="np-erro" role="alert" hidden></p>' +
-        '<div class="acoes"><button type="button" class="btn cheio" data-acao="salvar-crianca">Criar criança</button><button type="button" class="btn" data-acao="cancelar-crianca">Cancelar</button></div></div>';
+    var comFamilia = d.criancas.filter(function (p) { return ligadas(p.id).length; }).length;
+    var resumo = !d.criancas.length && !pend.length ? 'Passe o seu código para a família de uma criança que você acompanha. O pedido aparece aqui.' :
+      plural(d.criancas.length, 'criança', 'crianças') + ' · ' + plural(comFamilia, 'com família ligada', 'com família ligada') + (pend.length ? ' · ' + plural(pend.length, 'pedido esperando você', 'pedidos esperando você') : '');
+    var h = '<div class="cabeca"><h1 tabindex="-1" id="foco">Olá, ' + esc(primeiroNome(S.perfil.nome)) + '!</h1><p class="sub">' + resumo + '</p></div>';
+
+    var col = '';
+    if (pend.length) {
+      col += '<section class="bloco" aria-labelledby="t-ped"><div class="bloco-cab"><h2 id="t-ped">Pedidos de vínculo</h2><span class="contagem" aria-label="' + plural(pend.length, 'pedido', 'pedidos') + '">' + pend.length + '</span></div><ul class="pilha">';
+      pend.forEach(function (v) {
+        var mesmo = d.criancas.filter(function (p) { return igual(p.nome, v.crianca_nome); })[0];
+        var opts = '<option value="__novo"' + (mesmo ? '' : ' selected') + '>Criar ficha nova: ' + esc(v.crianca_nome) + '</option>' +
+          d.criancas.map(function (p) { return '<option value="' + esc(p.id) + '"' + (mesmo && mesmo.id === p.id ? ' selected' : '') + '>Ficha de ' + esc(p.nome) + '</option>'; }).join('');
+        col += '<li class="pedido" data-pedido="' + esc(v.id) + '"><div class="pedido-topo">' + ic('carta') + '<div><p class="pedido-nome"><b>' + esc(v.crianca_nome) + '</b> · ' + esc(v.crianca_idade || 'idade não informada') + '</p>' +
+          '<p class="meta">Pedido enviado pela família em ' + data(v.criado_em) + '</p></div></div>' +
+          '<div class="campo"><label class="rot" for="sel-' + esc(v.id) + '">Ligar a qual ficha?</label><select class="inp" id="sel-' + esc(v.id) + '">' + opts + '</select></div>' +
+          '<div class="acoes"><button type="button" class="btn btn-pri" data-acao="aceitar" data-id="' + esc(v.id) + '">' + ic('certo', 'ic-p') + 'Aceitar pedido</button>' +
+          '<button type="button" class="btn btn-sec perigo" data-acao="recusar" data-id="' + esc(v.id) + '">Recusar</button></div></li>';
+      });
+      col += '</ul></section>';
     }
-    if (!d.criancas.length) h += '<div class="vazio"><span class="grande-emoji" aria-hidden="true">🧒</span><span>Você ainda não tem crianças cadastradas. Crie uma ficha ou aceite um pedido de vínculo.</span></div>';
-    else {
-      h += '<ul class="lista">' + d.criancas.map(function (p) {
-        var nt = d.tarefas.filter(function (t) { return t.crianca_id === p.id; }).length;
-        var lig = d.vinculos.some(function (v) { return v.status === 'aceito' && v.crianca_id === p.id; });
-        return '<li><button type="button" class="cri" data-acao="abrir" data-id="' + esc(p.id) + '"><span class="av" aria-hidden="true">' + esc(p.nome.trim().charAt(0).toUpperCase()) + '</span>' +
-          '<span class="cri-n">' + esc(p.nome) + '<small>' + (p.idade == null ? 'Idade não informada' : p.idade + (p.idade === 1 ? ' ano' : ' anos')) + ' · ' + nt + (nt === 1 ? ' tarefa' : ' tarefas') + '</small></span>' +
-          '<span class="chip-col"><span class="chip ' + (lig ? 'ok' : 'esp') + '">' + (lig ? 'Família ligada' : 'Sem família ligada') + '</span></span></button></li>';
+
+    col += '<section class="bloco" aria-labelledby="t-cri"><div class="bloco-cab"><h2 id="t-cri">Crianças</h2>' +
+      (S.novaCrianca ? '' : '<button type="button" class="btn btn-sec btn-peq" data-acao="nova-crianca">' + ic('mais', 'ic-p') + 'Nova criança</button>') + '</div>';
+    if (S.novaCrianca) col += formCrianca(null, 'nova-crianca');
+    if (!d.criancas.length) {
+      col += '<div class="vazio"><p><b>Nenhuma criança ainda.</b> Quando uma família mandar o pedido com o seu código, você aceita e a ficha nasce junto. Se preferir, crie a ficha antes.</p></div>';
+    } else {
+      col += '<ul class="pilha">' + d.criancas.map(function (p) {
+        var nt = tarefasDe(p.id).length, lig = ligadas(p.id).length > 0;
+        return '<li><button type="button" class="linha" data-acao="abrir" data-id="' + esc(p.id) + '"><span class="av av-' + corDe(p.nome) + '" aria-hidden="true">' + esc(inicial(p.nome)) + '</span>' +
+          '<span class="linha-txt"><span class="linha-nome">' + esc(p.nome) + '<span class="selo ' + (lig ? 'ok' : 'esp') + '">' + (lig ? 'Família ligada' : 'Sem família') + '</span></span>' +
+          '<span class="meta">' + idadeTxt(p) + ' · ' + (nt ? plural(nt, 'tarefa por dia', 'tarefas por dia') : 'sem tarefas ainda') + '</span></span>' + ic('dir', 'seta') + '</button></li>';
       }).join('') + '</ul>';
     }
-    return h + '</section>';
+    col += '</section>';
+
+    var lado = '<section class="codigo" aria-labelledby="t-cod"><h2 id="t-cod">Seu código para as famílias</h2>' +
+      '<p class="cod" id="codigo">' + esc(S.perfil.codigo) + '</p>' +
+      '<button type="button" class="btn btn-pri btn-largo" data-acao="copiar">' + ic('copiar', 'ic-p') + 'Copiar código</button>' +
+      '<ol class="passos"><li><span>No app Rotina Infantil, a família abre <b>Pais</b> e depois <b>Profissional</b>.</span></li>' +
+      '<li><span>Digita o seu código e envia o pedido.</span></li><li><span>Você aceita aqui e monta as tarefas da criança.</span></li></ol></section>';
+
+    var vazioTotal = !d.criancas.length && !pend.length;
+    return h + '<div class="grade">' + (vazioTotal ? '<div class="col">' + lado + '</div><div class="col">' + col + '</div>' : '<div class="col">' + col + '</div><aside class="col">' + lado + '</aside>') + '</div>';
   }
 
   function vCrianca() {
-    var d = S.d, p = d.criancas.filter(function (x) { return x.id === S.vista.id; })[0];
-    if (!p) return '<button type="button" class="lnk voltar" data-acao="inicio">← Voltar ao início</button>' + nuvem('Esta criança não existe mais.');
-    var ts = d.tarefas.filter(function (t) { return t.crianca_id === p.id; });
-    var vins = d.vinculos.filter(function (v) { return v.status === 'aceito' && v.crianca_id === p.id; });
-    var h = '<button type="button" class="lnk voltar" data-acao="inicio">← Voltar ao início</button>';
-    h += '<div class="titulo"><div><h2 tabindex="-1" id="foco">' + esc(p.nome) + '</h2><span class="meta">' + (p.idade == null ? 'Idade não informada' : p.idade + (p.idade === 1 ? ' ano' : ' anos')) + ' · ' + ts.length + (ts.length === 1 ? ' tarefa' : ' tarefas') + '</span></div>' +
-      '<button type="button" class="btn cheio" data-acao="nova-tarefa">Nova tarefa</button></div>';
-    if (S.form && S.form.tipo === 'nova') h += formTarefa(null, true, 'Nova tarefa para ' + p.nome);
-    h += '<section class="cartao" aria-labelledby="t-tar"><h3 id="t-tar">Tarefas de ' + esc(p.nome) + '</h3>';
-    if (!ts.length) h += '<div class="vazio"><span class="grande-emoji" aria-hidden="true">🥣</span><span>Nenhuma tarefa ainda. Crie uma nova ou adicione uma do seu banco.</span></div>';
-    JANELAS.forEach(function (j) {
-      var g = ts.filter(function (t) { return t.janela === j[0]; });
-      if (!g.length) return;
-      h += '<div class="grupo"><h4>' + j[1] + '</h4><ul class="lista">' + g.map(function (t) {
-        if (S.form && S.form.tipo === 'editar' && S.form.id === t.id) return '<li>' + formTarefa(t, false, 'Editar tarefa') + '</li>';
-        return linhaTarefa(t, { html: '<button type="button" class="ic-btn" data-acao="editar" data-id="' + esc(t.id) + '" aria-label="Editar ' + esc(t.nome) + '">Editar</button>' +
-          '<button type="button" class="ic-btn risco" data-acao="remover" data-id="' + esc(t.id) + '" aria-label="Remover ' + esc(t.nome) + '">Remover</button>' });
-      }).join('') + '</ul></div>';
-    });
-    h += '</section>';
-    h += '<section class="cartao" aria-labelledby="t-ban"><h3 id="t-ban">Do seu banco</h3>';
-    if (!d.banco.length) h += '<div class="vazio"><span>Seu banco está vazio. Marque “Guardar também no banco” ao criar uma tarefa, ou crie itens na aba Banco de tarefas.</span></div>';
-    else h += '<ul class="lista">' + d.banco.map(function (b) {
-      return linhaTarefa(b, { mostraJanela: true, html: '<button type="button" class="btn" data-acao="add-banco" data-id="' + esc(b.id) + '" aria-label="Adicionar ' + esc(b.nome) + ' a ' + esc(p.nome) + '">Adicionar</button>' });
+    var d = S.d, p = crianca(S.vista.id);
+    var voltar = '<button type="button" class="btn btn-texto voltar" data-acao="inicio">' + ic('esq', 'ic-p') + 'Crianças</button>';
+    if (!p) return voltar + '<div class="vazio"><p><b>Esta criança não está mais aqui.</b> A ficha pode ter sido apagada.</p></div>';
+    var ts = tarefasDe(p.id), vins = ligadas(p.id), nome = esc(p.nome);
+    var h = voltar;
+    if (S.editaFicha) h += formCrianca(p, 'ficha');
+    else {
+      h += '<div class="ficha"><span class="av av-g av-' + corDe(p.nome) + '" aria-hidden="true">' + esc(inicial(p.nome)) + '</span>' +
+        '<div class="ficha-txt"><h1 tabindex="-1" id="foco">' + nome + '</h1><p class="meta"><span>' + idadeTxt(p) + ' · ' + (ts.length ? plural(ts.length, 'tarefa por dia', 'tarefas por dia') : 'sem tarefas ainda') + '</span>' +
+        '<span class="selo ' + (vins.length ? 'ok' : 'esp') + '">' + (vins.length ? 'Família ligada' : 'Sem família') + '</span></p></div>' +
+        '<button type="button" class="btn btn-sec btn-peq" data-acao="editar-ficha">' + ic('lapis', 'ic-p') + 'Editar ficha</button></div>';
+    }
+
+    var dia = '<section class="bloco" aria-labelledby="t-dia"><div class="bloco-cab"><h2 id="t-dia">O dia de ' + nome + '</h2></div>' +
+      '<p class="dica">Cada tarefa entra <b>em todos os dias da semana</b>, logo depois da refeição que a família já tem na rotina. Se a rotina não tiver essa refeição, a tarefa entra perto do horário indicado.</p>' +
+      diaHtml(ts, p.id, true) + '</section>';
+
+    var fam = '<section class="cartao" aria-labelledby="t-fam"><h2 id="t-fam">Família</h2>';
+    if (vins.length) {
+      vins.forEach(function (v) {
+        fam += '<div class="fam">' + ic('elo') + '<div><b>Família ligada</b><p class="meta">Pedido de “' + esc(v.crianca_nome) + '” · desde ' + data(v.decidido_em || v.criado_em) + '</p></div></div>';
+      });
+      fam += '<p class="dica">A família vê as suas tarefas na tela <b>Profissional</b> do app e toca em <b>Colocar na rotina</b>. Depois de cada mudança sua, ela toca em <b>Atualizar a rotina</b>.</p>' +
+        vins.map(function (v) { return '<button type="button" class="btn btn-sec perigo btn-peq" data-acao="desfazer" data-id="' + esc(v.id) + '">Desfazer vínculo</button>'; }).join('');
+    } else {
+      fam += '<div class="fam sem">' + ic('elo') + '<div><b>Nenhuma família ligada</b><p class="meta">As tarefas ficam guardadas aqui até a família se ligar.</p></div></div>' +
+        '<p class="dica">Passe o código <b>' + esc(S.perfil.codigo) + '</b> para a família de ' + nome + '. Quando o pedido chegar, escolha a ficha de ' + nome + ' ao aceitar.</p>' +
+        '<button type="button" class="btn btn-sec btn-peq" data-acao="copiar">' + ic('copiar', 'ic-p') + 'Copiar código</button>';
+    }
+    fam += '</section>';
+
+    var ban = '<section class="cartao" aria-labelledby="t-ban"><div class="bloco-cab"><h2 id="t-ban">Do seu banco</h2><button type="button" class="btn btn-texto" data-acao="banco">Ver o banco</button></div>';
+    if (!d.banco.length) ban += '<p class="dica">Guarde aqui as tarefas que você usa com várias crianças. Ao criar uma tarefa, marque <b>Guardar também no meu banco</b>.</p>';
+    else ban += '<ul class="mini">' + d.banco.map(function (b) {
+      var tp = TIPO[b.tipo] || TIPO.outro, j = JAN[b.janela];
+      var ja = ts.some(function (t) { return t.janela === b.janela && igual(t.nome, b.nome); });
+      return '<li class="mini-item"><span class="emo" aria-hidden="true">' + tp.emoji + '</span><span class="mini-txt"><b>' + esc(b.nome) + '</b><span class="meta">' + esc(j ? j.nome : b.janela) + ' · ' + b.minutos + ' min</span></span>' +
+        (ja ? '<span class="ja">' + ic('certo', 'ic-p') + 'No dia</span>' :
+          '<button type="button" class="btn btn-sec btn-icone" data-acao="add-banco" data-id="' + esc(b.id) + '" aria-label="Adicionar ' + esc(b.nome) + ' ' + esc(j ? no(j) : '') + ' de ' + nome + '">' + ic('mais') + '</button>') + '</li>';
     }).join('') + '</ul>';
-    h += '</section>';
-    h += '<section class="cartao" aria-labelledby="t-fam"><h3 id="t-fam">Famílias ligadas</h3>';
-    if (!vins.length) h += '<div class="vazio"><span>Nenhuma família ligada a esta criança. Aceite um pedido de vínculo no início e escolha esta ficha.</span></div>';
-    else h += '<ul class="lista">' + vins.map(function (v) {
-      return '<li class="linha-t" style="grid-template-columns:minmax(0,1fr) auto"><div><span class="nome">' + esc(v.crianca_nome) + '</span><span class="det">Ligada em ' + data(v.decidido_em || v.criado_em) + '</span></div>' +
-        '<button type="button" class="btn perigo" data-acao="desfazer" data-id="' + esc(v.id) + '">Desfazer vínculo</button></li>';
-    }).join('') + '</ul>';
-    h += '</section>';
-    h += '<section class="cartao" aria-labelledby="t-ap"><h3 id="t-ap">Apagar criança</h3>';
-    if (!S.confirmaApagar) h += '<p class="meta">Apaga a ficha e todas as tarefas dela. A família deixa de ver essas tarefas.</p><div class="acoes"><button type="button" class="btn perigo" data-acao="apagar-crianca">Apagar criança</button></div>';
-    else h += '<div class="confirma" role="alertdialog" aria-label="Confirmar exclusão"><b>Apagar ' + esc(p.nome) + ' e as ' + ts.length + (ts.length === 1 ? ' tarefa' : ' tarefas') + ' dela?</b><span class="meta">Isso não pode ser desfeito.</span>' +
-      '<div class="acoes"><button type="button" class="btn perigo cheio" data-acao="confirmar-apagar">Sim, apagar</button><button type="button" class="btn" data-acao="cancelar-apagar">Cancelar</button></div></div>';
-    return h + '</section>';
+    ban += '</section>';
+
+    var risco = '<div class="risco"><button type="button" class="btn btn-texto perigo" data-acao="apagar-crianca">' + ic('lixo', 'ic-p') + 'Apagar a ficha de ' + nome + '</button></div>';
+    return h + '<div class="grade"><div class="col">' + dia + '</div><aside class="col">' + fam + ban + risco + '</aside></div>';
   }
 
   function vBanco() {
     var d = S.d;
-    var h = '<div class="titulo"><div><h2 tabindex="-1" id="foco">Banco de tarefas</h2><span class="meta">Tarefas que você reaproveita entre crianças.</span></div>' +
-      '<button type="button" class="btn cheio" data-acao="novo-banco">Novo item</button></div>';
-    if (S.form && S.form.tipo === 'banco') h += formTarefa(null, false, 'Novo item do banco');
-    if (!d.banco.length) h += '<div class="vazio"><span class="grande-emoji" aria-hidden="true">🧺</span><span>Seu banco está vazio. Crie itens aqui e adicione a qualquer criança com um toque.</span></div>';
-    else h += '<ul class="lista">' + d.banco.map(function (b) {
-      return linhaTarefa(b, { mostraJanela: true, html: '<button type="button" class="ic-btn risco" data-acao="remover-banco" data-id="' + esc(b.id) + '" aria-label="Remover ' + esc(b.nome) + ' do banco">Remover</button>' });
-    }).join('') + '</ul>';
+    var h = '<div class="cabeca-acao"><div><h1 tabindex="-1" id="foco">Banco de tarefas</h1><p class="dica">Tarefas que você reaproveita entre crianças. Adicionar uma delas a uma criança faz uma cópia: mudar o banco depois não muda o que já está nas crianças.</p></div>' +
+      '<button type="button" class="btn btn-pri" data-acao="novo-banco">' + ic('mais', 'ic-p') + 'Novo item</button></div>';
+    if (!d.banco.length) return h + '<div class="vazio"><p><b>Seu banco está vazio.</b> Guarde aqui tarefas como “Lavar as mãos antes de comer” ou “Arrumar a mochila”. Depois, na ficha de cada criança, é só tocar em adicionar.</p></div>';
+    JANELAS.forEach(function (j) {
+      var g = d.banco.filter(function (b) { return b.janela === j.id; });
+      if (!g.length) return;
+      h += '<section class="bloco" aria-labelledby="bj-' + j.id + '"><h2 class="h-janela" id="bj-' + j.id + '"><span class="hora" aria-hidden="true">' + j.hora + '</span>' + j.nome + '</h2>' +
+        '<ul class="tarefas">' + g.map(function (b) { return linhaTarefa(b, { acao: 'editar-banco' }); }).join('') + '</ul></section>';
+    });
     return h;
+  }
+
+  function telaEntrada() {
+    var exemplo = [
+      { id: 'e1', nome: 'Lavar as mãos antes de comer', tipo: 'higiene', minutos: 5, janela: 'cafe', orientacao: '' },
+      { id: 'e2', nome: 'Conhecer um alimento novo', tipo: 'refeicao', minutos: 10, janela: 'almoco', orientacao: 'Só olhar, cheirar ou tocar.' },
+      { id: 'e3', nome: 'Ler uma história juntos', tipo: 'leitura', minutos: 15, janela: 'ceia', orientacao: '' }
+    ];
+    var dia = '<ol class="dia">' + ['cafe', 'almoco', 'ceia'].map(function (id) {
+      var j = JAN[id], g = exemplo.filter(function (t) { return t.janela === id; });
+      return '<li class="janela"><span class="hora" aria-hidden="true">' + j.hora + '</span><div class="janela-corpo"><h3>' + j.nome + '</h3><ul class="tarefas">' + g.map(function (t) { return linhaTarefa(t, null); }).join('') + '</ul></div></li>';
+    }).join('') + '</ol>';
+    return '<main class="entrada"><div class="entrada-txt">' +
+      '<div class="marca-g"><img src="../img/icone-96.webp" alt="" width="48" height="48"><span><b>Rotina Infantil</b><small>Painel do profissional parceiro · versão de teste</small></span></div>' +
+      '<h1 tabindex="-1" id="foco">As suas orientações dentro da rotina da criança</h1>' +
+      '<p class="lead">Monte tarefas para cada momento do dia. A família recebe no app Rotina Infantil e as tarefas entram na rotina da criança, junto com o resto do dia.</p>' +
+      '<ol class="passos"><li><span>Entre com a sua conta Google.</span></li><li><span>Passe o seu código para a família.</span></li><li><span>Aceite o pedido e monte as tarefas.</span></li></ol>' +
+      '<div class="acoes"><button type="button" class="btn btn-google" data-acao="entrar" id="btn-entrar">' + LOGO_G + 'Entrar com Google</button>' +
+      '<a class="btn btn-texto" href="?demo=1">Ver uma demonstração</a></div>' +
+      '<p class="dica">Para profissionais de saúde, de educação e de outras áreas que acompanham crianças.</p></div>' +
+      '<section class="exemplo" aria-label="Exemplo de como fica o dia de uma criança no painel"><div class="exemplo-cab"><span class="av av-1" aria-hidden="true">A</span><h2>O dia de Ana</h2><span class="selo esp">Exemplo</span></div>' + dia + '</section></main>';
+  }
+
+  function telaPerfil() {
+    var sugerido = S.usuario && S.usuario.nome && S.usuario.nome.indexOf('@') < 0 ? S.usuario.nome : '';
+    return '<main class="entrada"><div class="entrada-txt">' +
+      '<div class="marca-g"><img src="../img/icone-96.webp" alt="" width="48" height="48"><span><b>Rotina Infantil</b><small>Painel do profissional parceiro · versão de teste</small></span></div>' +
+      '<h1 tabindex="-1" id="foco">Crie o seu perfil</h1><p class="lead">Falta pouco. O seu nome aparece para as famílias que pedirem vínculo com você.</p>' +
+      '<form class="cartao form-perfil" data-form="perfil" novalidate>' +
+      '<div class="campo"><label class="rot" for="pf-nome">Nome completo</label><input class="inp" id="pf-nome" maxlength="80" autocomplete="name" value="' + esc(sugerido) + '"></div>' +
+      '<div class="campo"><label class="rot" for="pf-reg">Registro profissional <span class="opc">(se tiver)</span></label><input class="inp" id="pf-reg" maxlength="30" autocomplete="off" placeholder="Ex.: CRN, CRM, CRO e o número"></div>' +
+      '<p class="erro" id="pf-erro" role="alert" hidden></p>' +
+      '<div class="acoes"><button type="submit" class="btn btn-pri" id="btn-perfil">Criar perfil e ver meu código</button></div></form></div></main>';
   }
 
   function render() {
     var h = '';
-    if (S.tela === 'carregando') h = '<div class="wrap" style="padding-top:32px"><div class="esq"></div><div class="esq"></div><div class="esq"></div></div>';
-    else if (S.tela === 'erro') h = '<div class="wrap entrada"><h1>Algo deu errado</h1><p class="erro" role="alert">' + esc(S.erroTela) + '</p><button type="button" class="btn cheio grande" data-acao="recarregar">Tentar de novo</button></div>';
-    else if (S.tela === 'login') {
-      h = '<div class="wrap entrada"><div class="marca">Rotina Infantil<small>Painel do profissional parceiro · versão de teste</small></div>' +
-        '<h1>Monte a rotina de cada criança</h1>' +
-        '<p>Cadastre as crianças que você acompanha, defina as tarefas de cada momento do dia e compartilhe com a família por um código seu. A família só vê as tarefas do próprio filho.</p>' +
-        '<ol class="passos"><li>Entre com a sua conta Google.</li><li>Crie o perfil e receba o seu código.</li><li>Aceite os pedidos das famílias.</li></ol>' +
-        '<button type="button" class="btn cheio grande" data-acao="entrar" id="btn-entrar">Entrar com Google</button></div>';
+    if (S.tela === 'carregando') {
+      h = '<div class="pagina" aria-busy="true"><span class="sr">Carregando o painel</span><div class="esq" style="height:44px;width:40%"></div><div class="grade"><div class="col"><div class="esq" style="height:76px"></div><div class="esq" style="height:76px"></div><div class="esq" style="height:76px"></div></div><div class="esq" style="height:260px"></div></div></div>';
+    } else if (S.tela === 'erro') {
+      h = '<main class="entrada"><div class="entrada-txt"><h1 tabindex="-1" id="foco">Não deu para abrir o painel</h1><p class="erro" role="alert">' + esc(S.erroTela) + '</p><button type="button" class="btn btn-pri" data-acao="recarregar">Tentar de novo</button></div></main>';
+    } else if (S.tela === 'login') {
+      h = telaEntrada();
     } else if (S.tela === 'perfil') {
-      h = '<div class="wrap entrada"><div class="marca">Rotina Infantil<small>Painel do profissional parceiro · versão de teste</small></div>' +
-        '<h1>Crie o seu perfil</h1><p>Falta pouco. Seu nome e seu registro aparecem para as famílias que se vincularem a você.</p>' +
-        '<div class="cartao" style="width:100%;max-width:480px"><div class="campo"><label class="rot" for="pf-nome">Nome completo</label><input class="inp" id="pf-nome" maxlength="80" autocomplete="name" value="' + esc(S.usuario && !S.usuario.nome.includes('@') ? S.usuario.nome : '') + '"></div>' +
-        '<div class="campo"><label class="rot" for="pf-reg">Registro profissional (ex.: CRN, CRM, CRO)</label><input class="inp" id="pf-reg" maxlength="30" autocomplete="off" placeholder="Número do seu registro"></div>' +
-        '<p class="erro" id="pf-erro" role="alert" hidden></p>' +
-        '<div class="acoes"><button type="button" class="btn cheio" data-acao="criar-perfil" id="btn-perfil">Criar perfil</button></div></div></div>';
+      h = telaPerfil();
     } else {
       var v = S.vista.t, conteudo = v === 'crianca' ? vCrianca() : v === 'banco' ? vBanco() : vInicio();
-      h = '<header class="topo"><div class="marca">Rotina Infantil<small>Painel do profissional parceiro · versão de teste' + (api.demo ? ' · demonstração' : '') + '</small></div>' +
-        '<div class="quem"><span>' + esc(S.perfil.nome) + '</span><button type="button" class="btn" data-acao="sair">Sair</button></div></header>' +
-        '<nav class="abas" aria-label="Seções"><button type="button" data-acao="inicio"' + (v !== 'banco' ? ' aria-current="page"' : '') + '>Início</button>' +
-        '<button type="button" data-acao="banco"' + (v === 'banco' ? ' aria-current="page"' : '') + '>Banco de tarefas</button></nav>' +
-        '<main class="wrap" id="principal">' + conteudo + '</main>';
+      h = cabecalho(v) + '<main class="pagina" id="principal">' + conteudo + '</main>' + abasBaixo(v);
     }
     raiz.innerHTML = h;
   }
-  function foco() { var f = $('foco'); if (f) f.focus({ preventScroll: false }); }
+  function foco(id) { var f = $(id || 'foco'); if (f) f.focus({ preventScroll: true }); }
 
-  /* ---------- Fluxos ---------- */
+  /* ---------- Rotas (#/, #/crianca/<id>, #/banco): o voltar do navegador funciona ---------- */
+  function rotaAtual() {
+    var m = /^#\/(crianca|banco)(?:\/(.+))?$/.exec(location.hash);
+    if (!m) return { t: 'inicio' };
+    if (m[1] === 'banco') return { t: 'banco' };
+    return { t: 'crianca', id: decodeURIComponent(m[2] || '') };
+  }
+  function aplicarRota() {
+    S.vista = rotaAtual(); S.novaCrianca = false; S.editaFicha = false;
+    render(); foco(); window.scrollTo(0, 0);
+  }
+  function ir(v) {
+    var h = v.t === 'banco' ? '#/banco' : v.t === 'crianca' ? '#/crianca/' + encodeURIComponent(v.id) : '#/';
+    if (location.hash === h || (h === '#/' && (location.hash === '' || location.hash === '#'))) aplicarRota();
+    else location.hash = h;
+  }
+  window.addEventListener('hashchange', function () { if (S.tela === 'app') aplicarRota(); });
+
+  /* ---------- Execução de ações ---------- */
   async function recarregar() { S.d = await api.carregar(); }
-  function ir(vista) { S.vista = vista; S.form = null; S.novaCrianca = false; S.confirmaApagar = false; render(); foco(); window.scrollTo(0, 0); }
 
-  async function agir(fn, okMsg, botao) {
-    if (S.ocupado) return;
-    S.ocupado = true; if (botao) botao.disabled = true;
+  async function executar(fn, o) {
+    o = o || {};
+    if (S.ocupado) return false;
+    S.ocupado = true;
+    var b = o.botao;
+    if (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); }
     try {
       var r = await fn();
-      if (r !== false) { await recarregar(); }
-      S.ocupado = false; render();
-      if (okMsg && r !== false) aviso(okMsg);
+      await recarregar();
+      S.ocupado = false;
+      if (o.depois) o.depois(r);
+      render();
+      if (o.focar) foco(o.focar);
+      if (o.ok) aviso(o.ok, o.acao || null);
+      return true;
     } catch (e) {
-      S.ocupado = false; if (botao) botao.disabled = false;
-      var msg = traduz(e), fe = $('f-erro') || $('np-erro') || $('pf-erro');
-      if (fe && fe.offsetParent !== null) { fe.textContent = msg; fe.hidden = false; }
-      aviso(msg, true);
+      S.ocupado = false;
+      if (b && b.isConnected) { b.disabled = false; b.removeAttribute('aria-busy'); }
+      var msg = traduz(e), alvo = o.erroEm && $(o.erroEm);
+      if (alvo && alvo.isConnected) { alvo.textContent = msg; alvo.hidden = false; }
+      else aviso(msg, null, true);
+      return false;
     }
   }
 
-  function lerForm() {
-    var nome = $('f-nome').value.trim(), min = Number($('f-min').value), ori = $('f-ori').value;
-    var e = '';
-    if (nome.length < 2 || nome.length > 60) e = 'O nome da tarefa precisa ter de 2 a 60 caracteres.';
-    else if (!isFinite(min) || Math.floor(min) !== min || min < 5 || min > 120 || $('f-min').value === '') e = 'Os minutos precisam ser um número inteiro de 5 a 120.';
-    else if (ori.length > 300) e = 'A orientação pode ter no máximo 300 caracteres.';
-    if (e) { var fe = $('f-erro'); fe.textContent = e; fe.hidden = false; return null; }
-    return { nome: nome, janela: $('f-janela').value, tipo: $('f-tipo').value, minutos: min, orientacao: ori.trim(), guardar: !!($('f-banco') && $('f-banco').checked) };
+  /* ---------- Editor de tarefa (gaveta) ---------- */
+  var gav = $('gaveta');
+  gav.addEventListener('close', function () { ED = null; gav.innerHTML = ''; });
+
+  function abrirEditor(e) {
+    ED = e;
+    var tarefaMode = e.modo === 'nova' || e.modo === 'editar';
+    var base = e.modo === 'editar' ? tarefa(e.id) : e.modo === 'banco-editar' ? itemBanco(e.id) : null;
+    var v = base ? { nome: base.nome, janela: base.janela, tipo: base.tipo, minutos: base.minutos, orientacao: base.orientacao || '' } :
+      { nome: '', janela: e.janela || 'almoco', tipo: 'refeicao', minutos: 10, orientacao: '' };
+    var p = tarefaMode ? crianca(e.criancaId) : null;
+    var titulo = e.modo === 'nova' ? 'Nova tarefa para ' + p.nome : e.modo === 'editar' ? 'Editar tarefa de ' + p.nome : e.modo === 'banco-novo' ? 'Novo item do banco' : 'Editar item do banco';
+    var h = '<form data-form="editor" novalidate><header class="ed-cab"><h2 id="ed-titulo">' + esc(titulo) + '</h2>' +
+      '<button type="button" class="btn btn-texto btn-icone" data-acao="fechar-ed" aria-label="Fechar sem salvar">' + ic('fechar') + '</button></header><div class="ed-corpo">';
+    if (e.modo === 'nova' && S.d.banco.length) {
+      h += '<div class="campo"><p class="rot" id="ed-b">Começar de uma tarefa do seu banco <span class="opc">(opcional)</span></p><div class="chips-banco" role="group" aria-labelledby="ed-b">' +
+        S.d.banco.map(function (b) { var tp = TIPO[b.tipo] || TIPO.outro; return '<button type="button" class="chip-b" data-acao="usar-banco" data-id="' + esc(b.id) + '"><span aria-hidden="true">' + tp.emoji + '</span>' + esc(b.nome) + '</button>'; }).join('') + '</div></div>';
+    }
+    h += '<div class="campo"><div class="rot-linha"><label class="rot" for="ed-nome">O que a criança vai fazer?</label><span class="contador" id="ed-nome-c" aria-hidden="true"></span></div>' +
+      '<input class="inp inp-g" id="ed-nome" maxlength="60" autocomplete="off" placeholder="Ex.: Arrumar a mochila" aria-describedby="ed-nome-e"><p class="erro-campo" id="ed-nome-e" hidden></p></div>';
+    h += '<fieldset class="campo"><legend class="rot">Em que momento do dia</legend><div class="opcoes opcoes-janela">' + JANELAS.map(function (j) {
+      return '<label class="op"><input type="radio" name="ed-janela" value="' + j.id + '"><span><b>' + j.nome + '</b><small>perto das ' + j.hora + '</small></span></label>';
+    }).join('') + '</div></fieldset>';
+    h += '<fieldset class="campo"><legend class="rot">Tipo de atividade</legend><div class="opcoes opcoes-tipo">' + TIPOS.map(function (t) {
+      return '<label class="op"><input type="radio" name="ed-tipo" value="' + t[0] + '"><span><span class="op-emo" aria-hidden="true">' + t[1] + '</span>' + t[2] + '</span></label>';
+    }).join('') + '</div></fieldset>';
+    h += '<fieldset class="campo"><legend class="rot">Quanto tempo leva</legend><div class="opcoes">' + MINUTOS.map(function (m) {
+      return '<label class="op"><input type="radio" name="ed-min" value="' + m + '"><span>' + m + ' min</span></label>';
+    }).join('') + '<label class="op"><input type="radio" name="ed-min" value="outro"><span>Outro</span></label></div>' +
+      '<div class="min-outro" id="ed-min-outro" hidden><label class="rot" for="ed-min-n">Minutos (de 5 a 120)</label><input class="inp" id="ed-min-n" type="number" inputmode="numeric" min="5" max="120" step="1"></div>' +
+      '<p class="erro-campo" id="ed-min-e" hidden></p></fieldset>';
+    h += '<div class="campo"><div class="rot-linha"><label class="rot" for="ed-ori">Orientação para a família <span class="opc">(opcional)</span></label><span class="contador" id="ed-ori-c" aria-hidden="true"></span></div>' +
+      '<textarea class="inp" id="ed-ori" maxlength="300" rows="3" placeholder="Ex.: Ajude só se a criança pedir. Elogie o esforço." aria-describedby="ed-ori-d"></textarea>' +
+      '<p class="dica" id="ed-ori-d">A família lê esta orientação na tela Profissional do app.</p></div>';
+    if (e.modo === 'nova') h += '<label class="troca"><input type="checkbox" id="ed-guardar"><span>Guardar também no meu banco, para usar com outras crianças</span></label>';
+    if (e.modo === 'banco-editar') h += '<p class="dica">Mudar este item não muda as tarefas que já estão nas crianças.</p>';
+    if (tarefaMode) h += '<div class="previa" aria-hidden="true"><p class="rot">Prévia na rotina de ' + esc(p.nome) + '</p><div class="previa-card"><span class="emo" id="pv-emo"></span><span><b id="pv-nome"></b><span class="meta" id="pv-meta"></span></span></div></div>';
+    h += '</div><footer class="ed-pe">' +
+      (e.modo === 'editar' || e.modo === 'banco-editar' ? '<button type="button" class="btn btn-texto perigo" data-acao="remover-ed">' + ic('lixo', 'ic-p') + (e.modo === 'editar' ? 'Remover tarefa' : 'Remover do banco') + '</button>' : '') +
+      '<div class="acoes"><button type="button" class="btn btn-sec" data-acao="fechar-ed">Cancelar</button><button type="submit" class="btn btn-pri" id="ed-salvar">' + (e.modo === 'nova' ? 'Adicionar tarefa' : e.modo === 'banco-novo' ? 'Guardar no banco' : 'Salvar mudanças') + '</button></div>' +
+      '<p class="erro" id="ed-erro" role="alert" hidden></p></footer></form>';
+    gav.innerHTML = h;
+    preencherEditor(v);
+    gav.showModal();
+    $('ed-nome').focus();
   }
 
-  var acoes = {
-    entrar: function (b) { b.disabled = true; api.entrar().catch(function (e) { b.disabled = false; aviso(traduz(e), true); }); },
-    recarregar: function () { location.reload(); },
-    sair: async function () { try { await api.sair(); } catch (e) { /* segue */ } S.usuario = null; S.perfil = null; S.tela = 'login'; if (api.demo) { S.tela = 'login'; } render(); },
-    'criar-perfil': function (b) {
-      var nome = $('pf-nome').value.trim(), reg = $('pf-reg').value.trim(), fe = $('pf-erro');
-      var e = nome.length < 2 || nome.length > 80 ? 'O nome precisa ter de 2 a 80 caracteres.' : !reg ? 'Informe o seu registro profissional.' : reg.length > 30 ? 'O registro pode ter no máximo 30 caracteres.' : '';
-      if (e) { fe.textContent = e; fe.hidden = false; return; }
+  function marcar(nome, valor) {
+    var r = gav.querySelector('input[name="' + nome + '"][value="' + valor + '"]');
+    if (r) { r.checked = true; return true; }
+    return false;
+  }
+  function preencherEditor(v, semJanela) {
+    $('ed-nome').value = v.nome;
+    if (!semJanela) marcar('ed-janela', v.janela);
+    if (!marcar('ed-tipo', v.tipo)) marcar('ed-tipo', 'outro');
+    if (MINUTOS.indexOf(Number(v.minutos)) >= 0) { marcar('ed-min', String(v.minutos)); $('ed-min-n').value = ''; }
+    else { marcar('ed-min', 'outro'); $('ed-min-n').value = v.minutos; }
+    $('ed-ori').value = v.orientacao || '';
+    atualizarEditor();
+  }
+  function valorRadio(nome) { var r = gav.querySelector('input[name="' + nome + '"]:checked'); return r ? r.value : ''; }
+  function atualizarEditor() {
+    if (!ED) return;
+    var nome = $('ed-nome').value, ori = $('ed-ori').value, mr = valorRadio('ed-min');
+    $('ed-nome-c').textContent = nome.trim().length + '/60';
+    $('ed-ori-c').textContent = ori.length + '/300';
+    $('ed-min-outro').hidden = mr !== 'outro';
+    var pv = $('pv-nome');
+    if (pv) {
+      var tp = TIPO[valorRadio('ed-tipo')] || TIPO.outro, j = JAN[valorRadio('ed-janela')];
+      var min = mr === 'outro' ? Number($('ed-min-n').value) : Number(mr);
+      pv.textContent = nome.trim() || 'Nome da tarefa';
+      $('pv-emo').textContent = tp.emoji;
+      $('pv-meta').textContent = (j ? depoisDe(j) : '') + (min ? ' · ' + min + ' min' : '');
+    }
+  }
+  gav.addEventListener('input', atualizarEditor);
+  gav.addEventListener('change', function (ev) {
+    atualizarEditor();
+    if (ev.target.name === 'ed-min' && ev.target.value === 'outro') { var n = $('ed-min-n'); if (n) n.focus(); }
+  });
+
+  function lerEditor() {
+    var nomeEl = $('ed-nome'), nome = nomeEl.value.trim(), ori = $('ed-ori').value.trim(), mr = valorRadio('ed-min');
+    var min = mr === 'outro' ? Number($('ed-min-n').value) : Number(mr);
+    var en = $('ed-nome-e'), em = $('ed-min-e'), erro = false;
+    en.hidden = true; em.hidden = true; nomeEl.removeAttribute('aria-invalid');
+    var v = { nome: nome, janela: valorRadio('ed-janela'), tipo: valorRadio('ed-tipo') || 'outro', minutos: min, orientacao: ori };
+    var msgNome = '';
+    if (nome.length < 2) msgNome = 'Escreva o nome da tarefa (pelo menos 2 letras).';
+    else if (ED.modo === 'nova' || ED.modo === 'editar') {
+      var repetida = tarefasDe(ED.criancaId).some(function (t) { return t.id !== ED.id && t.janela === v.janela && igual(t.nome, nome); });
+      if (repetida) msgNome = crianca(ED.criancaId).nome + ' já tem esta tarefa ' + no(JAN[v.janela]) + '.';
+    } else {
+      var noBanco = S.d.banco.some(function (b) { return b.id !== ED.id && b.janela === v.janela && igual(b.nome, nome); });
+      if (noBanco) msgNome = 'Esta tarefa já está no seu banco ' + no(JAN[v.janela]) + '.';
+    }
+    if (msgNome) { en.textContent = msgNome; en.hidden = false; nomeEl.setAttribute('aria-invalid', 'true'); nomeEl.focus(); erro = true; }
+    if (!isFinite(min) || Math.floor(min) !== min || min < 5 || min > 120) {
+      em.textContent = 'Escolha um tempo ou digite um número inteiro de 5 a 120 minutos.'; em.hidden = false;
+      if (!erro) { var n = $('ed-min-n'); if (mr === 'outro' && n) n.focus(); }
+      erro = true;
+    }
+    if (!v.janela) erro = true;
+    return erro ? null : v;
+  }
+
+  function salvarEditor() {
+    var v = lerEditor(); if (!v) return;
+    var e = ED, botao = $('ed-salvar'), j = JAN[v.janela];
+    var fecha = function () { if (gav.open) gav.close(); };
+    if (e.modo === 'nova') {
+      var guardar = $('ed-guardar') && $('ed-guardar').checked;
+      var jaNoBanco = S.d.banco.some(function (b) { return b.janela === v.janela && igual(b.nome, v.nome); });
+      executar(async function () {
+        await api.criarTarefa(e.criancaId, v);
+        if (guardar && !jaNoBanco) {
+          try { await api.criarBanco(v); } catch (er) { aviso('A tarefa foi salva, mas não deu para guardá-la no banco. ' + traduz(er), null, true); }
+        }
+      }, { botao: botao, erroEm: 'ed-erro', depois: fecha, focar: 'jh-' + v.janela, ok: 'Tarefa adicionada ' + no(j) + (guardar ? ' e guardada no banco.' : '.') });
+    } else if (e.modo === 'editar') {
+      executar(function () { return api.editarTarefa(e.id, v); }, { botao: botao, erroEm: 'ed-erro', depois: fecha, focar: 'jh-' + v.janela, ok: 'Tarefa atualizada.' });
+    } else if (e.modo === 'banco-novo') {
+      executar(function () { return api.criarBanco(v); }, { botao: botao, erroEm: 'ed-erro', depois: fecha, focar: 'bj-' + v.janela, ok: 'Item guardado no banco.' });
+    } else {
+      executar(function () { return api.editarBanco(e.id, v); }, { botao: botao, erroEm: 'ed-erro', depois: fecha, focar: 'bj-' + v.janela, ok: 'Item do banco atualizado.' });
+    }
+  }
+
+  /* ---------- Formulários ---------- */
+  var formularios = {
+    editor: salvarEditor,
+    perfil: function (f) {
+      var nome = $('pf-nome').value.trim(), reg = $('pf-reg').value.trim(), fe = $('pf-erro'), b = $('btn-perfil');
+      var e = nome.length < 2 || nome.length > 80 ? 'Escreva o seu nome completo (de 2 a 80 letras).' : reg.length > 30 ? 'O registro pode ter no máximo 30 caracteres.' : '';
+      if (e) { fe.textContent = e; fe.hidden = false; $(nome.length < 2 || nome.length > 80 ? 'pf-nome' : 'pf-reg').focus(); return; }
       fe.hidden = true;
       if (S.ocupado) return; S.ocupado = true; b.disabled = true;
-      api.criarPerfil(nome, reg).then(async function (p) { S.perfil = p; await recarregar(); S.ocupado = false; S.tela = 'app'; S.vista = { t: 'inicio' }; render(); foco(); aviso('Perfil criado. Este é o seu código.'); })
-        .catch(function (er) { S.ocupado = false; b.disabled = false; fe.textContent = traduz(er); fe.hidden = false; });
+      api.criarPerfil(nome, reg).then(async function (p) {
+        S.perfil = p; await recarregar(); S.ocupado = false; S.tela = 'app'; S.vista = { t: 'inicio' }; render(); foco(); aviso('Perfil criado. Este é o seu código para as famílias.');
+      }).catch(function (er) { S.ocupado = false; b.disabled = false; fe.textContent = traduz(er); fe.hidden = false; });
+    },
+    'nova-crianca': function (f) { salvarCrianca(f, null); },
+    ficha: function (f) { salvarCrianca(f, crianca(S.vista.id)); }
+  };
+  function salvarCrianca(f, p) {
+    var nome = $('fc-nome').value.trim(), ib = $('fc-idade').value.trim(), fe = $('fc-erro');
+    var idade = ib === '' ? null : Number(ib);
+    var e = nome.length < 1 ? 'Escreva o nome da criança.' : nome.length > 60 ? 'O nome pode ter no máximo 60 letras.' :
+      (idade !== null && (!isFinite(idade) || Math.floor(idade) !== idade || idade < 0 || idade > 18)) ? 'A idade precisa ser um número inteiro de 0 a 18.' : '';
+    if (e) { fe.textContent = e; fe.hidden = false; $(nome.length < 1 || nome.length > 60 ? 'fc-nome' : 'fc-idade').focus(); return; }
+    var botao = f.querySelector('[type=submit]');
+    if (p) executar(function () { return api.editarCrianca(p.id, nome, idade); }, { botao: botao, erroEm: 'fc-erro', depois: function () { S.editaFicha = false; }, focar: 'foco', ok: 'Ficha atualizada.' });
+    else executar(function () { return api.criarCrianca(nome, idade); }, { botao: botao, erroEm: 'fc-erro', depois: function () { S.novaCrianca = false; }, focar: 't-cri', ok: 'Ficha de ' + nome + ' criada.' });
+  }
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target, fn = f && f.dataset && formularios[f.dataset.form];
+    if (!fn) return;
+    ev.preventDefault();
+    fn(f);
+  });
+
+  /* ---------- Ações ---------- */
+  var acoes = {
+    entrar: function (b) { b.disabled = true; api.entrar().catch(function (e) { b.disabled = false; aviso(traduz(e), null, true); }); },
+    recarregar: function () { location.reload(); },
+    sair: async function () {
+      if (api.demo) { location.href = location.pathname; return; }
+      try { await api.sair(); } catch (e) { /* segue */ }
+      S.usuario = null; S.perfil = null; S.tela = 'login';
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      render();
     },
     inicio: function () { ir({ t: 'inicio' }); },
     banco: function () { ir({ t: 'banco' }); },
@@ -494,60 +992,61 @@ textarea.inp { resize: vertical; min-height: 88px; }
       if (!feito) {
         try { var ta = document.createElement('textarea'); ta.value = cod; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); feito = document.execCommand('copy'); document.body.removeChild(ta); } catch (e) { /* ignora */ }
       }
-      aviso(feito ? 'Código ' + cod + ' copiado.' : 'Não consegui copiar. Selecione o código e copie à mão.', !feito);
+      aviso(feito ? 'Código ' + cod + ' copiado.' : 'Não consegui copiar. Selecione o código e copie à mão.', null, !feito);
     },
-    'nova-crianca': function () { S.novaCrianca = true; render(); var i = $('np-nome'); if (i) i.focus(); },
-    'cancelar-crianca': function () { S.novaCrianca = false; render(); },
-    'salvar-crianca': function (b) {
-      var nome = $('np-nome').value.trim(), ib = $('np-idade').value.trim(), fe = $('np-erro');
-      var idade = ib === '' ? null : Number(ib);
-      var e = nome.length < 1 || nome.length > 60 ? 'O nome precisa ter de 1 a 60 caracteres.' : (idade !== null && (!isFinite(idade) || Math.floor(idade) !== idade || idade < 0 || idade > 18)) ? 'A idade precisa ser um número inteiro de 0 a 18.' : '';
-      if (e) { fe.textContent = e; fe.hidden = false; return; }
-      S.novaCrianca = false;
-      agir(function () { return api.criarCrianca(nome, idade); }, 'Criança criada.', b);
-    },
+    'nova-crianca': function () { S.novaCrianca = true; render(); foco('fc-nome'); },
+    'cancelar-crianca': function () { var eraFicha = S.editaFicha; S.novaCrianca = false; S.editaFicha = false; render(); foco(eraFicha ? 'foco' : 't-cri'); },
+    'editar-ficha': function () { S.editaFicha = true; render(); foco('fc-nome'); },
     aceitar: function (b) {
       var vid = b.dataset.id, escolha = $('sel-' + vid).value, ped = S.d.vinculos.filter(function (v) { return v.id === vid; })[0];
-      agir(async function () {
+      executar(async function () {
         var pid = escolha, criado = null;
         if (escolha === '__novo') { criado = await api.criarCrianca(ped.crianca_nome, null); pid = criado.id; }
         try { await api.decidir(vid, true, pid); }
         catch (e) { if (criado) { try { await api.apagarCrianca(criado.id); } catch (e2) { /* melhor esforço */ } } throw e; }
-      }, escolha === '__novo' ? 'Pedido aceito. Ficha nova criada.' : 'Pedido aceito.', b);
+      }, { botao: b, focar: 't-cri', ok: escolha === '__novo' ? 'Pedido aceito. A ficha de ' + ped.crianca_nome + ' foi criada.' : 'Pedido aceito.' });
     },
-    recusar: function (b) { agir(function () { return api.decidir(b.dataset.id, false, null); }, 'Pedido recusado.', b); },
-    'nova-tarefa': function () { S.form = { tipo: 'nova' }; render(); var i = $('f-nome'); if (i) i.focus(); },
-    'novo-banco': function () { S.form = { tipo: 'banco' }; render(); var i = $('f-nome'); if (i) i.focus(); },
-    editar: function (b) { S.form = { tipo: 'editar', id: b.dataset.id }; render(); var i = $('f-nome'); if (i) i.focus(); },
-    'cancelar-form': function () { S.form = null; render(); },
-    'salvar-form': function (b) {
-      var v = lerForm(); if (!v) return; var f = S.form;
-      if (f.tipo === 'nova') {
-        agir(async function () {
-          await api.criarTarefa(S.vista.id, v);
-          S.form = null;
-          if (v.guardar) {
-            try { await api.criarBanco(v); } catch (e) { aviso('A tarefa foi salva, mas não deu para guardá-la no banco. ' + traduz(e), true); }
-          }
-        }, v.guardar ? 'Tarefa criada e guardada no banco.' : 'Tarefa criada.', b);
-      } else if (f.tipo === 'editar') {
-        agir(async function () { await api.editarTarefa(f.id, v); S.form = null; }, 'Tarefa atualizada.', b);
+    recusar: async function (b) {
+      var ped = S.d.vinculos.filter(function (v) { return v.id === b.dataset.id; })[0];
+      var sim = await perguntar({ titulo: 'Recusar o pedido de ' + ped.crianca_nome + '?', texto: 'A família vê no app que o pedido não foi aceito e pode mandar outro depois.', sim: 'Recusar pedido', perigo: true });
+      if (sim) executar(function () { return api.decidir(ped.id, false, null); }, { botao: b, focar: 'foco', ok: 'Pedido recusado.' });
+    },
+    'nova-tarefa': function (b) { abrirEditor({ modo: 'nova', criancaId: S.vista.id, janela: b.dataset.janela }); },
+    editar: function (b) { var t = tarefa(b.dataset.id); if (t) abrirEditor({ modo: 'editar', id: t.id, criancaId: t.crianca_id }); },
+    'novo-banco': function () { abrirEditor({ modo: 'banco-novo', janela: 'almoco' }); },
+    'editar-banco': function (b) { if (itemBanco(b.dataset.id)) abrirEditor({ modo: 'banco-editar', id: b.dataset.id }); },
+    'fechar-ed': function () { if (gav.open) gav.close(); },
+    'usar-banco': function (b) {
+      var it = itemBanco(b.dataset.id); if (!it) return;
+      preencherEditor({ nome: it.nome, janela: it.janela, tipo: it.tipo, minutos: it.minutos, orientacao: it.orientacao }, true);
+      $('ed-nome').focus();
+    },
+    'remover-ed': function () {
+      var e = ED; if (!e) return;
+      if (gav.open) gav.close();
+      if (e.modo === 'editar') {
+        var t = tarefa(e.id);
+        executar(function () { return api.removerTarefa(t.id); }, { focar: 'jh-' + t.janela, ok: 'Tarefa “' + t.nome + '” removida.',
+          acao: { rotulo: 'Desfazer', fn: function () { executar(function () { return api.criarTarefa(t.crianca_id, t); }, { ok: 'Tarefa de volta.' }); } } });
       } else {
-        agir(async function () { await api.criarBanco(v); S.form = null; }, 'Item guardado no banco.', b);
+        var it = itemBanco(e.id);
+        executar(function () { return api.removerBanco(it.id); }, { focar: 'foco', ok: 'Item “' + it.nome + '” removido do banco.',
+          acao: { rotulo: 'Desfazer', fn: function () { executar(function () { return api.criarBanco(it); }, { ok: 'Item de volta ao banco.' }); } } });
       }
     },
-    remover: function (b) { agir(function () { return api.removerTarefa(b.dataset.id); }, 'Tarefa removida.', b); },
-    'remover-banco': function (b) { agir(function () { return api.removerBanco(b.dataset.id); }, 'Item removido do banco.', b); },
     'add-banco': function (b) {
-      var it = S.d.banco.filter(function (x) { return x.id === b.dataset.id; })[0];
-      agir(function () { return api.criarTarefa(S.vista.id, it); }, 'Tarefa adicionada à criança.', b);
+      var it = itemBanco(b.dataset.id); if (!it) return;
+      executar(function () { return api.criarTarefa(S.vista.id, it); }, { botao: b, focar: 'jh-' + it.janela, ok: '“' + it.nome + '” adicionada ' + no(JAN[it.janela]) + '.' });
     },
-    desfazer: function (b) { agir(function () { return api.desfazer(b.dataset.id); }, 'Vínculo desfeito.', b); },
-    'apagar-crianca': function () { S.confirmaApagar = true; render(); },
-    'cancelar-apagar': function () { S.confirmaApagar = false; render(); },
-    'confirmar-apagar': function (b) {
-      var id = S.vista.id;
-      agir(async function () { await api.apagarCrianca(id); S.vista = { t: 'inicio' }; S.confirmaApagar = false; }, 'Criança apagada.', b);
+    desfazer: async function (b) {
+      var p = crianca(S.vista.id);
+      var sim = await perguntar({ titulo: 'Desfazer o vínculo com a família de ' + p.nome + '?', texto: 'A família vê no app que o vínculo acabou e pode tirar as suas tarefas da rotina. A ficha e as tarefas continuam aqui no painel.', sim: 'Desfazer vínculo', perigo: true });
+      if (sim) executar(function () { return api.desfazer(b.dataset.id); }, { botao: b, focar: 't-fam', ok: 'Vínculo desfeito.' });
+    },
+    'apagar-crianca': async function (b) {
+      var p = crianca(S.vista.id), n = tarefasDe(p.id).length;
+      var sim = await perguntar({ titulo: 'Apagar a ficha de ' + p.nome + '?', texto: 'Apaga a ficha e ' + (n ? (n === 1 ? 'a tarefa dela' : 'as ' + n + ' tarefas dela') : 'tudo o que estiver nela') + '. Se houver família ligada, o vínculo acaba. Não dá para desfazer.', sim: 'Apagar ficha', perigo: true });
+      if (sim) executar(function () { return api.apagarCrianca(p.id); }, { botao: b, ok: 'Ficha de ' + p.nome + ' apagada.', depois: function () { history.replaceState(null, '', '#/'); S.vista = { t: 'inicio' }; }, focar: 'foco' });
     }
   };
 
@@ -568,10 +1067,10 @@ textarea.inp { resize: vertical; min-height: 88px; }
       S.perfil = await api.perfil();
       if (!S.perfil) { S.tela = 'perfil'; render(); return; }
       await recarregar();
-      S.tela = 'app'; render();
+      S.tela = 'app'; S.vista = rotaAtual(); render();
     } catch (e) {
       if (!api) api = { demo: false };
-      if (/failed to fetch/i.test(String(e && e.message)) && !window.supabase) { S.tela = 'login'; render(); aviso('Não consegui carregar o componente de login. Confira a internet e recarregue.', true); return; }
+      if (/failed to fetch/i.test(String(e && e.message)) && !window.supabase) { S.tela = 'login'; render(); aviso('Não consegui carregar o componente de login. Confira a internet e recarregue.', null, true); return; }
       S.tela = 'erro'; S.erroTela = traduz(e); render();
     }
   }
