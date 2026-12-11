@@ -56,6 +56,8 @@ h2 { font-family: var(--f-titulo); font-size: 24px; line-height: 1.2; margin: 40
 .controles select, .controles input { font: inherit; padding: 8px 10px; border: 1px solid var(--borda); border-radius: 10px; background: var(--papel); }
 button.imprimir { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 10px 18px; background: var(--verde); color: #fff; cursor: pointer; }
 .dica { font-size: 15px; color: var(--tinta-suave); margin: 0 0 12px; }
+.app-topo { background: var(--manteiga); border: 1px solid var(--borda); border-radius: 14px; padding: 10px 14px; margin: 0 0 16px; font-size: 15px; }
+.app-topo a { font-weight: 700; }
 
 /* O quadro */
 .folha { background: var(--papel); border: 2px solid var(--borda); border-radius: 18px; padding: 18px; overflow-x: auto; }
@@ -118,6 +120,7 @@ footer { border-top: 1px solid var(--borda); padding: 24px 0 40px; font-size: 14
     <input id="nome-crianca" type="text" placeholder="Nome da criança" maxlength="30">
     <button class="imprimir" type="button" id="imprimir">Imprimir</button>
   </div>
+  <p class="app-topo nao-imprime">Prefere que o celular lembre a criança na hora certa? <a href="https://play.google.com/store/apps/details?id=com.strategile.rotina_infantil&amp;hl=pt_BR&amp;referrer=utm_source%3Dsite%26utm_medium%3Dimprimir%26utm_content%3Dtopo" rel="noopener">Baixe o Rotina Infantil grátis no Android</a> ou <a href="https://apps.apple.com/br/app/rotina-infantil/id6807030141" rel="noopener">no iPhone</a>. 7 dias livres, sem cartão.</p>
   <p class="dica nao-imprime">Toque no nome de uma tarefa para trocar o texto. No celular, escolha “Salvar como PDF” na tela de impressão para guardar o arquivo.</p>
 
   <div class="folha" id="folha">
@@ -142,7 +145,7 @@ footer { border-top: 1px solid var(--borda); padding: 24px 0 40px; font-size: 14
     <p>No app Rotina Infantil, a criança vê o dia em blocos de horário, inicia e conclui cada atividade e ganha estrelas que viram prêmios e dinheiro nos potes. Você monta a rotina uma vez, e o app lembra no horário certo.</p>
     <div class="selos">
       <a href="https://apps.apple.com/br/app/rotina-infantil/id6807030141" rel="noopener"><img src="/img/selo-app-store.svg" alt="Baixar na App Store" width="150" height="50" loading="lazy"></a>
-      <a href="https://play.google.com/store/apps/details?id=com.strategile.rotina_infantil&amp;hl=pt_BR&amp;referrer=utm_source%3Dsite%26utm_medium%3Dimprimir%26utm_content%3Dquadro" rel="noopener"><img src="/img/selo-google-play.png" alt="Disponível no Google Play" width="168" height="50" loading="lazy"></a>
+      <a href="https://play.google.com/store/apps/details?id=com.strategile.rotina_infantil&amp;hl=pt_BR&amp;referrer=utm_source%3Dsite%26utm_medium%3Dimprimir%26utm_content%3Dfinal" rel="noopener"><img src="/img/selo-google-play.png" alt="Disponível no Google Play" width="168" height="50" loading="lazy"></a>
     </div>
     <p class="nota"><b>7 dias livres</b>, sem cadastro e sem cartão. Depois, R$ 9,90 por mês ou R$ 99,90 por ano.</p>
   </section>
