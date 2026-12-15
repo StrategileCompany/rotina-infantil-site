@@ -372,6 +372,7 @@ p { margin: 0; }
 .confianca div { padding: 20px 22px; border-radius: var(--r-lg); background: rgba(255, 255, 255, 0.72); display: grid; gap: 6px; }
 .confianca h3 { font-size: 1.15rem; color: var(--menta-texto); }
 .confianca p { font-size: 0.98rem; }
+.privacidade .nota-site { margin-top: 20px; max-width: 46rem; font-size: 0.98rem; }
 .privacidade .link-politica { margin-top: 20px; }
 .privacidade a { color: var(--menta-texto); font-weight: 600; display: inline-block; padding-block: 6px; }
 
@@ -727,10 +728,11 @@ p { margin: 0; }
         <p>Com a conta, a cópia da rotina vai para a nuvem. As fotos das crianças não vão: ficam no aparelho onde foram escolhidas.</p>
       </div>
       <div>
-        <h3>Sem anúncio, sem rastreador</h3>
-        <p>Nenhuma rede de publicidade, nenhuma ferramenta de análise de uso, nenhum identificador de publicidade. Você apaga tudo quando quiser.</p>
+        <h3>App sem anúncio e sem rastreador</h3>
+        <p>O app não tem rede de publicidade, ferramenta de análise de uso nem identificador de publicidade. Você apaga tudo quando quiser.</p>
       </div>
     </div>
+    <p class="nota-site">Neste site, a gente só conta as visitas e os cliques para a loja, no servidor da própria Strategile. Sem cookie, sem guardar seu IP e sem mandar nada para terceiros. Se o seu navegador pede para não rastrear, você não é contado.</p>
     <p class="link-politica"><a href="https://www.strategilecompany.com.br/rotina-infantil/privacidade.html">Ler a política de privacidade completa</a></p>
   </div>
 </section>
@@ -788,7 +790,7 @@ p { margin: 0; }
       </div>
       <div>
         <h3>Sem cadastro da criança</h3>
-        <p>A família instala e usa sem conta. Não há anúncio nem rastreador, o que facilita indicar o app para pais de alunos e pacientes.</p>
+        <p>A família instala e usa sem conta. O app não tem anúncio nem rastreador, o que facilita indicar o app para pais de alunos e pacientes.</p>
       </div>
     </div>
     <div class="contato">
@@ -839,7 +841,7 @@ p { margin: 0; }
       </details>
       <details>
         <summary>Tem anúncio?</summary>
-        <div><p>Não. Nenhum anúncio, nenhum rastreador e nenhum identificador de publicidade.</p></div>
+        <div><p>Não. O app não tem anúncio, rastreador nem identificador de publicidade.</p></div>
       </details>
     </div>
   </div>
@@ -1041,5 +1043,6 @@ p { margin: 0; }
   else window.addEventListener("load", comecar, { once: true });
 })();
 </script>
+<script src="/medir.js" defer></script>
 </body>
 </html>
