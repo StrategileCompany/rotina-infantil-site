@@ -1,4 +1,4 @@
-// Barra de baixar o app, só no celular (até 760 px), na home e no quadro para imprimir.
+// Barra de baixar o app, só no celular (até 760 px), na home, no quadro para imprimir e na volta às aulas.
 // Aparece quando os convites da própria página saem da tela e some quando um deles volta,
 // para nunca haver dois ao mesmo tempo. No iPhone e no iPad leva à App Store; nos outros, ao Google Play.
 (() => {
@@ -7,6 +7,8 @@
 
   const origem = location.pathname.startsWith('/quadro-de-rotina-para-imprimir')
     ? 'utm_source=site&utm_medium=imprimir&utm_content=barra'
+    : location.pathname.startsWith('/rotina-de-volta-as-aulas')
+    ? 'utm_source=site&utm_medium=volta_aulas&utm_content=barra'
     : 'utm_source=site&utm_medium=landing_barra&utm_campaign=site_rotinainfantil';
   const loja = /iphone|ipad|ipod/i.test(navigator.userAgent)
     ? 'https://apps.apple.com/br/app/rotina-infantil/id6807030141'
