@@ -24,7 +24,8 @@
   "mainEntity": [
     {"@type": "Question", "name": "O quadro de rotina é grátis?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Você edita as tarefas nesta página e imprime quantas vezes quiser, sem cadastro."}},
     {"@type": "Question", "name": "Como editar o quadro antes de imprimir?", "acceptedAnswer": {"@type": "Answer", "text": "Escolha um modelo pela idade, toque no nome de qualquer tarefa para trocar o texto e use o botão Imprimir. No celular, escolha Salvar como PDF na tela de impressão."}},
-    {"@type": "Question", "name": "Quantas tarefas colocar na rotina de uma criança?", "acceptedAnswer": {"@type": "Answer", "text": "Comece com poucas, de 5 a 8 por dia, e só acrescente quando a criança já cumprir as primeiras sem lembrete."}}
+    {"@type": "Question", "name": "Quantas tarefas colocar na rotina de uma criança?", "acceptedAnswer": {"@type": "Answer", "text": "Comece com poucas, de 5 a 8 por dia, e só acrescente quando a criança já cumprir as primeiras sem lembrete."}},
+    {"@type": "Question", "name": "Como manter a rotina da criança nas férias?", "acceptedAnswer": {"@type": "Answer", "text": "Mantenha poucos blocos fixos, como acordar, refeições, banho e hora de dormir, e deixe o resto livre. Escolha o modelo Férias escolares nesta página e combine com a criança o que entra no quadro."}}
   ]
 }
 </script>
@@ -115,6 +116,7 @@ footer { border-top: 1px solid var(--borda); padding: 24px 0 40px; font-size: 14
       <option value="6">6 a 7 anos</option>
       <option value="8" selected>8 a 9 anos</option>
       <option value="10">10 a 12 anos</option>
+      <option value="ferias">Férias escolares</option>
     </select>
     <label for="nome-crianca">Nome:</label>
     <input id="nome-crianca" type="text" placeholder="Nome da criança" maxlength="30">
@@ -161,10 +163,21 @@ footer { border-top: 1px solid var(--borda); padding: 24px 0 40px; font-size: 14
       <li><b>Prêmio pequeno e certo:</b> um passeio, escolher o filme, uma hora a mais de brincadeira. Funciona mais do que um prêmio grande e distante.</li>
     </ul>
 
+    <h2>Rotina nas férias escolares</h2>
+    <p>Sem o horário da escola, o dia perde o desenho, e a hora de dormir é a primeira a escorregar. Não precisa de um quadro cheio: poucos blocos fixos seguram o resto. Escolha o modelo <b>Férias escolares</b> no topo da página para começar com um quadro mais leve.</p>
+    <ul>
+      <li><b>Âncoras fixas:</b> acordar, refeições, banho e dormir em horários parecidos todo dia.</li>
+      <li><b>Uma tarefa da casa:</b> pequena e sempre a mesma, para virar hábito.</li>
+      <li><b>Leitura curta:</b> 15 a 20 minutos por dia mantêm o ritmo para a volta às aulas.</li>
+      <li><b>Tela combinada:</b> o tempo de tela entra no quadro, com hora para começar e acabar.</li>
+      <li><b>Uma semana antes da volta:</b> aproxime a hora de dormir e de acordar do horário da escola.</li>
+    </ul>
+
     <h2>Perguntas frequentes</h2>
     <details><summary>O quadro de rotina é grátis?</summary><p>Sim. Você edita as tarefas nesta página e imprime quantas vezes quiser, sem cadastro.</p></details>
     <details><summary>Como editar antes de imprimir?</summary><p>Escolha um modelo pela idade, toque no nome de qualquer tarefa para trocar o texto e use o botão Imprimir. No celular, escolha Salvar como PDF na tela de impressão.</p></details>
     <details><summary>Quantas tarefas colocar na rotina de uma criança?</summary><p>Comece com poucas, de 5 a 8 por dia, e só acrescente quando a criança já cumprir as primeiras sem lembrete.</p></details>
+    <details><summary>Como manter a rotina da criança nas férias?</summary><p>Mantenha poucos blocos fixos, como acordar, refeições, banho e hora de dormir, e deixe o resto livre. Escolha o modelo Férias escolares nesta página e combine com a criança o que entra no quadro.</p></details>
     <details><summary>Serve para criança com TEA ou TDAH?</summary><p>Muitas famílias usam rotina visual com crianças com TEA ou TDAH, porque ver o dia ajuda a antecipar o que vem depois. Ajuste o quadro com a orientação de quem acompanha a criança.</p></details>
     <details><summary>Qual a diferença para o app?</summary><p>No papel, a criança marca o que fez. No app, ela vê cada bloco do dia no horário, recebe o lembrete na hora, ganha estrelas e junta para os prêmios que vocês combinaram. O teste é de 7 dias livres, sem cartão.</p></details>
   </section>
@@ -193,6 +206,11 @@ footer { border-top: 1px solid var(--borda); padding: 24px 0 40px; font-size: 14
       ["Manhã", ["Arrumar a cama e o quarto", "Higiene e café da manhã", "Conferir a agenda da escola"]],
       ["Tarde", ["Lição de casa e estudo", "Leitura (30 min)", "Tarefa da casa combinada", "Tempo de tela combinado"]],
       ["Noite", ["Banho", "Organizar a mochila", "Celular fora do quarto", "Dormir no horário"]]
+    ],
+    "ferias": [
+      ["Manhã", ["Acordar no horário combinado", "Arrumar a cama", "Escovar os dentes", "Tomar café da manhã"]],
+      ["Tarde", ["Tarefa da casa combinada", "Leitura (15 a 20 min)", "Brincar ao ar livre", "Tempo de tela combinado"]],
+      ["Noite", ["Tomar banho", "Escovar os dentes", "Dormir no horário"]]
     ]
   };
   var linhas = document.getElementById("linhas");
@@ -218,6 +236,10 @@ footer { border-top: 1px solid var(--borda); padding: 24px 0 40px; font-size: 14
     document.getElementById("nome-no-quadro").textContent = e.target.value || " ";
   });
   document.getElementById("imprimir").addEventListener("click", function () { window.print(); });
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get("modelo") === "ferias" || q.get("utm_campaign") === "ferias") modelo.value = "ferias";
+  } catch (e) {}
   montar(modelo.value);
 })();
 </script>
