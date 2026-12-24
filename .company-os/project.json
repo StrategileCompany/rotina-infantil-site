@@ -1,0 +1,35 @@
+{
+  "apiVersion": "company-os/v1",
+  "kind": "ProjectProfile",
+  "projectId": "rotina-infantil-site",
+  "repo": "StrategileCompany/rotina-infantil-site",
+  "stack": {
+    "database": null,
+    "frontend": "html",
+    "backend": null
+  },
+  "hosting": {
+    "frontend": "github-pages",
+    "backend": null,
+    "database": null
+  },
+  "domains": [
+    {
+      "name": "rotinainfantil.app.br",
+      "registrar": "registro-br",
+      "dns": "registro-br",
+      "status": "active"
+    }
+  ],
+  "stores": [],
+  "providers": [
+    "provider.github.strategilecompany",
+    "provider.github-pages.strategilecompany"
+  ],
+  "publishedWith": {
+    "account": null,
+    "tool": "push na main (GitHub Pages)"
+  },
+  "_nota": "Ficha do projeto. Repositorio publico: aqui so entra informacao que ja e publica, nunca cliente, receita, custo, conta ou acesso. null = nao se aplica ou ainda nao foi dito.",
+  "_medido": "2026-12-24: rotinainfantil.app.br responde 200; GitHub Pages publica a raiz da main."
+}
