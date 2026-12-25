@@ -55,6 +55,7 @@ h2 { font-family: var(--f-titulo); font-size: 24px; line-height: 1.2; margin: 40
 .controles { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 22px 0 14px; }
 .controles label { font-weight: 700; }
 .controles select, .controles input { font: inherit; padding: 8px 10px; border: 1px solid var(--borda); border-radius: 10px; background: var(--papel); }
+a.mandar { display: inline-flex; align-items: center; font-weight: 700; border: 2px solid var(--verde); border-radius: 12px; padding: 8px 16px; color: var(--verde); background: var(--papel); text-decoration: none; }
 button.imprimir { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 10px 18px; background: var(--verde); color: #fff; cursor: pointer; }
 .dica { font-size: 15px; color: var(--tinta-suave); margin: 0 0 12px; }
 .app-topo { background: var(--manteiga); border: 1px solid var(--borda); border-radius: 14px; padding: 10px 14px; margin: 0 0 16px; font-size: 15px; }
@@ -122,9 +123,10 @@ footer { border-top: 1px solid var(--borda); padding: 24px 0 40px; font-size: 14
     <label for="nome-crianca">Nome:</label>
     <input id="nome-crianca" type="text" placeholder="Nome da criança" maxlength="30">
     <button class="imprimir" type="button" id="imprimir">Imprimir</button>
+    <a class="mandar" id="mandar" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a>
   </div>
   <p class="app-topo nao-imprime">Prefere que o celular lembre a criança na hora certa? <a href="https://play.google.com/store/apps/details?id=com.strategile.rotina_infantil&amp;hl=pt_BR&amp;referrer=utm_source%3Dsite%26utm_medium%3Dimprimir%26utm_content%3Dtopo" rel="noopener">Baixe o Rotina Infantil grátis no Android</a> ou <a href="https://apps.apple.com/br/app/rotina-infantil/id6807030141" rel="noopener">no iPhone</a>. 7 dias livres, sem cartão.</p>
-  <p class="dica nao-imprime">Toque no nome de uma tarefa para trocar o texto. No celular, escolha “Salvar como PDF” na tela de impressão para guardar o arquivo.</p>
+  <p class="dica nao-imprime">Toque no nome de uma tarefa para trocar o texto. No celular, escolha “Salvar como PDF” na tela de impressão para guardar o arquivo. O WhatsApp leva só o link do modelo escolhido, sem o nome da criança e sem as suas mudanças.</p>
 
   <div class="folha" id="folha">
     <div class="folha-cabeca">
@@ -237,17 +239,26 @@ footer { border-top: 1px solid var(--borda); padding: 24px 0 40px; font-size: 14
       });
     });
   }
-  modelo.addEventListener("change", function () { montar(modelo.value); });
+  // Leva o modelo escolhido, nunca o nome da criança nem as tarefas editadas.
+  function convidar() {
+    var link = "https://rotinainfantil.app.br/quadro-de-rotina-para-imprimir/?modelo=" + modelo.value +
+      "&utm_source=whatsapp&utm_medium=compartilhar&utm_campaign=quadro-para-imprimir";
+    document.getElementById("mandar").href = "https://wa.me/?text=" + encodeURIComponent(
+      "Achei um quadro de rotina para imprimir, grátis e sem cadastro. Dá para trocar as tarefas antes: " + link);
+  }
+  modelo.addEventListener("change", function () { montar(modelo.value); convidar(); });
   document.getElementById("nome-crianca").addEventListener("input", function (e) {
     document.getElementById("nome-no-quadro").textContent = e.target.value || "\u00a0";
   });
   document.getElementById("imprimir").addEventListener("click", function () { window.print(); });
   try {
     var q = new URLSearchParams(location.search);
+    if (Object.prototype.hasOwnProperty.call(MODELOS, q.get("modelo"))) modelo.value = q.get("modelo");
     if (q.get("modelo") === "ferias" || q.get("utm_campaign") === "ferias") modelo.value = "ferias";
     if (q.get("modelo") === "aulas" || q.get("utm_campaign") === "volta-as-aulas") modelo.value = "aulas";
   } catch (e) {}
   montar(modelo.value);
+  convidar();
 })();
 </script>
 <script src="/medir.js" defer></script>
